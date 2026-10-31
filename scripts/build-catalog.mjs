@@ -17,15 +17,19 @@ function renderCatalog(datasets,sources){
  ];
  const groups=new Map();
  for(const d of datasets){const k=catOrder.includes(d.category)?d.category:"other";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(d);}
- for(const category of catOrder){
-  out.push("### "+groupName[category],"");
-  const entries=(groups.get(category)||[]).slice().sort((a,b)=>a.id.localeCompare(b.id));
-  if(!entries.length){out.push("_No reviewed records yet._","");continue;}
-  for(const e of entries){
-   const label=String(e.title).replaceAll("|","/");
-   out.push(`- **[${label}](${e.path})** · ${e.game_version} · ${e.status} · \`${e.id}\``);
+ if(!datasets.length){
+  out.push("_No reviewed datasets yet. Start with the indexed raw source below, then promote verified records here._","");
+ }else{
+  for(const category of catOrder){
+   const entries=(groups.get(category)||[]).slice().sort((a,b)=>a.id.localeCompare(b.id));
+   if(!entries.length)continue;
+   out.push("### "+groupName[category],"");
+   for(const e of entries){
+    const label=String(e.title).replaceAll("|","/");
+    out.push(`- **[${label}](${e.path})** · ${e.game_version} · ${e.status} · \`${e.id}\``);
+   }
+   out.push("");
   }
-  out.push("");
  }
  out.push("## Raw originals (searchable, not yet reviewed)","","| Source | Version | Status | Original location |","| --- | --- | --- | --- |");
  if(!sources.length)out.push("| _None indexed yet_ | | | |");

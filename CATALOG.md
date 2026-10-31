@@ -12,53 +12,7 @@
 
 ## Reviewed data by topic
 
-### Items and equipment
-
-_No reviewed records yet._
-
-### Upgrades and awakening
-
-_No reviewed records yet._
-
-### Materials and farming
-
-_No reviewed records yet._
-
-### Monsters and biomes
-
-_No reviewed records yet._
-
-### Pets
-
-_No reviewed records yet._
-
-### Runes and runewords
-
-_No reviewed records yet._
-
-### Combat formulas
-
-_No reviewed records yet._
-
-### Skills and classes
-
-_No reviewed records yet._
-
-### Mastery levels and XP
-
-_No reviewed records yet._
-
-### Events
-
-_No reviewed records yet._
-
-### Economy
-
-_No reviewed records yet._
-
-### Other data
-
-_No reviewed records yet._
+_No reviewed datasets yet. Start with the indexed raw source below, then promote verified records here._
 
 ## Raw originals (searchable, not yet reviewed)
 
