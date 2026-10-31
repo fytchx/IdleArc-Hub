@@ -24,7 +24,9 @@
 
 | 2026-10-31 | `Item Codex` split | [42-page draft record](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md), standalone HTML index preview and full XML/wikitext bundle available as conversation attachment | 40 family pages, compact directory, 1 drop-tier page; all review-only | Not published |
 
-| 2026-10-31 | `Item Codex` XML grouping | [9 XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md), review-only in conversation ZIP; full existing-page index on HOLD | Generated from 42-page draft, no source text edits | Not published |\n\n## Known image details
+| 2026-10-31 | `Item Codex` XML grouping | [9 XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md), review-only in conversation ZIP; full existing-page index on HOLD | Generated from 42-page draft, no source text edits | Not published |\n\n| 2026-10-31 | Item Codex import incident | Owner screenshot confirms one live `Item Codex/Wardplate` page missing image, cramped table and preformatted affixes. XML source audit found 16 image comments instead of File embeds. [Corrected draft and incident report](ITEM-CODEX-IMPORT-INCIDENT-2026-10-31.md) | Repair package generated only | Original XML import reported by owner; corrected import not published |
+
+## Known image details
 
 - Filename referenced in the recovered combat XML: **`GLD_Player_Combat_Wiki.gif`**.
 - This Hub contains the two-page XML *reference*, **not the GIF binary** or proof that the file is presently uploaded/rendered.

@@ -1,5 +1,7 @@
 # Item Codex XML export bundle · 2026-10-31
 
+**SUPERSEDED:** Original 42-page XML contained bugs visible on Fandom. Read the [import incident and repair](ITEM-CODEX-IMPORT-INCIDENT-2026-10-31.md) before using anything from this old package.
+
 **Status:** 9 MediaWiki-format XML files generated and structurally parsed/validated; **REVIEW ONLY, not published**.
 
 **User deliverable:** `IdleArc_Item_Codex_XML_Imports_REVIEW_ONLY.zip` (48,197 bytes; SHA-256 `88174180e57f88155357b18c0e54307480fad92245f9c75ee62100c1cf318e56`). The ZIP is attached to the ChatGPT conversation and **is not backed up to this GitHub repository**.
