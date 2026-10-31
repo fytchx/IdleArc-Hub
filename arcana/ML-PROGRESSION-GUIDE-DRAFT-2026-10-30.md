@@ -41,3 +41,9 @@
 
 ## Next step
 Owner to inspect the preview's reading experience, factual wording, flow and item-priority examples. Add missing player-specific details after review. Only after explicit approval consider an isolated feature PR for production; never publish the Fandom wiki automatically.
+
+## v1.1 · BruTo gap integration and visual depth (October 30)
+
+**Preview-only commit:** `e8bd93215b478db737ba810d71062c87765b5607` ([source](https://github.com/fytchx/Arcana/blob/e8bd93215b478db737ba810d71062c87765b5607/src/ml-one-shot-milestone-guide.js)). The owner asked to incorporate all four practical improvements from [the comparison](ML-GUIDE-BRUTO-CROSSCHECK-2026-10-30.md). Added the one-shot buffer for tougher blue/yellow variants, overnight farming headroom, explicit damage and farming presets, and Character EXP vs ML XP distinction. No new sections, tool links, or unsupported HP scaling values.
+
+Visual standard v1.1 adds theme-driven subtle crystalline lighting, diagonal masthead motif, numbered chapter headings, and small progression chips while keeping the first paragraph visible quickly. [Reading style source](https://github.com/fytchx/Arcana/blob/e8bd93215b478db737ba810d71062c87765b5607/reading-standard.css). Railway Preview deployment `f87a2b60-b781-4903-bd1b-51b47148f08a` reached SUCCESS, with /health green and source-check job passing. Mobile browser check was **in progress** at this writing. No production or Fandom publication.

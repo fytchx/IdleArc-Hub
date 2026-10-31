@@ -49,4 +49,4 @@ These are **candidate player-voice lines** to review; not proof of a game mechan
 
 ## Decision and publication status
 
-**Analysis recorded only.** The three optional micro-edits were **not** committed to the preview article in this audit. BruTo's article, Fandom, and Arcana production were **not modified**. The existing [Arcana reading standard](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md) still governs all future editorial changes.
+**Integrated after the owner's explicit October 30 approval:** The four targeted improvements were committed to the [Arcana Preview guide](https://github.com/fytchx/Arcana/blob/e8bd93215b478db737ba810d71062c87765b5607/src/ml-one-shot-milestone-guide.js). This audit remains the source of reasoning, not an assertion of current game-version verification. BruTo's article, Fandom, and Arcana production were **not modified**. The existing [Arcana reading standard](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md) still governs all future editorial changes.
