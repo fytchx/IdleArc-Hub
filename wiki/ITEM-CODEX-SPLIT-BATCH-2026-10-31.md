@@ -83,3 +83,7 @@
 5. Owner explicitly approves import. Because the draft has no latest MediaWiki revision IDs, do not bulk import over live user edits blindly.
 
 **DO NOT publish this historical-source XML directly.**
+
+## XML regrouping for import review
+
+Nine separate XML review files have been generated from this 42-page draft. See [the October 31 XML export manifest](ITEM-CODEX-XML-EXPORT-2026-10-31.md) and the ChatGPT conversation's downloadable ZIP. No item content has changed; the existing index XML is marked HOLD until current-page comparison. None was imported.

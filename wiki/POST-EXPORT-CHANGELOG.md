@@ -24,7 +24,7 @@
 
 | 2026-10-31 | `Item Codex` split | [42-page draft record](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md), standalone HTML index preview and full XML/wikitext bundle available as conversation attachment | 40 family pages, compact directory, 1 drop-tier page; all review-only | Not published |
 
-## Known image details
+| 2026-10-31 | `Item Codex` XML grouping | [9 XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md), review-only in conversation ZIP; full existing-page index on HOLD | Generated from 42-page draft, no source text edits | Not published |\n\n## Known image details
 
 - Filename referenced in the recovered combat XML: **`GLD_Player_Combat_Wiki.gif`**.
 - This Hub contains the two-page XML *reference*, **not the GIF binary** or proof that the file is presently uploaded/rendered.
