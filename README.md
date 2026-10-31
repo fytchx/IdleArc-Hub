@@ -4,6 +4,12 @@
 
 > **Status: organized foundation (2026-10-30).** The verified dataset registry is still empty; one raw source is indexed. No automatic sync, publishing, or production backup is enabled. The live Arcana site and Fandom wiki have not been changed.
 
+## Conversation continuity
+
+**[Start here: IdleArc handoff](START-HERE.md)** · [Current work and decisions](context/PROJECT-STATE.md) · [ChatGPT Project instructions](context/CHATGPT-PROJECT-INSTRUCTIONS.md)
+
+If you're starting another IdleArc chat, the connected GitHub app can retrieve these private files when asked. Put the Project instructions into your ChatGPT Project settings for consistent retrieval across chats. This is a reference workflow, **not** a live background sync.
+
 ## Find something quickly
 
 **[Open the catalog →](CATALOG.md)** · [Search and intake guide](docs/SEARCH-AND-INTAKE.md) · [Unsorted source registry](intake/source-registry.json)
@@ -32,6 +38,8 @@ Maintain game facts in one place while keeping projects independent. A verified 
 
 | Path | Purpose |
 | --- | --- |
+| `START-HERE.md` | Cross-chat context and retrieval entrypoint |
+| `context/` | Project status and reusable ChatGPT Project instructions |
 | `CATALOG.md` | Human-friendly discovery page: reviewed data first, raw sources below |
 | `intake/` | Searchable index of unprocessed originals kept in external storage |
 | `data/verified/` | Source-backed, independently checked game facts |
@@ -62,7 +70,9 @@ Read [search and intake](docs/SEARCH-AND-INTAKE.md), [architecture](docs/ARCHITE
 
 ## Validation
 
-Requires Node.js 22+:
+GitHub Actions runs were failing before the runner started on this private repository, so **the Hub's automatic workflow is disabled**. You can still inspect files using GitHub and run the existing checks manually using Node.js 22+. See [no-Actions workflow](docs/NO-ACTIONS-WORKFLOW.md).
+
+Requires Node.js 22+ for manual testing:
 
 ```sh
 npm run check
