@@ -14,7 +14,8 @@
       "title": "IdleArc Wiki",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high"
     },
     {
       "title": "Main Page",
@@ -32,7 +33,8 @@
       "title": "Monsters",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high"
     },
     {
       "title": "Monster Level",
@@ -86,7 +88,8 @@
       "title": "Runes",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high"
     },
     {
       "title": "Rubies",
@@ -110,7 +113,8 @@
       "title": "Materials",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high"
     },
     {
       "title": "Elemental Conflux",
@@ -191,7 +195,8 @@
       "source_export": "idlearc_pages_full(3).xml",
       "working_candidate": "wiki/working-deltas/2026-10-29-combat-gif-import.xml",
       "working_candidate_date": "2026-10-29",
-      "publication_status": "unknown"
+      "publication_status": "unknown",
+      "restoration_priority": "high"
     },
     {
       "title": "Salvaging",
@@ -293,13 +298,15 @@
       "title": "Talismans",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high"
     },
     {
       "title": "Pets",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high"
     },
     {
       "title": "Stash (Tab)",
@@ -362,7 +369,8 @@
       "source_export": "idlearc_pages_full(3).xml",
       "working_candidate": "wiki/working-deltas/2026-10-29-combat-gif-import.xml",
       "working_candidate_date": "2026-10-29",
-      "publication_status": "unknown"
+      "publication_status": "unknown",
+      "restoration_priority": "high"
     },
     {
       "title": "Combat (disambiguation)",
@@ -614,7 +622,8 @@
       "title": "Druid",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "older_import_would_revert_baseline_changes": true
     },
     {
       "title": "Guild Skill Tree",
@@ -632,19 +641,26 @@
       "title": "Convergence",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high",
+      "baseline_gallery_refs_unmatched": true
     },
     {
       "title": "Rift Raids",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high",
+      "baseline_gallery_refs_unmatched": true
     },
     {
       "title": "Arc Pass",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high",
+      "baseline_gallery_refs_unmatched": true,
+      "older_import_would_revert_baseline_changes": true
     },
     {
       "title": "Daily Missions",
@@ -668,7 +684,9 @@
       "title": "Gems",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high",
+      "older_import_would_revert_baseline_changes": true
     },
     {
       "title": "Material Gallery",
@@ -1112,7 +1130,9 @@
       "title": "Item Codex",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "restoration_priority": "high",
+      "older_import_would_revert_baseline_changes": true
     },
     {
       "title": "Item Codex/Upgrade Costs",
