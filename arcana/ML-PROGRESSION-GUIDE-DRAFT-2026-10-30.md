@@ -29,7 +29,11 @@
 
 ## Reading layout redesign · October 30 evening
 
-**Latest preview branch commit:** `3704845055b415607bccbaadccdce8e13299d5af`; requires Railway deployment/test confirmation, it is not production. This revision brings the ML guide, all ArcanaWiki articles, and native Journal posts under the [compact reading standard](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md): one smaller masthead (title, summary, author, chapter picker/share), a compact one-line progression loop inside the header, first chapter visible sooner, no repeated tool card stacks, and only two contextual inline Pathfinder links in this ML guide. Permanent user decision is recorded in [DECISIONS](../context/DECISIONS.md).
+**Latest verified preview commit:** `d88b57a0e9f7c3166ae67f409f7b79f000aeda34`; Railway **Arcana Preview App** deployment `e8d1f09a-eb93-4302-84e4-f46d2314a566` reached **SUCCESS** and passed `/health` on 2026-10-30 PT (2026-10-31 UTC). Railway build executed **451 source tests, all passing**. GitHub Actions workflow runs were still in progress at the time of this update. **Production was not changed.** This revision brings the ML guide, all ArcanaWiki articles, and native Journal posts under the [compact reading standard](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md): one smaller masthead (title, summary, author, chapter picker/share), a compact one-line progression loop inside the header, first chapter visible sooner, no repeated tool card stacks, and only two contextual inline Pathfinder links in this ML guide. Permanent user decision is recorded in [DECISIONS](../context/DECISIONS.md).
+
+## Preview URL
+
+[Open the revised mobile guide](https://arcana-preview-app-preview.up.railway.app/#/wiki/article?id=ml-one-shot-milestone-guide-zane)
 
 ## Next step
 Owner to inspect the preview's reading experience, factual wording, flow and item-priority examples. Add missing player-specific details after review. Only after explicit approval consider an isolated feature PR for production; never publish the Fandom wiki automatically.
