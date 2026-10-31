@@ -13,6 +13,15 @@
 | ML biome requirements | [12 biome unlocks](../data/verified/mastery/biome-unlocks-2026-10-28.json) | [Arcana model](https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pathfinder-ml-xp.js) | Source-backed dated config; XP bases are model inputs. |
 | ML XP/kill estimator | [ML 1–500 estimated data](../data/estimated/mastery/ml-xp-journey-2026-10-30.json) | [Research notes](https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/PATHFINDER-ML-XP-185-500-2026-10-28.md) | Reported screenshot values and piecewise fits. **Not exact server math.** |
 
+## Additional historical records
+
+- [24 runewords](../data/verified/runes/runewords-2026-10-09.json), including rune types and bonus definitions from Oct 9.
+- [7 rune families and six shapes](../data/verified/runes/families-2026-10-09.json), with primary/suggested secondary labels from older config.
+- [Passive tree snapshot](../data/verified/skills/passive-tree-2026-10-09.json): 20 tiers and 200 rows.
+- [Pity/failure cost model](../data/estimated/upgrades/pity-planning-model-2026-10-17.json): **conditional model**, not confirmed guarantee behavior.
+- [Damage calculator model](../data/estimated/combat/manual-damage-model-2026-10-23.json): Attack, Pet and Retaliation manual inputs. **Exact rounding unverified.**
+- Equipment implicit range rows now have their [stable item IDs](../data/verified/items/implicit-t6-ranges-2026-10-21.json), matched to Arcana's Oct 21 item catalog.
+
 ## Other primary research (indexed by origin, not copied as current facts)
 
 - Upgrade/pity costs: [Arcana compressed material table](https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pathfinder-upgrade-materials.mjs) based on [Drive spreadsheet](https://docs.google.com/spreadsheets/d/11A8cQNrQreUcteugeEBHCAoeFA-AN_E5/edit?usp=drivesdk&ouid=108614518077399810240&rtpof=true&sd=true). This is a **2026-10-17 source**, not 1.3.13.

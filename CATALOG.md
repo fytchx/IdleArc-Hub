@@ -2,7 +2,7 @@
 
 **Start with reviewed game data.** Unsorted originals remain safely indexed in [Intake](intake/README.md) instead of crowding the clean data folders.
 
-**6 curated dataset(s) | 4 raw source reference(s)**
+**11 curated dataset(s) | 4 raw source reference(s)**
 
 ## Quick access
 
@@ -17,13 +17,27 @@
 - **[26 base affix roll definitions (unscaled)](data/verified/items/ordinary-affix-rolls-2026-09-30.json)** · config-2026-09-30-001 · verified · `items.ordinary-affix-rolls-2026-09-30`
 - **[40 equipment T6 implicit ranges (not A1 base stats)](data/verified/items/implicit-t6-ranges-2026-10-21.json)** · config-2026-10-21-003 · verified · `items.t6-implicit-ranges-2026-10-21`
 
+### Upgrades and awakening
+
+- **[Conditional failure, refund and pity cost model](data/estimated/upgrades/pity-planning-model-2026-10-17.json)** · research-2026-10-17 · estimated · `upgrades.pity-planning-model-2026-10-17`
+
 ### Pets
 
 - **[Pet bonuses, affixes and compounding rules (Oct 9 snapshot)](data/verified/pets/pet-rules-2026-10-09.json)** · config-2026-10-09 · verified · `pets.compounding-rules-2026-10-09`
 
+### Runes and runewords
+
+- **[7 rune families, secondaries and shapes](data/verified/runes/families-2026-10-09.json)** · config-2026-10-09 · verified · `runes.families-2026-10-09`
+- **[24 runewords and their rune combinations](data/verified/runes/runewords-2026-10-09.json)** · config-2026-10-09 · verified · `runes.runewords-2026-10-09`
+
+### Combat formulas
+
+- **[Manual Attack/Pet/Retaliation calculator model (not exact)](data/estimated/combat/manual-damage-model-2026-10-23.json)** · research-2026-10-23 · estimated · `combat.manual-damage-model-2026-10-23`
+
 ### Skills and classes
 
 - **[Five classes, 15 branches and 90 skill records (Oct 9)](data/verified/skills/class-skill-trees-2026-10-09.json)** · config-2026-10-09 · verified · `skills.class-trees-2026-10-09`
+- **[Passive tree with 20 tiers and 200 rows](data/verified/skills/passive-tree-2026-10-09.json)** · config-2026-10-09 · verified · `skills.passive-tree-2026-10-09`
 
 ### Mastery levels and XP
 

@@ -1,0 +1,15 @@
+{
+  "source_url": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/damage-formula.md",
+  "source_snapshot": "Arcana October 23 manual damage calculator",
+  "status": "estimated",
+  "latest_client_verified": false,
+  "attack": "(weapon + jewelry) × (1 + additivePool/100) + flat bonuses, then independent percentage layers, each (1+pct/100). Exact sequencing and rounding must be checked.",
+  "pet": "(individual pet base + level scaling + flat bonuses) × independent percentage layers. Pet base and scaling are manual; do not infer from final pet card.",
+  "retaliation": "Defense × global ratio × sum(base pool percentages)/100, then independent layers and stance factor. Minimum roll and blocked factor require manual inputs.",
+  "limitations": [
+    "Not bit-exact",
+    "Stage rounding, hidden precision, and true pet base derivation unverified",
+    "Critical hits, proc DPS and enemy mitigation not modeled",
+    "Do not autofill hidden values or claim formula is current server code"
+  ]
+}

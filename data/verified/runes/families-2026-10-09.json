@@ -1,0 +1,112 @@
+{
+  "source_url": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/verified-game-data.js",
+  "source_snapshot": "2026-10-06-002+chat+realms+tower+offsum+awaken+runewords+forge+affixcap+gems+gempresets+charslots+retaliation+raids+raidchat+chestbuff+chestrunes+convergence+season_pass+spgift+pass-arc_pass_s2+posprog+dkinds",
+  "status": "historical-config-snapshot",
+  "latest_client_verified": false,
+  "rune_families": [
+    {
+      "slug": "fury",
+      "name": "Fury",
+      "primary": "attack_damage",
+      "suggestedSecondary": "critical_damage",
+      "color": "red"
+    },
+    {
+      "slug": "vitality",
+      "name": "Vitality",
+      "primary": "max_health",
+      "suggestedSecondary": "defense",
+      "color": "green"
+    },
+    {
+      "slug": "precision",
+      "name": "Precision",
+      "primary": "critical_strike_chance",
+      "suggestedSecondary": "double_hit_chance",
+      "color": "blue"
+    },
+    {
+      "slug": "fortitude",
+      "name": "Fortitude",
+      "primary": "defense",
+      "suggestedSecondary": "max_health",
+      "color": "pink"
+    },
+    {
+      "slug": "wisdom",
+      "name": "Wisdom",
+      "primary": "exp_gain",
+      "suggestedSecondary": "gold_gain",
+      "color": "purple"
+    },
+    {
+      "slug": "fortune",
+      "name": "Fortune",
+      "primary": "gold_gain",
+      "suggestedSecondary": "pet_damage_percent",
+      "color": "orange"
+    },
+    {
+      "slug": "bond",
+      "name": "Bond",
+      "primary": "pet_damage_bonus",
+      "suggestedSecondary": "attack_damage_percent",
+      "color": "cyan"
+    }
+  ],
+  "secondary_stats": [
+    "attack_damage_percent",
+    "max_health",
+    "defense",
+    "critical_strike_chance",
+    "critical_damage",
+    "double_hit_chance",
+    "double_damage_chance",
+    "exp_gain",
+    "gold_gain",
+    "pet_damage_percent",
+    "strength",
+    "dexterity",
+    "intelligence",
+    "retaliation_percent"
+  ],
+  "shapes": [
+    {
+      "slug": "small",
+      "name": "Small",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "slug": "wide",
+      "name": "Wide",
+      "width": 2,
+      "height": 1
+    },
+    {
+      "slug": "tall",
+      "name": "Tall",
+      "width": 1,
+      "height": 2
+    },
+    {
+      "slug": "long",
+      "name": "Long",
+      "width": 3,
+      "height": 1
+    },
+    {
+      "slug": "tower",
+      "name": "Tower",
+      "width": 1,
+      "height": 3
+    },
+    {
+      "slug": "medium",
+      "name": "Medium",
+      "width": 2,
+      "height": 2
+    }
+  ],
+  "note": "Rune families, suggested secondary labels and geometry reflect an older config. They do not override player advice about primary relevance."
+}

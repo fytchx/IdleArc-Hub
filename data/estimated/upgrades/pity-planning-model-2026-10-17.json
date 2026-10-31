@@ -1,0 +1,26 @@
+{
+  "source_url": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pathfinder-failures.js",
+  "source_snapshot": "Arcana planning model with 2026-10-17-001 config inputs",
+  "status": "estimated",
+  "latest_client_verified": false,
+  "inputs": {
+    "failure_refund_percent": 30,
+    "acceleration_threshold": 0.5,
+    "acceleration_multiplier": 1.5
+  },
+  "model": {
+    "success_probability": "p=1-failureChance",
+    "pity_delta": "p*(failureChance>=0.5?1.5:1)",
+    "pity_guaranteed_attempt_cap": "max(1, ceil((1-1e-12)/pity_delta))",
+    "maximum_attempts": "pityCap - completedPityAttempts, at least 1",
+    "expected_failures": "Sum over each potentially failing attempt of the probability the player survives all previous failure outcomes; implementation and history in Arcana source.",
+    "net_failed_material_consumption": "ceil(70% of base failed-attempt material cost), with integer rounding",
+    "expected_material_cost": "base success cost + expectedFailures * net failed cost; round only after summing steps",
+    "assumptions": [
+      "Fresh pity on each new upgrade step unless proven otherwise",
+      "Pity semantics and carryover not independently confirmed",
+      "Cap formula and refund are conditional planning assumptions, not guaranteed server results"
+    ]
+  },
+  "reported_example": "Game UI A4 +27→+28 displays 78.5% failure and 1/4 guarantee; still requires independent repeat testing."
+}

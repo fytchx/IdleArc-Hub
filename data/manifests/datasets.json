@@ -78,6 +78,71 @@
         "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/PATHFINDER-ML-XP-185-500-2026-10-28.md"
       },
       "updated_utc": "2026-10-31T02:30:00Z"
+    },
+    {
+      "id": "runes.runewords-2026-10-09",
+      "title": "24 runewords and their rune combinations",
+      "category": "runes",
+      "game_version": "config-2026-10-09",
+      "status": "verified",
+      "path": "data/verified/runes/runewords-2026-10-09.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/rune-words.js"
+      },
+      "updated_utc": "2026-10-31T02:50:00Z"
+    },
+    {
+      "id": "runes.families-2026-10-09",
+      "title": "7 rune families, secondaries and shapes",
+      "category": "runes",
+      "game_version": "config-2026-10-09",
+      "status": "verified",
+      "path": "data/verified/runes/families-2026-10-09.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/verified-game-data.js"
+      },
+      "updated_utc": "2026-10-31T02:50:00Z"
+    },
+    {
+      "id": "skills.passive-tree-2026-10-09",
+      "title": "Passive tree with 20 tiers and 200 rows",
+      "category": "skills",
+      "game_version": "config-2026-10-09",
+      "status": "verified",
+      "path": "data/verified/skills/passive-tree-2026-10-09.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/verified-passive-tree.js"
+      },
+      "updated_utc": "2026-10-31T02:50:00Z"
+    },
+    {
+      "id": "upgrades.pity-planning-model-2026-10-17",
+      "title": "Conditional failure, refund and pity cost model",
+      "category": "upgrades",
+      "game_version": "research-2026-10-17",
+      "status": "estimated",
+      "path": "data/estimated/upgrades/pity-planning-model-2026-10-17.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pathfinder-failures.js"
+      },
+      "updated_utc": "2026-10-31T02:50:00Z"
+    },
+    {
+      "id": "combat.manual-damage-model-2026-10-23",
+      "title": "Manual Attack/Pet/Retaliation calculator model (not exact)",
+      "category": "combat",
+      "game_version": "research-2026-10-23",
+      "status": "estimated",
+      "path": "data/estimated/combat/manual-damage-model-2026-10-23.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/damage-formula.md"
+      },
+      "updated_utc": "2026-10-31T02:50:00Z"
     }
   ]
 }
