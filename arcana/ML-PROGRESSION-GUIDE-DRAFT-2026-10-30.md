@@ -51,3 +51,5 @@ Visual standard v1.1 adds theme-driven subtle crystalline lighting, diagonal mas
 ## Publication decision
 
 Owner approved and [PR #80](https://github.com/fytchx/Arcana/pull/80) merged to Arcana `main` as `3aea7263e6e0fe6ca041ded3a70dde83d0026c60`. Guide is marked published, featured before Convergence on Home and Featured. Production Railway deployment and post-release verification are tracked in [release log](RELEASE-2026-10-30-ML-GUIDE.md). Earlier REVIEW-ONLY references above are historical and superseded by this approval.
+
+**Release confirmation:** Production Railway deployment `ff732edc-3c91-4251-9214-8c74219d0f26` of merged SHA `3aea7263e6e0fe6ca041ded3a70dde83d0026c60` succeeded; [production CI](https://github.com/fytchx/Arcana/actions/runs/41177968548) passed. Guide is publicly routed at https://arcanacompanion.xyz/#/wiki/article?id=ml-one-shot-milestone-guide-zane and featured above Convergence. No Fandom edits.

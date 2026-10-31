@@ -21,4 +21,4 @@
 
 ## Release decision · October 30 PT
 
-Owner explicitly approved promoting the final ML guide, theme-aware compact reading standard and feature placement **above Convergence** to the main Arcana website. [PR #80](https://github.com/fytchx/Arcana/pull/80) merged into `main`; production deployment separately requires verification. Keep Convergence in featured placement below the new ML guide. See [release log](../arcana/RELEASE-2026-10-30-ML-GUIDE.md).
+Owner explicitly approved promoting the final ML guide, theme-aware compact reading standard and feature placement **above Convergence** to the main Arcana website. [PR #80](https://github.com/fytchx/Arcana/pull/80) merged into `main`; production deployment `ff732edc-3c91-4251-9214-8c74219d0f26` now **SUCCESS**, with source/mobile CI and health checks green. Keep Convergence in featured placement below the new ML guide. See [release log](../arcana/RELEASE-2026-10-30-ML-GUIDE.md).
