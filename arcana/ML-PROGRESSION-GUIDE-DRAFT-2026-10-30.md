@@ -13,7 +13,7 @@
 ## Editorial thesis (from user's experience)
 - Prioritize **the next useful Monster Level milestone**, then upgrade the items with the greatest **damage/one-shot impact**, then resume pushing.
 - The Monster Material Exchange makes early monster-material saving potentially valuable late-game. Do not indiscriminately spend materials to even out every forge slot.
-- For the author's Retaliation Warrior, base chest, gloves and boots (Defense) are the first damage-oriented forge priorities, followed by jewelry/belt as helpful; **not a universal item order**.
+- **Retaliation Warrior:** chest, base helm, gloves/boots, jewelry/belt, weapon/shield, then Torch. A strong base helm can outperform Sage Diadem's ACS for the author's build; compare actual results.
 - Keep progressing if one-shotting even if some forge slots lag behind. At ML 290, a player who one-shots is better positioned to push the ML 300 unlock than upgrade merely for completion.
 - Test the strongest one-shot-friendly monster for its +10% ML XP bonus from Murky Depths onward. Frenzy extra kills do not award ML XP; damage gear can be better for pushing ML if the loot set loses one-shot reliability.
 - User was already beyond ML 260 when material exchange arrived; hypothetical fresh-character saving strategy is **not** claimed as firsthand testing.
