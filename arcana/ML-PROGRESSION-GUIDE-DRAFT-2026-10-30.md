@@ -1,0 +1,27 @@
+# Arcana draft: Grinding Monster Level Efficiently
+
+**Status:** REVIEW-ONLY test-site editorial draft, not approved for production or Fandom.
+**Author:** Zane (player strategy; not official balance instructions).
+**Created:** October 30, 2026, Pacific time.
+
+## Where to preview
+- [Arcana Preview article](https://arcana-preview-app-preview.up.railway.app/#/wiki/article?id=ml-one-shot-milestone-guide-zane)
+- [Source, pinned review commit](https://github.com/fytchx/Arcana/blob/cd43a4f20eaff75da9e1bc2a563ae16b1419aa08/src/ml-one-shot-milestone-guide.js)
+- [Review-only PR #80](https://github.com/fytchx/Arcana/pull/80), branch `preview/ml-progression-guide-2026-10-30`; do not merge to `main` without the owner's explicit review.
+- Preview Railway deployed commit `cd43a4f20eaff75da9e1bc2a563ae16b1419aa08` successfully with both source and mobile CI checks green. Live production was not changed.
+
+## Editorial thesis (from user's experience)
+- Prioritize **the next useful Monster Level milestone**, then upgrade the items with the greatest **damage/one-shot impact**, then resume pushing.
+- The Monster Material Exchange makes early monster-material saving potentially valuable late-game. Do not indiscriminately spend materials to even out every forge slot.
+- For the author's Retaliation Warrior, base chest, gloves and boots (Defense) are the first damage-oriented forge priorities, followed by jewelry/belt as helpful; **not a universal item order**.
+- Keep progressing if one-shotting even if some forge slots lag behind. At ML 290, a player who one-shots is better positioned to push the ML 300 unlock than upgrade merely for completion.
+- Test the strongest one-shot-friendly monster for its +10% ML XP bonus from Murky Depths onward. Frenzy extra kills do not award ML XP; damage gear can be better for pushing ML if the loot set loses one-shot reliability.
+- User was already beyond ML 260 when material exchange arrived; hypothetical fresh-character saving strategy is **not** claimed as firsthand testing.
+
+## Sources and caution
+- Exchange mechanic summary in Arcana 1.3.7 editorial source: five lower-biome materials to one selected higher-biome material, premium auto-convert. Conversion between arbitrary distant biomes or exact future returns is **not** assumed.
+- Existing Monster Level guide, BruTo's guide and the earlier Season 2 guide supply player strategy context; avoid treating their upgrade priorities as universally proven.
+- Forge costs and ML ETA may include estimates; link Arcana's current Pathfinder ML XP, Upgrade Costs, Pet Affix and Pet Compound tools. Do not silently upgrade draft advice to verified game math.
+
+## Next step
+Owner to inspect the preview's reading experience, factual wording, flow and item-priority examples. Add missing player-specific details after review. Only after explicit approval consider an isolated feature PR for production; never publish the Fandom wiki automatically.
