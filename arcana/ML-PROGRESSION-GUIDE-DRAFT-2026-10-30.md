@@ -1,6 +1,7 @@
 # Arcana draft: Grinding Monster Level Efficiently
 
 **Status:** REVIEW-ONLY test-site editorial draft, not approved for production or Fandom.
+**Latest preview:** October 30 concise ten-chapter revision, commit `2f62bcdf22f1f6d5dbf25b698efbb5235e6e64fa`, deployed successfully to Arcana Preview. Both GitHub source and mobile checks passed. Production remains unchanged.
 **Author:** Zane (player strategy; not official balance instructions).
 **Created:** October 30, 2026, Pacific time.
 
