@@ -1,0 +1,24 @@
+# IdleArc: Start Here
+
+**Updated 2026-10-30.** This is the shared context entrypoint for future IdleArc conversations.
+
+## Repositories and boundaries
+- Private knowledge hub: `fytchx/IdleArc-Hub`. Organizes reviewed data, pending sources, decisions, and current work.
+- Independent website: `fytchx/Arcana`, deployed at https://arcanacompanion.xyz/. Never assume a Hub commit deploys Arcana.
+- Independent community Fandom wiki: edited with reviewed MediaWiki XML, exports, and image uploads. Never assume the Hub automatically publishes wiki pages.
+
+## Current work
+- Fandom restoration: carefully audit each page, preserve accepted style and existing links, add appropriate correctly named images. Mass upload batches of up to 50 images.
+- Pathfinder: prioritize materials and biome-ordered monster drops; gold belongs last. Keep pity-aware minimum/expected/maximum behind an optional toggle. The equipment stat optimizer is separate.
+- Game data: the newest package reported here was IdleArc 1.3.13, indexed as an unprocessed Google Drive source in `intake/source-registry.json`. It has NOT been extracted or verified here.
+- Formula research: item base stats, affix scaling, ML XP/ETA and some A6/A8 projections remain partly estimated. Never present estimates as confirmed.
+- Arcana: consult the separate source and current deployment state before any code or live-site claims.
+
+## Workflow for a new conversation
+1. Read this file through connected GitHub, then check `CATALOG.md` and the relevant data or intake manifests.
+2. Check current wiki/source/deployments as needed; don't treat old chat notes as current facts.
+3. Keep verified values, estimates, and raw source references separate, with provenance.
+4. After a substantial decision, update the relevant Hub files with the user's agreement.
+5. Keep answers concise and human; avoid forcing the user to repeat established project choices.
+
+**Limitation:** The connected GitHub app can retrieve this private repository on demand, but ChatGPT does not continuously sync the whole repo or automatically load every file into every chat. Put a retrieval instruction in ChatGPT Project settings.
