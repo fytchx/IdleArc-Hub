@@ -18,3 +18,7 @@
 - Fandom edits require a reviewed XML/source comparison. Never auto-publish.
 - Verified data, historical snapshot values, estimates, and pending raw inputs are distinct.
 - Pathfinder is materials-first and the stat optimizer is separate.
+
+## Release decision · October 30 PT
+
+Owner explicitly approved promoting the final ML guide, theme-aware compact reading standard and feature placement **above Convergence** to the main Arcana website. [PR #80](https://github.com/fytchx/Arcana/pull/80) merged into `main`; production deployment separately requires verification. Keep Convergence in featured placement below the new ML guide. See [release log](../arcana/RELEASE-2026-10-30-ML-GUIDE.md).
