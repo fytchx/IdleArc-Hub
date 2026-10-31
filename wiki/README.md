@@ -2,7 +2,7 @@
 
 [Post-export change ledger](POST-EXPORT-CHANGELOG.md) · [Recoverable working XML](working-deltas/README.md) · [Historical full export audit](EXPORT-INVENTORY-2026-10-27.md) · [Main page inventory](manifests/pages.json) · [Restoration queue](RESTORATION-QUEUE.md)
 
-[Phase 1 structural audit](audits/BASELINE-STRUCTURAL-AUDIT-2026-10-30.md) · [Visual shortlist](audits/IMAGE-SHORTLIST-2026-10-30.md)\n\nThe October 27 historical XML yielded **1,141 total exported namespace pages**, including **217 main-namespace pages** and **745 File-namespace descriptions**. All **217 main pages** are indexed as `unreviewed`. A separate user-provided correction XML has 52 candidate main pages.
+[Batch 01 visual edits and review](RESTORATION-BATCH01-2026-10-30.md) · [Phase 1 structural audit](audits/BASELINE-STRUCTURAL-AUDIT-2026-10-30.md) · [Visual shortlist](audits/IMAGE-SHORTLIST-2026-10-30.md)\n\nThe October 27 historical XML yielded **1,141 total exported namespace pages**, including **217 main-namespace pages** and **745 File-namespace descriptions**. All **217 main pages** are indexed as `unreviewed`. A separate user-provided correction XML has 52 candidate main pages.
 
 The original XML and binary media are **not stored in this GitHub repository**. The original files are accessible through the user's earlier Library uploads, subject to their availability. This is not a verified live Fandom export, and the media descriptions alone do not prove image bytes exist or are licensed.
 

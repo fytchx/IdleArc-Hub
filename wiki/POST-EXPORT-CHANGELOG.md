@@ -18,6 +18,8 @@
 | 2026-10-30 | Homepage section imagery, including combat miniature | Project conversation records a **safe visual package** and seven compact section images; described combat GIF as 136×148 and 64 frames. The referenced package and image bytes were not recovered in the current file search | Prepared/proposed, exact assets not recovered | Unknown |
 | 2026-10-30 | Homepage final design and cleanup | User feedback in this Project indicates the homepage was looking good, with additional imagery requested and previously odd table visuals corrected. This is feedback, not an export | Approved direction; exact post-baseline page bytes unavailable | Unknown |
 
+| 2026-10-30 | `Pets`, `Runes`, `Talismans` | [Visual change diff](patches/visual-batch01-2026-10-30.diff) and [review report](RESTORATION-BATCH01-2026-10-30.md) derived from the October 27 export. Chat package includes a three-page preview XML and full page wikitext | Draft, historical source; not live-checked | Unknown / not published by Hub |
+
 ## Known image details
 
 - Filename referenced in the recovered combat XML: **`GLD_Player_Combat_Wiki.gif`**.

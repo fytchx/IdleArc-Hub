@@ -1,0 +1,64 @@
+--- baseline/Pets.wiki@2026-10-20T04:28:16Z
++++ REVIEW-ONLY/Pets.wiki
+@@ -3,9 +3,13 @@
+ Players can equip up to '''four''' Pets. Bonuses from the equipped Pets contribute to the character, while one equipped Pet is selected to attack.
+ 
+ Pet progression includes [[Pet Eggs|hatching]], Hatch Bonuses, Pet Affixes, Evolution, [[Pet Compounding|Compounding]], Favourite Pets, Hatch Bonus Retyping, Reforging, and Selling.
+ 
++[[File:Equipped Pets.jpg|300px|center|alt=Equipped Pets displayed in IdleArc.]]
++
+ == Hatching and Rarity ==
++[[File:Pet Egg.png|160px|center|alt=Pet Egg item icon.]]
++
+ Pet species is selected independently from rarity.
+ 
+ {| class="wikitable"
+ ! Rarity
+
+--- baseline/Runes.wiki@2026-10-20T04:28:16Z
++++ REVIEW-ONLY/Runes.wiki
+@@ -1,7 +1,25 @@
+ '''Runes''' are equippable items placed in the Rune Grid to provide stats and activate Rune Words.
+ 
+ Rune progression includes type, secondary stats, shape, placement, leveling, Awakening, presets, Reforging, and Rune Words.
++
++== Rune families ==
++The Rune Grid uses seven Rune families. These are examples of their existing game icons:
++
++<gallery mode="packed" widths="88" heights="100">
++Fury Rune.jpg|Fury
++Vitality Rune.jpg|Vitality
++Precision Rune.jpg|Precision
++Fortitude Rune.jpg|Fortitude
++Wisdom Rune.jpg|Wisdom
++Fortune Rune.jpg|Fortune
++Bond Rune.jpg|Bond
++</gallery>
++
++Different Rune families contribute different stats. Rune placement and secondary stats both matter when planning a build.
++
++== Rune Words ==
++Specific combinations of Rune families can activate a Rune Word in the grid. The required combination and bonuses can be checked in the Runes interface.
+ 
+ == Obtaining ==
+ Runes can drop randomly from monster kills.
+ 
+
+--- baseline/Talismans.wiki@2026-10-24T05:30:18Z
++++ REVIEW-ONLY/Talismans.wiki
+@@ -29,8 +29,15 @@
+ 
+ == Types of Talismans ==
+ [[File:Fancytalismans.png|thumb]]
+ There are four Talisman types: Fury, Spirit, Iron, and Recovery.
++
++<gallery mode="packed" widths="96" heights="108">
++Talisman-fury.webp|Fury
++Talisman-spirit.webp|Spirit
++Talisman-iron.webp|Iron
++Talisman-recovery.webp|Recovery
++</gallery>
+ 
+ A Talisman's base type can be changed for 250 [[rubies]]. Changing type only changes the Talisman's base type and its corresponding base stats. Its level, sacrifice bonuses, and inscriptions are preserved.
+ 
+ === Talisman of Fury ===
