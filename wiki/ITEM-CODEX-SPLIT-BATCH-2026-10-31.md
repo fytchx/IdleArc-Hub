@@ -13,9 +13,9 @@
 
 ## Generated artifacts and reproducibility
 
-- User-facing conversation ZIP: `IdleArc_Item_Codex_42_Page_Preview_REVIEW_ONLY.zip` (not uploaded to GitHub). SHA-256 `1d9ec43c568396c63b15c87a3470ed4ddd74a994591a2520544408d0ced84e0a`.
+- User-facing conversation ZIP: `IdleArc_Item_Codex_42_Page_Preview_REVIEW_ONLY.zip` (not uploaded to GitHub). SHA-256 `ed91e6568188ce0930118abd5b066df8513bd0bd5cc2c88e61e1064a35b4e16c`.
 - XML inside ZIP: `Item_Codex_Split_REVIEW_ONLY.xml`, SHA-256 `fa163b9c36cc2e66ef735464c0dc62f0c3e1645345ac416f2b45e3f5ecb8c3b8`.
-- Standalone preview: `Item_Codex_Interactive_Preview.html`; click into any of 40 families, filter by known tier aliases and special items. This preview is **not** a Fandom-rendered page; no image pixels are embedded.
+- Standalone preview: `Item_Codex_Interactive_Preview.html`; click into any of 40 families, filter by known tier aliases and special items. This preview is **not** a Fandom-rendered page; no image pixels are embedded. It was browser-tested on a 390 × 844 Android-sized viewport: 40 cards, 6-stat-row item drill-down, alias search, 17 nonstandard unlock families, no horizontal document overflow and no JavaScript errors.
 - Baseline: `Item_Codex_REVIEW_ONLY.wikitext` from the October 27 snapshot; historical source data and initial 24 File-title mapping already documented at [asset review](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md).
 - Original historical page has 40 family sections. 40 implicit-range table bodies are exactly preserved. Six original rarity rows per family = **240 numeric/stat rows** moved to the corresponding family drafts. The drop-tier distribution table is also retained intact.
 - **No edits to actual Fandom, Arcana or other live pages.**

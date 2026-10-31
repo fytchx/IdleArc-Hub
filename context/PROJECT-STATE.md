@@ -13,7 +13,7 @@
 
 ## Work streams and open items
 
-**2026-10-31 Item Codex draft produced:** Generated complete 42-page review-only archive (one index, 40 family pages, one drop-tiers reference) plus standalone interactive HTML preview, from the dated October 27 XML, with 240 original implicit-range rows retained and all 40 legacy anchors. Still awaiting 16 authentic image uploads and live Fandom comparison before publishing. [Implementation record](../wiki/ITEM-CODEX-SPLIT-BATCH-2026-10-31.md). 
+**2026-10-31 Item Codex draft produced:** Generated complete 42-page review-only archive (one index, 40 family pages, one drop-tiers reference) plus standalone interactive HTML preview, from the dated October 27 XML, with 240 original implicit-range rows retained and all 40 legacy anchors. Interactive HTML preview passed mobile-sized browser checks (390×844: navigation, 40 items, alias search, filters, no page overflow). Still awaiting 16 authentic image uploads and live Fandom comparison before publishing. [Implementation record](../wiki/ITEM-CODEX-SPLIT-BATCH-2026-10-31.md). 
 
 **2026-10-31 Item Codex architecture confirmed:** The user wants a compact clickable `Item Codex` index and separate detail pages for each of 40 equipment families, rather than a massive progression page. Authentic images for ALL new special equipment must be found and packaged for upload. The earlier long-page icon preview is superseded as a proposed layout, though its 24 historic filename matches and 16 missing families remain research. Preserve the homepage and Combat untouched. [Detailed decision](../wiki/ITEM-CODEX-STRUCTURE-DECISION-2026-10-31.md).
 
