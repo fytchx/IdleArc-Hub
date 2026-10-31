@@ -1,0 +1,93 @@
+{
+  "source_snapshot": "Arcana extraction reports live /api/config/game 2026-10-28-005",
+  "source_url": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pathfinder-ml-xp.js",
+  "status": "historical-source-backed-unlocks",
+  "latest_client_verified": false,
+  "note": "Unlock levels are described by Arcana as config verified. Model XP bases included for compatibility but not separately verified as exact XP/kill at every ML.",
+  "biomes": [
+    {
+      "id": "verdant",
+      "name": "Verdant Woods",
+      "model_base": 4,
+      "unlock_ml": 0,
+      "order": 1
+    },
+    {
+      "id": "scorched",
+      "name": "Scorched Sands",
+      "model_base": 6,
+      "unlock_ml": 10,
+      "order": 2
+    },
+    {
+      "id": "murky",
+      "name": "Murky Depths",
+      "model_base": 8,
+      "unlock_ml": 30,
+      "order": 3
+    },
+    {
+      "id": "frozen",
+      "name": "Frozen Peaks",
+      "model_base": 10,
+      "unlock_ml": 45,
+      "order": 4
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Realm",
+      "model_base": 14,
+      "unlock_ml": 65,
+      "order": 5
+    },
+    {
+      "id": "infernal",
+      "name": "Infernal Pits",
+      "model_base": 20,
+      "unlock_ml": 90,
+      "order": 6
+    },
+    {
+      "id": "elder",
+      "name": "Elderwood",
+      "model_base": 24,
+      "unlock_ml": 115,
+      "order": 7
+    },
+    {
+      "id": "glass",
+      "name": "Glasslands",
+      "model_base": 27,
+      "unlock_ml": 150,
+      "order": 8
+    },
+    {
+      "id": "drowned",
+      "name": "Drowned Abyss",
+      "model_base": 30,
+      "unlock_ml": 185,
+      "order": 9
+    },
+    {
+      "id": "summit",
+      "name": "Shattered Summit",
+      "model_base": 33,
+      "unlock_ml": 220,
+      "order": 10
+    },
+    {
+      "id": "rift",
+      "name": "Umbral Rift",
+      "model_base": 36,
+      "unlock_ml": 260,
+      "order": 11
+    },
+    {
+      "id": "crown",
+      "name": "Oblivion's Crown",
+      "model_base": 39.6,
+      "unlock_ml": 300,
+      "order": 12
+    }
+  ]
+}

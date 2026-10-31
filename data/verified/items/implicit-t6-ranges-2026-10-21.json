@@ -1,0 +1,329 @@
+{
+  "source_snapshot": "2026-10-21-003 equipment implicit ranges as recorded in Arcana formula audit",
+  "source_url": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/upgrade-optimizer-slot-scaling-evidence-2026-10-25.md",
+  "status": "historical-config-snapshot",
+  "latest_client_verified": false,
+  "critical_warning": "T6 implicit source ranges are NOT an A1+0 base stat table. Do not use as raw displayed values or forecast A6/A8 gains without independently checked operations and rounding.",
+  "items": [
+    {
+      "name": "Broken Sword",
+      "slot": "main_hand",
+      "primary_stat": "melee_physical_damage",
+      "t6_min": 1430,
+      "t6_max": 2555,
+      "secondary_t6": null
+    },
+    {
+      "name": "Rags",
+      "slot": "chest",
+      "primary_stat": "defense",
+      "t6_min": 2012,
+      "t6_max": 3497,
+      "secondary_t6": null
+    },
+    {
+      "name": "Leather Cap",
+      "slot": "head",
+      "primary_stat": "defense",
+      "t6_min": 1330,
+      "t6_max": 2320,
+      "secondary_t6": null
+    },
+    {
+      "name": "Worn Gloves",
+      "slot": "hands",
+      "primary_stat": "defense",
+      "t6_min": 1103,
+      "t6_max": 1928,
+      "secondary_t6": null
+    },
+    {
+      "name": "Sandals of Starszy",
+      "slot": "feet",
+      "primary_stat": "defense",
+      "t6_min": 1103,
+      "t6_max": 1928,
+      "secondary_t6": null
+    },
+    {
+      "name": "Wooden Rod",
+      "slot": "main_hand",
+      "primary_stat": "magic_damage",
+      "t6_min": 1265,
+      "t6_max": 2240,
+      "secondary_t6": null
+    },
+    {
+      "name": "Wooden Bow",
+      "slot": "main_hand",
+      "primary_stat": "physical_damage",
+      "t6_min": 1210,
+      "t6_max": 2118,
+      "secondary_t6": null
+    },
+    {
+      "name": "Wooden Shield",
+      "slot": "off_hand",
+      "primary_stat": "block_chance",
+      "t6_min": 23,
+      "t6_max": 26,
+      "secondary_t6": null
+    },
+    {
+      "name": "Old Book",
+      "slot": "off_hand",
+      "primary_stat": "crit_damage",
+      "t6_min": 73,
+      "t6_max": 88,
+      "secondary_t6": null
+    },
+    {
+      "name": "Quiver",
+      "slot": "off_hand",
+      "primary_stat": "pet_mastery_level",
+      "t6_min": 6,
+      "t6_max": 6,
+      "secondary_t6": "strength_dexterity 25–31"
+    },
+    {
+      "name": "Warrior's Belt",
+      "slot": "belt",
+      "primary_stat": "life_on_hit",
+      "t6_min": 19,
+      "t6_max": 22,
+      "secondary_t6": null
+    },
+    {
+      "name": "Warrior's Ring",
+      "slot": "ring",
+      "primary_stat": "strength",
+      "t6_min": 100,
+      "t6_max": 124,
+      "secondary_t6": null
+    },
+    {
+      "name": "Warrior's Amulet",
+      "slot": "amulet",
+      "primary_stat": "strength",
+      "t6_min": 101,
+      "t6_max": 125,
+      "secondary_t6": null
+    },
+    {
+      "name": "Ranger's Belt",
+      "slot": "belt",
+      "primary_stat": "life_on_kill",
+      "t6_min": 46,
+      "t6_max": 55,
+      "secondary_t6": null
+    },
+    {
+      "name": "Ranger's Ring",
+      "slot": "ring",
+      "primary_stat": "dexterity",
+      "t6_min": 100,
+      "t6_max": 124,
+      "secondary_t6": null
+    },
+    {
+      "name": "Ranger's Amulet",
+      "slot": "amulet",
+      "primary_stat": "dexterity",
+      "t6_min": 101,
+      "t6_max": 125,
+      "secondary_t6": null
+    },
+    {
+      "name": "Torch",
+      "slot": "torch",
+      "primary_stat": "all_skills",
+      "t6_min": 3,
+      "t6_max": 3,
+      "secondary_t6": null
+    },
+    {
+      "name": "Adventurer's Ring",
+      "slot": "ring",
+      "primary_stat": "strength_dexterity",
+      "t6_min": 100,
+      "t6_max": 124,
+      "secondary_t6": null
+    },
+    {
+      "name": "Adventurer's Amulet",
+      "slot": "amulet",
+      "primary_stat": "strength_dexterity",
+      "t6_min": 101,
+      "t6_max": 125,
+      "secondary_t6": null
+    },
+    {
+      "name": "Rusty Dagger",
+      "slot": "main_hand",
+      "primary_stat": "dagger_physical_damage",
+      "t6_min": 452,
+      "t6_max": 807,
+      "secondary_t6": null
+    },
+    {
+      "name": "Scholar's Belt",
+      "slot": "belt",
+      "primary_stat": "all_attributes",
+      "t6_min": 102,
+      "t6_max": 126,
+      "secondary_t6": null
+    },
+    {
+      "name": "Scholar's Ring",
+      "slot": "ring",
+      "primary_stat": "intelligence",
+      "t6_min": 100,
+      "t6_max": 124,
+      "secondary_t6": null
+    },
+    {
+      "name": "Scholar's Amulet",
+      "slot": "amulet",
+      "primary_stat": "intelligence",
+      "t6_min": 101,
+      "t6_max": 125,
+      "secondary_t6": null
+    },
+    {
+      "name": "Greatsword",
+      "slot": "main_hand",
+      "primary_stat": "greatsword_physical_damage",
+      "t6_min": 2074,
+      "t6_max": 3705,
+      "secondary_t6": "strength 24–30"
+    },
+    {
+      "name": "Crossbow",
+      "slot": "main_hand",
+      "primary_stat": "crossbow_physical_damage",
+      "t6_min": 1694,
+      "t6_max": 2965,
+      "secondary_t6": "crit_chance 50–50"
+    },
+    {
+      "name": "Grand Staff",
+      "slot": "main_hand",
+      "primary_stat": "grand_staff_magic_damage",
+      "t6_min": 1771,
+      "t6_max": 3136,
+      "secondary_t6": "staff_intelligence 48–60"
+    },
+    {
+      "name": "Claws",
+      "slot": "main_hand",
+      "primary_stat": "claw_physical_damage",
+      "t6_min": 565,
+      "t6_max": 1009,
+      "secondary_t6": "claw_crit_chance 100–100"
+    },
+    {
+      "name": "Gnarled Stick",
+      "slot": "main_hand",
+      "primary_stat": "stick_physical_damage",
+      "t6_min": 950,
+      "t6_max": 1500,
+      "secondary_t6": "stick_pet_damage 50–50"
+    },
+    {
+      "name": "Wardplate",
+      "slot": "chest",
+      "primary_stat": "defense",
+      "t6_min": 1006,
+      "t6_max": 1749,
+      "secondary_t6": "flat_damage_reduction 4–5"
+    },
+    {
+      "name": "Bloodweave Vest",
+      "slot": "chest",
+      "primary_stat": "defense",
+      "t6_min": 1207,
+      "t6_max": 2098,
+      "secondary_t6": "vest_life_on_hit 10–13"
+    },
+    {
+      "name": "Harmonic Cuirass",
+      "slot": "chest",
+      "primary_stat": "defense",
+      "t6_min": 1207,
+      "t6_max": 2098,
+      "secondary_t6": "attack_pet_damage 19–22"
+    },
+    {
+      "name": "Visionary Hood",
+      "slot": "head",
+      "primary_stat": "defense",
+      "t6_min": 798,
+      "t6_max": 1392,
+      "secondary_t6": "helm_crit_chance 6–7"
+    },
+    {
+      "name": "Beast Crown",
+      "slot": "head",
+      "primary_stat": "defense",
+      "t6_min": 798,
+      "t6_max": 1392,
+      "secondary_t6": "helm_pet_damage 32–40"
+    },
+    {
+      "name": "Sage Diadem",
+      "slot": "head",
+      "primary_stat": "defense",
+      "t6_min": 798,
+      "t6_max": 1392,
+      "secondary_t6": "helm_all_skills 1–1"
+    },
+    {
+      "name": "Slayer Gauntlets",
+      "slot": "hands",
+      "primary_stat": "defense",
+      "t6_min": 552,
+      "t6_max": 964,
+      "secondary_t6": "glove_crit_chance 9–10"
+    },
+    {
+      "name": "Berserker Grips",
+      "slot": "hands",
+      "primary_stat": "defense",
+      "t6_min": 552,
+      "t6_max": 964,
+      "secondary_t6": "glove_attack_damage 32–40"
+    },
+    {
+      "name": "Symbiotic Handwraps",
+      "slot": "hands",
+      "primary_stat": "defense",
+      "t6_min": 607,
+      "t6_max": 1060,
+      "secondary_t6": "attack_pet_damage 19–22"
+    },
+    {
+      "name": "Swiftstride Boots",
+      "slot": "feet",
+      "primary_stat": "defense",
+      "t6_min": 662,
+      "t6_max": 1157,
+      "secondary_t6": "boots_double_hit 7–8"
+    },
+    {
+      "name": "Grounded Treads",
+      "slot": "feet",
+      "primary_stat": "defense",
+      "t6_min": 772,
+      "t6_max": 1350,
+      "secondary_t6": "boots_block_chance 9–10"
+    },
+    {
+      "name": "Pathfinder Treads",
+      "slot": "feet",
+      "primary_stat": "defense",
+      "t6_min": 662,
+      "t6_max": 1157,
+      "secondary_t6": "gold_exp_gain 18–20"
+    }
+  ]
+}

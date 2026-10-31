@@ -1,0 +1,13 @@
+# Operation Restore the Wiki: review queue
+
+**Status: not yet audited against a new full Fandom export.** Do not interpret these headings as completed checks.
+
+1. **Baseline:** retrieve a full current Fandom XML and media manifest; preserve the original, attribution and revisions.
+2. **Homepage:** capture accepted state and visual references. Check navigation, tables, image placement and smaller combat GIF treatment before further changes.
+3. **Core topics:** Pets, Runes / Runewords, Talismans, Combat, Equipment / Awakening, Skills, ML, Materials and game updates. Review actual XML pages rather than inventing page titles.
+4. **Image audit:** compare proposed image filenames with existing wiki uploads; normalize names, keep source/license, avoid duplicates, and use reviewed 50-image upload batches.
+5. **Mechanical audit:** cross-check against the versioned Hub dataset; flag older Arcana config, screenshot estimates and unconfirmed projections rather than silently upgrading their certainty.
+6. **Preview & publish:** check responsive markup, nested tables, infoboxes, internal links, citations and visual style. Produce a reviewed XML import candidate only. User publishes deliberately.
+7. **Record each page:** page title, original revision timestamp, source export, changes, images, validation status, proposed patch, and rollback source. Update [page registry](manifests/pages.json) only for actual pages established in an export.
+
+Previous source files mentioned in project conversations include `IdleArc_Wiki_Pack_v3_Import-1.xml`, `idlearc_pages_full.xml` (and variants), `IdleArc_Fandom_Wiki_Pack_v3_2026-10-23.zip`. Their exact locations/backing bytes still need confirmation; this note is an **inventory of names, not an uploaded backup**.

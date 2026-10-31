@@ -2,7 +2,7 @@
 
 **Start with reviewed game data.** Unsorted originals remain safely indexed in [Intake](intake/README.md) instead of crowding the clean data folders.
 
-**0 curated dataset(s) | 1 raw source reference(s)**
+**6 curated dataset(s) | 4 raw source reference(s)**
 
 ## Quick access
 
@@ -12,13 +12,32 @@
 
 ## Reviewed data by topic
 
-_No reviewed datasets yet. Start with the indexed raw source below, then promote verified records here._
+### Items and equipment
+
+- **[26 base affix roll definitions (unscaled)](data/verified/items/ordinary-affix-rolls-2026-09-30.json)** · config-2026-09-30-001 · verified · `items.ordinary-affix-rolls-2026-09-30`
+- **[40 equipment T6 implicit ranges (not A1 base stats)](data/verified/items/implicit-t6-ranges-2026-10-21.json)** · config-2026-10-21-003 · verified · `items.t6-implicit-ranges-2026-10-21`
+
+### Pets
+
+- **[Pet bonuses, affixes and compounding rules (Oct 9 snapshot)](data/verified/pets/pet-rules-2026-10-09.json)** · config-2026-10-09 · verified · `pets.compounding-rules-2026-10-09`
+
+### Skills and classes
+
+- **[Five classes, 15 branches and 90 skill records (Oct 9)](data/verified/skills/class-skill-trees-2026-10-09.json)** · config-2026-10-09 · verified · `skills.class-trees-2026-10-09`
+
+### Mastery levels and XP
+
+- **[12 biome unlock levels from Oct 28 config snapshot](data/verified/mastery/biome-unlocks-2026-10-28.json)** · config-2026-10-28-005 · verified · `mastery.biome-unlocks-2026-10-28`
+- **[Estimated ML 1-500 XP, screenshot observations and ETA model](data/estimated/mastery/ml-xp-journey-2026-10-30.json)** · research-2026-10-30 · estimated · `mastery.ml-xp-journey-2026-10-30`
 
 ## Raw originals (searchable, not yet reviewed)
 
 | Source | Version | Status | Original location |
 | --- | --- | --- | --- |
+| **Arcana Master Handoff October 12** (`arcana-handoff-2026-10-12`) | legacy | pending | [Open original](https://drive.google.com/file/d/1_wu3rAbq2y1HXK2J3v0tiE9O-4dptNBK/view?usp=drivesdk) |
 | **IdleArc 1.3.13 split APK source** (`idlearc-client-1.3.13-2026-10-30`) | 1.3.13 | pending | [Open original](https://drive.google.com/file/d/1oCMHyXkW5hx1kTLhfLi7x8TfhWx9BNrB/view?usp=drivesdk) |
+| **IdleArc prior memory snapshot** (`idlearc-memory-snapshot-legacy`) | legacy | pending | [Open original](https://drive.google.com/file/d/1cFxUiJOKiLowExXtXMiNWRBedndDK2pj/view?usp=drivesdk) |
+| **IdleArc Upgrade Materials spreadsheet** (`idlearc-upgrade-materials-spreadsheet-2026-10-17`) | config-2026-10-17-001 | pending | [Open original](https://docs.google.com/spreadsheets/d/11A8cQNrQreUcteugeEBHCAoeFA-AN_E5/edit?usp=drivesdk&ouid=108614518077399810240&rtpof=true&sd=true) |
 
 Raw files stay in their original storage until reviewed. This table is an **index**, not a copy or verified extraction.
 

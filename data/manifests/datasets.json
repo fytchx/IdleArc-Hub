@@ -1,4 +1,83 @@
 {
   "schema_version": 1,
-  "datasets": []
+  "datasets": [
+    {
+      "id": "pets.compounding-rules-2026-10-09",
+      "title": "Pet bonuses, affixes and compounding rules (Oct 9 snapshot)",
+      "category": "pets",
+      "game_version": "config-2026-10-09",
+      "status": "verified",
+      "path": "data/verified/pets/pet-rules-2026-10-09.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pet-rule-snapshot.js"
+      },
+      "updated_utc": "2026-10-31T02:30:00Z"
+    },
+    {
+      "id": "skills.class-trees-2026-10-09",
+      "title": "Five classes, 15 branches and 90 skill records (Oct 9)",
+      "category": "skills",
+      "game_version": "config-2026-10-09",
+      "status": "verified",
+      "path": "data/verified/skills/class-skill-trees-2026-10-09.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/verified-class-skills.js"
+      },
+      "updated_utc": "2026-10-31T02:30:00Z"
+    },
+    {
+      "id": "items.t6-implicit-ranges-2026-10-21",
+      "title": "40 equipment T6 implicit ranges (not A1 base stats)",
+      "category": "items",
+      "game_version": "config-2026-10-21-003",
+      "status": "verified",
+      "path": "data/verified/items/implicit-t6-ranges-2026-10-21.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/upgrade-optimizer-slot-scaling-evidence-2026-10-25.md"
+      },
+      "updated_utc": "2026-10-31T02:30:00Z"
+    },
+    {
+      "id": "items.ordinary-affix-rolls-2026-09-30",
+      "title": "26 base affix roll definitions (unscaled)",
+      "category": "items",
+      "game_version": "config-2026-09-30-001",
+      "status": "verified",
+      "path": "data/verified/items/ordinary-affix-rolls-2026-09-30.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/upgrade-optimizer-slot-scaling-evidence-2026-10-25.md"
+      },
+      "updated_utc": "2026-10-31T02:30:00Z"
+    },
+    {
+      "id": "mastery.biome-unlocks-2026-10-28",
+      "title": "12 biome unlock levels from Oct 28 config snapshot",
+      "category": "mastery",
+      "game_version": "config-2026-10-28-005",
+      "status": "verified",
+      "path": "data/verified/mastery/biome-unlocks-2026-10-28.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/src/pathfinder-ml-xp.js"
+      },
+      "updated_utc": "2026-10-31T02:30:00Z"
+    },
+    {
+      "id": "mastery.ml-xp-journey-2026-10-30",
+      "title": "Estimated ML 1-500 XP, screenshot observations and ETA model",
+      "category": "mastery",
+      "game_version": "research-2026-10-30",
+      "status": "estimated",
+      "path": "data/estimated/mastery/ml-xp-journey-2026-10-30.json",
+      "source": {
+        "type": "other",
+        "reference": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/PATHFINDER-ML-XP-185-500-2026-10-28.md"
+      },
+      "updated_utc": "2026-10-31T02:30:00Z"
+    }
+  ]
 }

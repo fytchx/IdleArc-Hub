@@ -1,0 +1,283 @@
+{
+  "source_snapshot": "2026-09-30-001 equipment affix definitions as recorded in Arcana formula audit",
+  "source_url": "https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/upgrade-optimizer-slot-scaling-evidence-2026-10-25.md",
+  "status": "historical-config-snapshot",
+  "latest_client_verified": false,
+  "critical_warning": "Raw unscaled base roll ranges. Not affix values at a given awakened/leveled equipment slot.",
+  "affixes": [
+    {
+      "name": "Blazing",
+      "stat": "damage_conversion_fire",
+      "raw_roll_min": 3,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Earthen",
+      "stat": "damage_conversion_earth",
+      "raw_roll_min": 3,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Evasive",
+      "stat": "dodge_chance",
+      "raw_roll_min": 0.5,
+      "raw_roll_max": 1,
+      "valid_items": [
+        "chest_armor",
+        "helmet",
+        "boots",
+        "gloves",
+        "shield",
+        "torch"
+      ]
+    },
+    {
+      "name": "of Ambulance",
+      "stat": "max_health",
+      "raw_roll_min": 10,
+      "raw_roll_max": 50,
+      "valid_items": [
+        "chest_armor",
+        "helmet",
+        "boots",
+        "gloves",
+        "amulet",
+        "ring",
+        "belt"
+      ]
+    },
+    {
+      "name": "of Fortification",
+      "stat": "local_flat_defense",
+      "raw_roll_min": 3,
+      "raw_roll_max": 10,
+      "valid_items": [
+        "chest_armor",
+        "helmet",
+        "boots",
+        "gloves"
+      ]
+    },
+    {
+      "name": "of Pet Damage",
+      "stat": "pet_damage_bonus",
+      "raw_roll_min": 2,
+      "raw_roll_max": 8,
+      "valid_items": [
+        "all"
+      ]
+    },
+    {
+      "name": "of the Bulwark",
+      "stat": "local_percent_defense",
+      "raw_roll_min": 10,
+      "raw_roll_max": 30,
+      "valid_items": [
+        "chest_armor",
+        "helmet",
+        "boots",
+        "gloves"
+      ]
+    },
+    {
+      "name": "of Warding",
+      "stat": "damage_reduction",
+      "raw_roll_min": 1,
+      "raw_roll_max": 3,
+      "valid_items": [
+        "chest_armor",
+        "helmet",
+        "shield",
+        "torch"
+      ]
+    },
+    {
+      "name": "Tidal",
+      "stat": "damage_conversion_water",
+      "raw_roll_min": 3,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Venomous",
+      "stat": "damage_conversion_poison",
+      "raw_roll_min": 3,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Verdant",
+      "stat": "damage_conversion_nature",
+      "raw_roll_min": 3,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Voltaic",
+      "stat": "damage_conversion_air",
+      "raw_roll_min": 3,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "of Bloodthirst",
+      "stat": "bloodthirst_percent",
+      "raw_roll_min": 1,
+      "raw_roll_max": 2,
+      "valid_items": [
+        "torch"
+      ]
+    },
+    {
+      "name": "of Crit Chance",
+      "stat": "critical_strike_chance",
+      "raw_roll_min": 1,
+      "raw_roll_max": 2,
+      "valid_items": [
+        "all"
+      ]
+    },
+    {
+      "name": "of Crit Damage",
+      "stat": "crit_damage",
+      "raw_roll_min": 1,
+      "raw_roll_max": 3,
+      "valid_items": [
+        "all"
+      ]
+    },
+    {
+      "name": "of Devastation",
+      "stat": "double_damage_chance",
+      "raw_roll_min": 1,
+      "raw_roll_max": 2,
+      "valid_items": [
+        "all"
+      ]
+    },
+    {
+      "name": "of Dexterity",
+      "stat": "dexterity",
+      "raw_roll_min": 2,
+      "raw_roll_max": 4,
+      "valid_items": [
+        "weapon",
+        "ring",
+        "amulet",
+        "belt"
+      ]
+    },
+    {
+      "name": "of Double Hit",
+      "stat": "double_hit_chance",
+      "raw_roll_min": 1,
+      "raw_roll_max": 2,
+      "valid_items": [
+        "weapon",
+        "amulet",
+        "ring",
+        "belt"
+      ]
+    },
+    {
+      "name": "of Experience",
+      "stat": "exp_gain",
+      "raw_roll_min": 1,
+      "raw_roll_max": 3,
+      "valid_items": [
+        "all"
+      ]
+    },
+    {
+      "name": "of Intelligence",
+      "stat": "intelligence",
+      "raw_roll_min": 2,
+      "raw_roll_max": 4,
+      "valid_items": [
+        "weapon",
+        "ring",
+        "amulet",
+        "belt"
+      ]
+    },
+    {
+      "name": "of Regeneration",
+      "stat": "life_on_hit",
+      "raw_roll_min": 1,
+      "raw_roll_max": 1,
+      "valid_items": [
+        "weapon",
+        "ring",
+        "amulet"
+      ]
+    },
+    {
+      "name": "of Strength",
+      "stat": "strength",
+      "raw_roll_min": 2,
+      "raw_roll_max": 4,
+      "valid_items": [
+        "weapon",
+        "ring",
+        "amulet",
+        "belt"
+      ]
+    },
+    {
+      "name": "of Striking",
+      "stat": "jewelry_flat_damage",
+      "raw_roll_min": 4,
+      "raw_roll_max": 10,
+      "valid_items": [
+        "ring",
+        "amulet",
+        "belt"
+      ]
+    },
+    {
+      "name": "of the Fortress",
+      "stat": "defense_percent",
+      "raw_roll_min": 3,
+      "raw_roll_max": 8,
+      "valid_items": [
+        "belt",
+        "ring",
+        "amulet"
+      ]
+    },
+    {
+      "name": "of Vampirism",
+      "stat": "life_on_kill",
+      "raw_roll_min": 3,
+      "raw_roll_max": 10,
+      "valid_items": [
+        "weapon",
+        "ring",
+        "amulet"
+      ]
+    },
+    {
+      "name": "of Wealth",
+      "stat": "gold_gain",
+      "raw_roll_min": 2,
+      "raw_roll_max": 5,
+      "valid_items": [
+        "all"
+      ]
+    }
+  ]
+}

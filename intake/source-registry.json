@@ -23,6 +23,73 @@
         "season-2"
       ],
       "notes": "Drive-hosted source only. ZIP not imported, parsed, or verified. Keep the unmodified original and review permissions before sharing."
+    },
+    {
+      "id": "idlearc-upgrade-materials-spreadsheet-2026-10-17",
+      "title": "IdleArc Upgrade Materials spreadsheet",
+      "kind": "spreadsheet",
+      "status": "pending",
+      "game_version": "config-2026-10-17-001",
+      "original_filename": "IdleArc_Upgrade_Materials.xlsx",
+      "size_bytes": 171085,
+      "storage": {
+        "provider": "google-drive",
+        "url": "https://docs.google.com/spreadsheets/d/11A8cQNrQreUcteugeEBHCAoeFA-AN_E5/edit?usp=drivesdk&ouid=108614518077399810240&rtpof=true&sd=true"
+      },
+      "added_on": "2026-10-30",
+      "tags": [
+        "materials",
+        "upgrade",
+        "awakening",
+        "pity",
+        "spreadsheet",
+        "historical"
+      ],
+      "notes": "Arcana's compressed upgrade materials module claims validation against 4,680 rows. Spreadsheet has not been rechecked or imported to Hub; do not label current 1.3.13."
+    },
+    {
+      "id": "idlearc-memory-snapshot-legacy",
+      "title": "IdleArc prior memory snapshot",
+      "kind": "continuity-note",
+      "status": "pending",
+      "game_version": "legacy",
+      "original_filename": "IDLEARC_MEMORY_SNAPSHOT.md",
+      "size_bytes": 10415,
+      "storage": {
+        "provider": "google-drive",
+        "url": "https://drive.google.com/file/d/1cFxUiJOKiLowExXtXMiNWRBedndDK2pj/view?usp=drivesdk"
+      },
+      "added_on": "2026-10-30",
+      "tags": [
+        "chat",
+        "memory",
+        "handoff",
+        "legacy",
+        "continuity"
+      ],
+      "notes": "Older chat/project memory file in Drive, not independently reconciled. Several apparent duplicates on Drive; preserve original, don't treat as verified mechanics."
+    },
+    {
+      "id": "arcana-handoff-2026-10-12",
+      "title": "Arcana Master Handoff October 12",
+      "kind": "continuity-note",
+      "status": "pending",
+      "game_version": "legacy",
+      "original_filename": "Arcana_Master_Handoff_2026-10-12.md",
+      "size_bytes": 18666,
+      "storage": {
+        "provider": "google-drive",
+        "url": "https://drive.google.com/file/d/1_wu3rAbq2y1HXK2J3v0tiE9O-4dptNBK/view?usp=drivesdk"
+      },
+      "added_on": "2026-10-30",
+      "tags": [
+        "arcana",
+        "handoff",
+        "rollback",
+        "history",
+        "legacy"
+      ],
+      "notes": "Historic Arcana continuity file. Do not treat deployment details as live without rechecking."
     }
   ]
 }
