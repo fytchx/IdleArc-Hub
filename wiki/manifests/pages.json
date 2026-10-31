@@ -1158,7 +1158,7 @@
       "restoration_priority": "highest",
       "older_import_would_revert_baseline_changes": true,
       "visual_draft": {
-        "status": "superseded-review-only",
+        "status": "review-only-split-42-pages",
         "based_on_export": "idlearc_pages_full(3).xml",
         "date": "2026-10-31",
         "families_total": 40,
@@ -1166,11 +1166,20 @@
         "icons_pending": 16,
         "source_sha256": "d3b2396759d27bc315466ccd2de13d616c6e0ed6efd64845919ae4c4a9ab73e6",
         "draft_sha256": "9417c283fc9e91862e9c33db00e395cf6a74306214105a24a7e7964eac85fe31",
-        "audit": "wiki/audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md",
+        "audit": "wiki/ITEM-CODEX-SPLIT-BATCH-2026-10-31.md",
         "asset_manifest": "wiki/manifests/item-codex-icon-map-2026-10-31.json",
         "live_comparison": "pending",
-        "publishing": "not approved; one-page preview replaced by index and family-page plan",
-        "artifact": "IdleArc_Item_Codex_Restoration_REVIEW_ONLY.zip generated in conversation; not uploaded to GitHub"
+        "publishing": "not approved",
+        "artifact": "IdleArc_Item_Codex_Restoration_REVIEW_ONLY.zip generated in conversation; not uploaded to GitHub",
+        "old_single_page_preview": "superseded",
+        "export_snapshot": "2026-10-27",
+        "review_package": "IdleArc_Item_Codex_42_Page_Preview_REVIEW_ONLY.zip",
+        "review_package_sha256": "1d9ec43c568396c63b15c87a3470ed4ddd74a994591a2520544408d0ced84e0a",
+        "xml_sha256": "fa163b9c36cc2e66ef735464c0dc62f0c3e1645345ac416f2b45e3f5ecb8c3b8",
+        "page_total": 42,
+        "family_pages": 40,
+        "legacy_family_anchors_retained": 40,
+        "tier_rows_preserved": 240
       },
       "architecture_decision": "wiki/ITEM-CODEX-STRUCTURE-DECISION-2026-10-31.md"
     },

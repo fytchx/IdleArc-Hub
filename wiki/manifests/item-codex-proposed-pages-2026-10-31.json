@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-31",
+  "status": "draft-only",
+  "proposed_page_count": 42,
+  "index_title": "Item Codex",
+  "drop_tiers_title": "Item Codex/Drop Tiers",
+  "group_counts": {
+    "Weapon": 9,
+    "Offhands": 3,
+    "Armor": 16,
+    "Jewellery": 11,
+    "Torch": 1
+  },
+  "family_pages": [
+    {
+      "title": "Item Codex/Broken Sword",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Wooden Rod",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Wooden Bow",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Rusty Dagger",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Greatsword",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Crossbow",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Grand Staff",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Claws",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Gnarled Stick",
+      "group": "Weapon"
+    },
+    {
+      "title": "Item Codex/Wooden Shield",
+      "group": "Offhands"
+    },
+    {
+      "title": "Item Codex/Old Book",
+      "group": "Offhands"
+    },
+    {
+      "title": "Item Codex/Quiver",
+      "group": "Offhands"
+    },
+    {
+      "title": "Item Codex/Rags",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Leather Cap",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Worn Gloves",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Sandals of Starszy",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Wardplate",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Bloodweave Vest",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Harmonic Cuirass",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Visionary Hood",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Beast Crown",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Sage Diadem",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Slayer Gauntlets",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Berserker Grips",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Symbiotic Handwraps",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Swiftstride Boots",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Grounded Treads",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Pathfinder Treads",
+      "group": "Armor"
+    },
+    {
+      "title": "Item Codex/Warrior's Belt",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Warrior's Ring",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Warrior's Amulet",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Ranger's Belt",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Ranger's Ring",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Ranger's Amulet",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Adventurer's Ring",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Adventurer's Amulet",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Scholar's Belt",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Scholar's Ring",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Scholar's Amulet",
+      "group": "Jewellery"
+    },
+    {
+      "title": "Item Codex/Torch",
+      "group": "Torch"
+    }
+  ],
+  "existing_historical_collisions": [],
+  "live_fandom_collisions_checked": false,
+  "import_not_approved": true,
+  "package_sha256": "1d9ec43c568396c63b15c87a3470ed4ddd74a994591a2520544408d0ced84e0a",
+  "xml_sha256": "fa163b9c36cc2e66ef735464c0dc62f0c3e1645345ac416f2b45e3f5ecb8c3b8"
+}

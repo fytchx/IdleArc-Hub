@@ -22,6 +22,8 @@
 
 | 2026-10-31 | `Item Codex` | [Review audit](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md) + [24-family icon map](manifests/item-codex-icon-map-2026-10-31.json); user-facing XML/wikitext ZIP generated in chat | Draft; historical 2026-10-27 page source only, no fresh live comparison | Not published by Hub |
 
+| 2026-10-31 | `Item Codex` split | [42-page draft record](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md), standalone HTML index preview and full XML/wikitext bundle available as conversation attachment | 40 family pages, compact directory, 1 drop-tier page; all review-only | Not published |
+
 ## Known image details
 
 - Filename referenced in the recovered combat XML: **`GLD_Player_Combat_Wiki.gif`**.

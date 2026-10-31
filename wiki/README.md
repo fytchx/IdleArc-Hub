@@ -1,5 +1,7 @@
 # Fandom wiki restoration workspace
 
+**Draft complete: [42-page review-only Item Codex bundle](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md)**. Actual Fandom publication blocked pending current-source comparison and authentic item images.
+
 **Active plan: [Compact Item Codex + 40 family pages](ITEM-CODEX-STRUCTURE-DECISION-2026-10-31.md)**. Earlier long-page preview superseded (historic filenames remain useful).
 
 **Prior asset audit: [Item Codex visual audit](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md)** · [24-file icon map](manifests/item-codex-icon-map-2026-10-31.json). Homepage and Combat are not in the active restoration queue because the user approved them.

@@ -25,4 +25,4 @@ The [October 31 visual pass](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md) propos
 
 ## Status
 
-**Architecture confirmed; implementation pending current Fandom comparison and authentic image upload package.** No source page, image or Fandom upload was published by this decision.
+**Architecture confirmed and 42-page review-only bundle prepared** ([implementation report](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md)). Actual Fandom comparison and authentic 16-image upload still pending. No source page, image or Fandom upload was published by this work.
