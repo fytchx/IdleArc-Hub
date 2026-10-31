@@ -35,5 +35,9 @@
 
 [Open the revised mobile guide](https://arcana-preview-app-preview.up.railway.app/#/wiki/article?id=ml-one-shot-milestone-guide-zane)
 
+## Editorial cross-check against BruTo (October 30)
+
+[Full side-by-side findings](ML-GUIDE-BRUTO-CROSSCHECK-2026-10-30.md). No missing core strategy. Recommended minor additions: consider tougher monster variants, maintain one-shot buffer overnight, name damage/farming presets, and distinguish Character EXP from ML XP. These are candidate lines, not yet added to preview. Do not import BruTo's Conflux 100-kill advice, secondary-only rune preference or ~12% monster HP scaling as verified facts.
+
 ## Next step
 Owner to inspect the preview's reading experience, factual wording, flow and item-priority examples. Add missing player-specific details after review. Only after explicit approval consider an isolated feature PR for production; never publish the Fandom wiki automatically.
