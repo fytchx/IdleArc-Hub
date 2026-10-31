@@ -13,6 +13,9 @@
 
 ## Work streams and open items
 
+**2026-10-31 authentic Item Codex assets FOUND:** The connected user-supplied Drive ZIP for IdleArc 1.3.13 was fetched; 16 previously missing authentic item WEBP images and 24 other family images were extracted from Flutter assets in `base.apk`. Created 16-file and optional full-40 image ZIPs and one repaired 42-page XML with exact image references and Android-friendly stat tables, SHA-256 `816f20015d6b43d5c36c9fe5d012ad62edf58c1ffa4b91983a0a497e8d80d7b5`. [Asset recovery record](../wiki/ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md). **Game data values not newly verified, Fandom media uploads and import remain unverified; do not imply publication.**
+
+
 **2026-10-31 wiki Item Codex import correction:** Owner reports poor live page layout and missing item images after XML import. Verified the source bug: 16 special pages contained no image embeds, 24 images used only historic titles, all pages had leading-space preformatted affixes and cramped five-column stat tables. Generated corrected 42-page review package with 40 expected File references, two-column stats and 240 source rows preserved; the current live media filenames still require verification. [Incident and repair record](../wiki/ITEM-CODEX-IMPORT-INCIDENT-2026-10-31.md).
 
 

@@ -1,4 +1,6 @@
-# Fandom wiki restoration workspace\n\n[Item Codex: 9 review-only XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md) (ZIP held in conversation; no live import).
+# Fandom wiki restoration workspace
+
+**Latest: [authentic 1.3.13 item images and full 42-page XML repair](ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md)**. The 16 missing icons are now recovered. Current live media uploads are not confirmed.\n\n[Item Codex: 9 review-only XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md) (ZIP held in conversation; no live import).
 
 **Draft complete: [42-page review-only Item Codex bundle](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md)**. Actual Fandom publication blocked pending current-source comparison and authentic item images.
 

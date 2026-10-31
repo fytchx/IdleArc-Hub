@@ -34,3 +34,7 @@
 5. Once the family pages are corrected, apply the index last only after review.
 
 **Status:** Repair package generated and offline validated. Not deployed or imported. Actual current media filenames remain unconfirmed.
+
+## Source-backed follow-up: real item images now recovered
+
+The previous review package was superseded by a source-backed image/media repair. On October 31 the user's real IdleArc 1.3.13 Drive ZIP was fetched. All 16 missing items and the other 24 family icons were located as real WEBP assets in `base.apk`; see [asset recovery and new XML](ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md). A new XML references exact extracted image file titles and retains the two-column mobile formatting. **Actual Fandom File uploads and newer live page revisions are still not verified**.
