@@ -16,7 +16,7 @@
 - **Game data:** inspect IdleArc 1.3.13 source safely, populate reviewed structured datasets and maintain original file references. The Hub currently has **11 curated entries** (historical config or explicitly estimated), not verified against 1.3.13.
 - **Pathfinder and optimizer:** verify item baselines, material scaling, affix growth, awakening, pity equations and A6/A8 projections.
 - **ML XP/ETA:** crowdsourced samples inform an explicitly estimated calculator, including current-to-target progress and any supported zone restrictions.
-- **ML guide draft:** A new milestone-first farming guide is available on Arcana Preview only. See [draft record](../arcana/ML-PROGRESSION-GUIDE-DRAFT-2026-10-30.md).
+- **ML guide draft & reading standard:** The owner requested a radically compact reading experience on October 30. [Decisions](DECISIONS.md) record the permanent rule: one combined masthead with progress loop, chapter picker and author, no giant tool grids, inline links only where useful. A review implementation is committed to the Arcana Preview branch; test deployment must be checked before claiming it is live. See [draft record](../arcana/ML-PROGRESSION-GUIDE-DRAFT-2026-10-30.md).
 - **Damage calculator:** user wanted Attack/Pet/Retaliation modes on the main site as a link-only tool, with no navigation. Verify actual release status.
 - **Arcana continuity:** review production GitHub-to-Railway checks, preserve data backups and verify restore procedures before modifying existing services.
 - **Integrations:** read-only reviewed data imports to Arcana and human-reviewed wiki changes are planned, not implemented.

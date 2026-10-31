@@ -12,7 +12,7 @@
 - Pathfinder: prioritize materials and biome-ordered monster drops; gold belongs last. Keep pity-aware minimum/expected/maximum behind an optional toggle. The equipment stat optimizer is separate.
 - Game data: the newest package reported here was IdleArc 1.3.13, indexed as an unprocessed Google Drive source in `intake/source-registry.json`. It has NOT been extracted or verified here. However, 11 historical source-backed/estimated research datasets are now indexed in `CATALOG.md` and `docs/RESEARCH-INDEX.md`.
 - Formula research: item base stats, affix scaling, ML XP/ETA and some A6/A8 projections remain partly estimated. Never present estimates as confirmed.
-- Arcana: consult the separate source and current deployment state before any code or live-site claims.
+- Arcana: **permanent editorial reading standard decided 2026-10-30**: a single compact masthead, real guide text visible on the first phone screen, inline contextual tool links instead of boxes, minimal chapter navigation and original contributor credit. See `context/DECISIONS.md`. Consult the separate source and current deployment state before any code or live-site claims.
 
 ## Workflow for a new conversation
 1. Read this file through connected GitHub, then check `CATALOG.md` and the relevant data or intake manifests.

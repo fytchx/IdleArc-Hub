@@ -27,5 +27,9 @@
 - Existing Monster Level guide, BruTo's guide and the earlier Season 2 guide supply player strategy context; avoid treating their upgrade priorities as universally proven.
 - Forge costs and ML ETA may include estimates; link Arcana's current Pathfinder ML XP, Upgrade Costs, Pet Affix and Pet Compound tools. Do not silently upgrade draft advice to verified game math.
 
+## Reading layout redesign · October 30 evening
+
+**Latest preview branch commit:** `3704845055b415607bccbaadccdce8e13299d5af`; requires Railway deployment/test confirmation, it is not production. This revision brings the ML guide, all ArcanaWiki articles, and native Journal posts under the [compact reading standard](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md): one smaller masthead (title, summary, author, chapter picker/share), a compact one-line progression loop inside the header, first chapter visible sooner, no repeated tool card stacks, and only two contextual inline Pathfinder links in this ML guide. Permanent user decision is recorded in [DECISIONS](../context/DECISIONS.md).
+
 ## Next step
 Owner to inspect the preview's reading experience, factual wording, flow and item-priority examples. Add missing player-specific details after review. Only after explicit approval consider an isolated feature PR for production; never publish the Fandom wiki automatically.
