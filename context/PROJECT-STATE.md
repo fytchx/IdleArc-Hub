@@ -12,8 +12,8 @@
 - Guides: factual, practical, concise, credited correctly, with easy chapter navigation and useful tool links. Never invent game mechanics.
 
 ## Work streams and open items
-- **Wiki restoration:** complete page/image inventory, audit each page, improve section imagery, produce a reviewed XML update and independently retrievable backup.
-- **Game data:** inspect IdleArc 1.3.13 source safely, populate reviewed structured datasets and maintain original file references. The Hub dataset registry currently has no verified entries.
+- **Wiki restoration:** historical export inventory created from 2026-10-27 full XML: 1,141 namespace pages including 217 main, 745 File. All 217 main pages indexed as unreviewed; still need fresh live XML and separate media backup. Improve section imagery, produce a reviewed XML update and independently retrievable backup.
+- **Game data:** inspect IdleArc 1.3.13 source safely, populate reviewed structured datasets and maintain original file references. The Hub currently has **11 curated entries** (historical config or explicitly estimated), not verified against 1.3.13.
 - **Pathfinder and optimizer:** verify item baselines, material scaling, affix growth, awakening, pity equations and A6/A8 projections.
 - **ML XP/ETA:** crowdsourced samples inform an explicitly estimated calculator, including current-to-target progress and any supported zone restrictions.
 - **Damage calculator:** user wanted Attack/Pet/Retaliation modes on the main site as a link-only tool, with no navigation. Verify actual release status.

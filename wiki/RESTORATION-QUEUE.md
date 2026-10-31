@@ -1,6 +1,6 @@
 # Operation Restore the Wiki: review queue
 
-**Status: not yet audited against a new full Fandom export.** Do not interpret these headings as completed checks.
+**Status: 217 historical main-page titles indexed from October 27 full XML, all unreviewed.** Read [historical export inventory](EXPORT-INVENTORY-2026-10-27.md). Not yet audited against a fresh live Fandom export. Do not interpret these headings as completed checks.
 
 1. **Baseline:** retrieve a full current Fandom XML and media manifest; preserve the original, attribution and revisions.
 2. **Homepage:** capture accepted state and visual references. Check navigation, tables, image placement and smaller combat GIF treatment before further changes.

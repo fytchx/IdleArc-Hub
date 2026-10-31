@@ -30,6 +30,10 @@
 - Damage model: [Arcana damage formula notes](https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/damage-formula.md); do not assume live validation.
 - [Fandom import workflow](https://github.com/fytchx/Arcana/blob/81368e2300748a4f438b7a818de4bf45f57e1727/docs/fandom-import-manager.md) documents style/attribution risks and lossless source retention requirements.
 
+## Wiki export baseline
+
+The historical [Fandom XML inventory](../wiki/EXPORT-INVENTORY-2026-10-27.md) contains 217 main pages and 745 file-description pages. All 217 main titles now appear in the [wiki page registry](../wiki/manifests/pages.json), each marked **unreviewed**. A separate 52-page correction XML is a candidate input only, not an imported update.
+
 ## Snapshot versus today's game
 
 - **Source-backed, older:** config tables and documented unlocks are known within their source snapshot.

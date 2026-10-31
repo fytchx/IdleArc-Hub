@@ -8,7 +8,7 @@
 - Independent community Fandom wiki: edited with reviewed MediaWiki XML, exports, and image uploads. Never assume the Hub automatically publishes wiki pages.
 
 ## Current work
-- Fandom restoration: carefully audit each page, preserve accepted style and existing links, add appropriate correctly named images. Mass upload batches of up to 50 images.
+- Fandom restoration: **217 historical main pages now indexed as unreviewed** from the dated October 27 full XML export, including preliminary media-reference checks. See `wiki/EXPORT-INVENTORY-2026-10-27.md`. Preserve style, existing links and image naming; up to 50 images per upload batch.
 - Pathfinder: prioritize materials and biome-ordered monster drops; gold belongs last. Keep pity-aware minimum/expected/maximum behind an optional toggle. The equipment stat optimizer is separate.
 - Game data: the newest package reported here was IdleArc 1.3.13, indexed as an unprocessed Google Drive source in `intake/source-registry.json`. It has NOT been extracted or verified here.
 - Formula research: item base stats, affix scaling, ML XP/ETA and some A6/A8 projections remain partly estimated. Never present estimates as confirmed.
