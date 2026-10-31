@@ -9,7 +9,7 @@
 5. **Consistent Arcana theme and Android polish.** Use theme tokens, readable type, touch targets and native navigation; any image is there to explain something. Keep cover art small enough not to push text below the fold.
 6. **No unreviewed release.** Preview the isolated Railway preview site before approving a live deployment; preserve rollback and separate Fandom work.
 
-**Implementation:** [Arcana source preview branch](https://github.com/fytchx/Arcana/tree/preview/ml-progression-guide-2026-10-30) with [editorial design system](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md). This is a branch-level implementation; production was not edited by this change.
+**Implementation:** [Arcana source preview branch](https://github.com/fytchx/Arcana/tree/preview/ml-progression-guide-2026-10-30) with [editorial design system](https://github.com/fytchx/Arcana/blob/preview/ml-progression-guide-2026-10-30/docs/ARCANA-READING-STANDARD.md). This implementation is live on the isolated [Arcana Preview](https://arcana-preview-app-preview.up.railway.app/#/wiki/article?id=ml-one-shot-milestone-guide-zane) at preview commit `390577c54d19a61b6146375a95bfdddc6aa8409e`; source and mobile regression checks passed. Production was not edited by this change.
 
 ## Project-wide decisions
 
