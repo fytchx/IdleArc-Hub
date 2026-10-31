@@ -20,6 +20,8 @@
 
 | 2026-10-30 | `Pets`, `Runes`, `Talismans` | [Visual change diff](patches/visual-batch01-2026-10-30.diff) and [review report](RESTORATION-BATCH01-2026-10-30.md) derived from the October 27 export. Chat package includes a three-page preview XML and full page wikitext | Draft, historical source; not live-checked | Unknown / not published by Hub |
 
+| 2026-10-31 | `Item Codex` | [Review audit](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md) + [24-family icon map](manifests/item-codex-icon-map-2026-10-31.json); user-facing XML/wikitext ZIP generated in chat | Draft; historical 2026-10-27 page source only, no fresh live comparison | Not published by Hub |
+
 ## Known image details
 
 - Filename referenced in the recovered combat XML: **`GLD_Player_Combat_Wiki.gif`**.

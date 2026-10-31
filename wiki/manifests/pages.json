@@ -1155,8 +1155,23 @@
       "namespace": 0,
       "audit_status": "unreviewed",
       "source_export": "idlearc_pages_full(3).xml",
-      "restoration_priority": "high",
-      "older_import_would_revert_baseline_changes": true
+      "restoration_priority": "highest",
+      "older_import_would_revert_baseline_changes": true,
+      "visual_draft": {
+        "status": "review-only",
+        "based_on_export": "idlearc_pages_full(3).xml",
+        "date": "2026-10-31",
+        "families_total": 40,
+        "icon_titles_matched": 24,
+        "icons_pending": 16,
+        "source_sha256": "d3b2396759d27bc315466ccd2de13d616c6e0ed6efd64845919ae4c4a9ab73e6",
+        "draft_sha256": "9417c283fc9e91862e9c33db00e395cf6a74306214105a24a7e7964eac85fe31",
+        "audit": "wiki/audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md",
+        "asset_manifest": "wiki/manifests/item-codex-icon-map-2026-10-31.json",
+        "live_comparison": "pending",
+        "publishing": "not approved",
+        "artifact": "IdleArc_Item_Codex_Restoration_REVIEW_ONLY.zip generated in conversation; not uploaded to GitHub"
+      }
     },
     {
       "title": "Item Codex/Upgrade Costs",
