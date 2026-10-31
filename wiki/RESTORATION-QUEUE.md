@@ -2,7 +2,7 @@
 
 **Status: 217 historical main-page titles indexed from October 27 full XML, all unreviewed.** Read [historical export inventory](EXPORT-INVENTORY-2026-10-27.md). Not yet audited against a fresh live Fandom export. Do not interpret these headings as completed checks.
 
-1. **Baseline:** retrieve a full current Fandom XML and media manifest; preserve the original, attribution and revisions.
+1. **Baseline:** until a fresh export is available, use the dated October 27 XML plus [post-export change ledger](POST-EXPORT-CHANGELOG.md) and exact recovered working files. Later obtain a full new Fandom XML and media manifest; preserve originals, attribution and revisions.
 2. **Homepage:** capture accepted state and visual references. Check navigation, tables, image placement and smaller combat GIF treatment before further changes.
 3. **Core topics:** Pets, Runes / Runewords, Talismans, Combat, Equipment / Awakening, Skills, ML, Materials and game updates. Review actual XML pages rather than inventing page titles.
 4. **Image audit:** compare proposed image filenames with existing wiki uploads; normalize names, keep source/license, avoid duplicates, and use reviewed 50-image upload batches.

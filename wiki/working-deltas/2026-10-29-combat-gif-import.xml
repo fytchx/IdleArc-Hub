@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="0.11" xml:lang="en" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.11/ http://www.mediawiki.org/xml/export-0.11/export-0.11.xsd">
+  <siteinfo>
+    <sitename>IdleArc Wiki</sitename>
+    <dbname>idlearc</dbname>
+    <base>https://idlearc.fandom.com/wiki/IdleArc_Wiki</base>
+    <generator>MediaWiki 1.43.9</generator>
+    <case>first-letter</case>
+    <namespaces>
+      <namespace key="-2" case="first-letter">Media</namespace>
+      <namespace key="-1" case="first-letter">Special</namespace>
+      <namespace key="0" case="first-letter"/>
+      <namespace key="1" case="first-letter">Talk</namespace>
+      <namespace key="2" case="first-letter">User</namespace>
+      <namespace key="4" case="first-letter">IdleArc Wiki</namespace>
+      <namespace key="6" case="first-letter">File</namespace>
+      <namespace key="10" case="first-letter">Template</namespace>
+      <namespace key="14" case="first-letter">Category</namespace>
+    </namespaces>
+  </siteinfo>
+  <page>
+    <title>Combat (Tab)</title>
+    <ns>0</ns>
+    <id>202</id>
+    <revision>
+      <id>100920101</id>
+      <timestamp>2026-10-29T21:38:23Z</timestamp>
+      <contributor>
+        <username>IdleArcWikiAudit</username>
+      </contributor>
+      <comment>Use original looping GIF in combat article; embed at native resolution to preserve animation.</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="3662" xml:space="preserve">The '''Combat tab''' is the main interface for regular [[Fighting monsters|monster combat]].
+
+It displays the current fight and provides access to monster selection, Biomes, Time Boosts, equipped Pets, and Session Stats.
+
+== Reading the Battle Screen ==
+
+[[File:GLD_Player_Combat_Wiki.gif|center|alt=IdleArc Combat tab showing a Warrior fighting a Drowned Wraith, with player and monster health, combat damage pop-ups, elemental labels, rewards and DPS.]]
+
+''Animated combat example. Click the image to view its file page.''
+
+The active encounter shows the player, the monster, and the results of combat as they happen. This example shows a Warrior fighting a Drowned Wraith.
+
+{| class="wikitable"
+! Display
+! What it shows
+|-
+| '''Player name and class'''
+| The player name and class appear above the green health bar.
+|-
+| '''Player health'''
+| Current and maximum HP appear within the green bar. Nearby indicators show combat events such as '''BLOCK''', incoming damage, and healing.
+|-
+| '''Monster and elements'''
+| The monster name appears above its elemental weakness labels. In the example, Drowned Wraith is shown with '''Mystery''' and '''Air'''.
+|-
+| '''Damage numbers'''
+| Damage appears as pop-up numbers over the encounter. Labels such as '''CRIT!''' and '''TITANIC!''', paw icons, and additional figures may appear alongside individual results.
+|-
+| '''Monster health'''
+| The red bar shows current and maximum monster HP. This example shows the monster at 0 HP.
+|-
+| '''Rewards'''
+| Gold and item or material rewards appear at the bottom of the fight panel when awarded.
+|-
+| '''DPS'''
+| The current DPS readout appears in the lower-right corner of the panel.
+|}
+
+The screen can show several damage results at once, so floating numbers may overlap. This image illustrates the interface, not the exact formula behind every damage indicator or multiplier.
+
+Detailed damage mechanics, elemental interactions, and defense rules are covered on their dedicated pages.
+
+{{main|Fighting monsters}}
+{{further|Stats}}
+{{further|Elements}}
+{{further|Retaliation}}
+
+== Monster and Biome Selection ==
+
+The Combat tab provides access to the current [[Biomes|Biome]] and monster selection.
+
+From this area, the player can change the monsters being fought and access the [[Elemental Conflux]].
+
+{{main|Biomes}}
+{{further|Monsters}}
+{{further|Elemental Conflux}}
+
+== Time Boosts ==
+
+Active [[Time Boosts]] are displayed and managed from the Combat interface.
+
+{{main|Time Boosts}}
+
+== Equipped Pets ==
+
+[[File:Equipped_Pets.jpg|300px|center|link=]]
+
+The Combat tab displays equipped [[Pets]] and Pet preset controls.
+
+The previous interface documentation records three Pet preset slots and Premium Auto Match functionality.
+
+{{main|Pets}}
+
+== Session Stats ==
+
+Session Stats tracks results from regular monster combat over the current tracked session.
+
+The current detailed list of Session Stats is maintained on [[Fighting monsters#Session Stats]] so the same data does not need to be maintained on two pages.
+
+{{main|Fighting monsters#Session Stats}}
+
+== Interface vs. Mechanics ==
+
+This page documents the '''Combat interface'''.
+
+For the underlying systems, use the dedicated reference pages:
+
+{| class="wikitable"
+! Topic
+! Reference
+|-
+| Regular monster combat
+| [[Fighting monsters]]
+|-
+| Combat stats and damage calculations
+| [[Stats]]
+|-
+| Elements and elemental damage
+| [[Elements]]
+|-
+| Combat Stances
+| [[Combat Stance]]
+|-
+| Monsters
+| [[Monsters]]
+|-
+| Biomes
+| [[Biomes]]
+|}
+
+== Related Pages ==
+
+* [[Fighting monsters]]
+* [[Stats]]
+* [[Elements]]
+* [[Combat Stance]]
+* [[Pets]]
+* [[Time Boosts]]
+* [[Biomes]]
+
+[[Category:Tab]]
+[[Category:Tabs]]
+</text>
+    </revision>
+  </page>
+  <page>
+    <title>Fighting monsters</title>
+    <ns>0</ns>
+    <id>326</id>
+    <revision>
+      <id>100920102</id>
+      <timestamp>2026-10-29T21:38:23Z</timestamp>
+      <contributor>
+        <username>IdleArcWikiAudit</username>
+      </contributor>
+      <comment>Use original looping GIF in combat article; embed at native resolution to preserve animation.</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="1605" xml:space="preserve">'''Fighting monsters''' is the core combat loop in IdleArc.
+
+Normal combat contributes Character Level experience, Gold, drops, and Monster Level progress when the applicable progression rules are active.
+
+== Combat Display ==
+
+[[File:GLD_Player_Combat_Wiki.gif|center|alt=IdleArc combat screenshot displaying a Drowned Wraith, health bars, BLOCK, damage results including CRIT and TITANIC, loot and DPS.]]
+
+''Animated combat example. Click the image to view its file page.''
+
+During normal combat, the fight panel shows player and monster HP, floating damage results, elemental weakness labels, healing, blocked attacks, rewards, and a DPS readout. Individual damage results may be accompanied by labels such as '''CRIT!''' and '''TITANIC!'''.
+
+For an explanation of where these indicators appear, see [[Combat (Tab)#Reading the Battle Screen|Reading the Battle Screen]].
+
+== Damage types ==
+Builds can focus on direct Attack Damage, Pet Damage, or hybrid scaling. Season 2 also expands [[Retaliation]] as a dedicated counter-attack path.
+
+== Defense ==
+Defense reduces incoming damage on a scaling curve. The curve becomes harder to climb as Monster Level rises.
+
+Defense also strengthens Retaliation.
+
+Flat Damage Reduction is applied separately and does not weaken with Monster Level in the same way.
+
+== Monster Level progress ==
+Within affected Biomes, the weakest monster contributes less toward the next Monster Level and the strongest contributes more. Early Biomes are exempt.
+
+== See also ==
+* [[Combat Stance]]
+* [[Stats]]
+* [[Monster Level]]
+* [[Retaliation]]
+* [[Pets]]
+
+[[Category:Combat]]
+</text>
+    </revision>
+  </page>
+</mediawiki>

@@ -188,7 +188,10 @@
       "title": "Combat (Tab)",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "working_candidate": "wiki/working-deltas/2026-10-29-combat-gif-import.xml",
+      "working_candidate_date": "2026-10-29",
+      "publication_status": "unknown"
     },
     {
       "title": "Salvaging",
@@ -356,7 +359,10 @@
       "title": "Fighting monsters",
       "namespace": 0,
       "audit_status": "unreviewed",
-      "source_export": "idlearc_pages_full(3).xml"
+      "source_export": "idlearc_pages_full(3).xml",
+      "working_candidate": "wiki/working-deltas/2026-10-29-combat-gif-import.xml",
+      "working_candidate_date": "2026-10-29",
+      "publication_status": "unknown"
     },
     {
       "title": "Combat (disambiguation)",
