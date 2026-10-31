@@ -15,6 +15,8 @@
 - The Monster Material Exchange makes early monster-material saving potentially valuable late-game. Do not indiscriminately spend materials to even out every forge slot.
 - **Retaliation Warrior:** chest, base helm, gloves/boots, jewelry/belt, weapon/shield, then Torch. A strong base helm can outperform Sage Diadem's ACS for the author's build; compare actual results.
 - Attack: weapons, jewelry/belt, Berserker Grips, Harmonic Cuirass, Torch/Sage Diadem, boots.
+- Harmony: weapon, jewelry/belt, Symbiotic Handgrips/Harmonic Cuirass, Torch/Sage Diadem, boots.
+- Pure Pet Damage: no confident slot order yet; build-specific damage testing is needed.
 - Keep progressing if one-shotting even if some forge slots lag behind. At ML 290, a player who one-shots is better positioned to push the ML 300 unlock than upgrade merely for completion.
 - Test the strongest one-shot-friendly monster for its +10% ML XP bonus from Murky Depths onward. Frenzy extra kills do not award ML XP; damage gear can be better for pushing ML if the loot set loses one-shot reliability.
 - User was already beyond ML 260 when material exchange arrived; hypothetical fresh-character saving strategy is **not** claimed as firsthand testing.
