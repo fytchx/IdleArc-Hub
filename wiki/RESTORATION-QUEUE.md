@@ -1,5 +1,7 @@
 # Operation Restore the Wiki: review queue
 
+**Every future batch follows [Golden Standard 2.0](GOLDEN-STANDARD-2.md):** verified content, answer-first mobile layout, real game assets, existing-history protection, image ZIP + one XML + QA and rollback source. XML parsing alone does not establish an approved or successful live release.
+
 **Status: 217 historical main-page titles indexed from October 27 full XML, all still awaiting factual/live review. Baseline structural scan completed October 30 (154 content pages + 63 redirects).** Read [historical export inventory](EXPORT-INVENTORY-2026-10-27.md). Not yet audited against a fresh live Fandom export. Do not interpret these headings as completed checks.
 
 Read [Phase 1 structural audit](audits/BASELINE-STRUCTURAL-AUDIT-2026-10-30.md) before editing; old 52-page import can revert newer changes.\n\n1. **Baseline:** until a fresh export is available, use the dated October 27 XML plus [post-export change ledger](POST-EXPORT-CHANGELOG.md) and exact recovered working files. Later obtain a full new Fandom XML and media manifest; preserve originals, attribution and revisions.

@@ -1,5 +1,7 @@
 # Fandom wiki restoration workspace
 
+**MANDATORY EDITORIAL STANDARD: [Golden Standard 2.0](GOLDEN-STANDARD-2.md)**. Read before any Fandom page work. Recovery is based on original September contributor/style-guide XML plus the October reader-first and authentic-asset workflow; reconstructed, not a lost document copied verbatim.
+
 **Latest: [authentic 1.3.13 item images and full 42-page XML repair](ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md)**. The 16 missing icons are now recovered. Current live media uploads are not confirmed.\n\n[Item Codex: 9 review-only XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md) (ZIP held in conversation; no live import).
 
 **Draft complete: [42-page review-only Item Codex bundle](ITEM-CODEX-SPLIT-BATCH-2026-10-31.md)**. Actual Fandom publication blocked pending current-source comparison and authentic item images.

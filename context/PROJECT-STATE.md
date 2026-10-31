@@ -2,6 +2,10 @@
 
 **Working snapshot: 2026-10-30.** Historical decisions and reported status, not proof that a site is deployed or a formula correct.
 
+## Golden Standard 2.0 (Fandom)
+
+Recovered a historical `Wiki Editing Guide` and `Style guide/Layout` from a September 14 2026 Library XML. Combined them with the owner's October 30 reader-first decisions and the October 31 authentic-image + single-XML workflow. **Canonical document:** [wiki/GOLDEN-STANDARD-2.md](../wiki/GOLDEN-STANDARD-2.md). This is a reconstructed standard, not a verbatim recovered lost master document. Apply it before any future Fandom edits; no live pages changed by recording the policy.
+
 ## Established preferences
 - One private `IdleArc-Hub` stores shared, versioned reference information. Arcana and the Fandom wiki remain independent.
 - Preserve original, messy sources in an indexed intake rather than scattering them through curated data. Never silently replace originals.
