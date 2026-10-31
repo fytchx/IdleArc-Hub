@@ -1,0 +1,33 @@
+# Local/private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets/
+private/
+backups/private/
+
+# Raw app builds, packet captures, database backups and large archives:
+*.apk
+*.apks
+*.aab
+*.pcap
+*.pcapng
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Tooling
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc

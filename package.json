@@ -1,0 +1,13 @@
+{
+  "name": "idlearc-hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shared data index and validation for Arcana and IdleArc wiki",
+  "scripts": {
+    "check": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
