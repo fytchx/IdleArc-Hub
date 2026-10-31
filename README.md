@@ -2,13 +2,19 @@
 
 **A shared, versioned home for IdleArc game data, wiki source, artwork references, and research used by Arcana and the community-maintained Fandom wiki.**
 
-> **Status: organized foundation (2026-10-30).** The verified dataset registry is still empty; one raw source is indexed. No automatic sync, publishing, or production backup is enabled. The live Arcana site and Fandom wiki have not been changed.
+> **Status: first research library loaded (2026-10-30).** **11 versioned datasets** (8 older source-backed snapshots, 3 research models/estimates), **4 raw source references**, and **217 historical Fandom main pages indexed as unreviewed**. No live site edits, automatic synchronization, or production backup are enabled.
 
 ## Conversation continuity
 
 **[Start here: IdleArc handoff](START-HERE.md)** · [Current work and decisions](context/PROJECT-STATE.md) · [ChatGPT Project instructions](context/CHATGPT-PROJECT-INSTRUCTIONS.md)
 
 If you're starting another IdleArc chat, the connected GitHub app can retrieve these private files when asked. Put the Project instructions into your ChatGPT Project settings for consistent retrieval across chats. This is a reference workflow, **not** a live background sync.
+
+## First research import
+
+[Research overview](docs/RESEARCH-INDEX.md) · [Historical Fandom export audit](wiki/EXPORT-INVENTORY-2026-10-27.md) · [217-page review queue](wiki/manifests/pages.json)
+
+**Caution:** imported config snapshots reflect dates in September/October 2026, not an independently verified 1.3.13 extraction. All observed-versus-estimated ML values retain their original limitations. The complete original Fandom XML and artwork bytes are **not** stored in this repository.
 
 ## Find something quickly
 

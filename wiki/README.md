@@ -1,7 +1,9 @@
-# Fandom wiki workspace
+# Fandom wiki restoration workspace
 
-This space will hold reviewed page indexes, export manifests, editorial rules, and public-safe XML candidates.
+[Historical full export audit](EXPORT-INVENTORY-2026-10-27.md) · [Main page inventory](manifests/pages.json) · [Restoration queue](RESTORATION-QUEUE.md)
 
-**Not the live wiki.** No wiki export or media archive has been imported yet. Mass edits must be compared with the current Fandom content, preserve MediaWiki markup and contributor attribution, and be approved before publication.
+The October 27 historical XML yielded **1,141 total exported namespace pages**, including **217 main-namespace pages** and **745 File-namespace descriptions**. All **217 main pages** are indexed as `unreviewed`. A separate user-provided correction XML has 52 candidate main pages.
 
-Suggested editorial checkpoints: original page XML, proposed changes, image/filename match, licensing, game-version checks, preview/screenshots, and rollback export.
+The original XML and binary media are **not stored in this GitHub repository**. The original files are accessible through the user's earlier Library uploads, subject to their availability. This is not a verified live Fandom export, and the media descriptions alone do not prove image bytes exist or are licensed.
+
+No Fandom changes have been published. Continue with a fresh full export, page-by-page comparison, working links, authentic attribution, asset/license checks, responsive previews and a separately restorable backup. Up to 50 media uploads per batch are possible with the user's tooling.
