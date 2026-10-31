@@ -49,5 +49,24 @@ for (const [path, key] of [['assets/manifest.json','assets'],['wiki/manifests/pa
   const item = await readJSON(path);
   if (item) verify(item.schema_version === 1 && Array.isArray(item[key]), path + ': invalid structure');
 }
+
+// Intake registry: source pointers must remain searchable and truthful.
+const intake = await readJSON('intake/source-registry.json');
+if(intake){
+ verify(intake.schema_version === 1 && Array.isArray(intake.sources), 'Invalid intake registry');
+ const ids = new Set();
+ for(const s of intake.sources || []){
+  verify(typeof s.id==='string' && /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(s.id), 'Invalid intake source ID');
+  verify(!ids.has(s.id), 'Duplicate intake source ID: '+s.id);
+  ids.add(s.id);
+  verify(typeof s.title==='string' && s.title.trim()!=='', s.id+': missing intake title');
+  verify(['pending','reviewing','processed','archived'].includes(s.status), s.id+': unsupported intake status');
+  verify(typeof s.original_filename==='string' && s.original_filename.trim()!=='', s.id+': original filename missing');
+  verify(Array.isArray(s.tags) && s.tags.every(t=>typeof t==='string'&&t.trim()), s.id+': invalid search tags');
+  verify(/^\d{4}-\d{2}-\d{2}$/.test(s.added_on||''), s.id+': bad intake date');
+  verify(['google-drive','github','local','other'].includes(s.storage?.provider), s.id+': unsupported storage provider');
+  verify(typeof s.storage?.url==='string' && /^https:\/\/[^\s]+$/.test(s.storage.url), s.id+': source must have HTTPS URL');
+ }
+}
 if (errors.length) { console.error('Hub validation failed:\n' + errors.map(e => '- ' + e).join('\n')); process.exitCode = 1; }
 else console.log('IdleArc Hub metadata validation passed: ' + (catalog?.datasets?.length || 0) + ' datasets indexed.');

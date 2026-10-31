@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Shared data index and validation for Arcana and IdleArc wiki",
   "scripts": {
-    "check": "node scripts/validate.mjs"
+    "check": "node scripts/validate.mjs && node scripts/build-catalog.mjs --check",
+    "catalog": "node scripts/build-catalog.mjs",
+    "search": "node scripts/search.mjs"
   },
   "engines": {
     "node": ">=22"

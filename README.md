@@ -2,7 +2,17 @@
 
 **A shared, versioned home for IdleArc game data, wiki source, artwork references, and research used by Arcana and the community-maintained Fandom wiki.**
 
-> **Status: foundation only (2026-10-30).** The manifests are empty, and no automatic sync, wiki publishing, or production backup is enabled yet. The live Arcana site and Fandom wiki have not been changed.
+> **Status: organized foundation (2026-10-30).** The verified dataset registry is still empty; one raw source is indexed. No automatic sync, publishing, or production backup is enabled. The live Arcana site and Fandom wiki have not been changed.
+
+## Find something quickly
+
+**[Open the catalog →](CATALOG.md)** · [Search and intake guide](docs/SEARCH-AND-INTAKE.md) · [Unsorted source registry](intake/source-registry.json)
+
+- **Need an item, rune, pet, combat formula or upgrade cost?** Browse the catalog's topic headings. Verified values and estimates live in separate locations.
+- **Need an old ZIP, screenshot collection, wiki export or unprocessed file?** Find its original location through the searchable **Intake** registry. Originals are preserved outside the clean library.
+- **Need to find something fast?** Search the repo for a version, filename, tag or record ID. On a computer, `npm run search -- "term"` searches both curated and raw-source metadata.
+
+Current state: the IdleArc 1.3.13 Drive package is indexed as a **pending raw source**, not yet extracted or verified. No consumer automatically imports Hub updates.
 
 ## Why this exists
 
@@ -22,6 +32,8 @@ Maintain game facts in one place while keeping projects independent. A verified 
 
 | Path | Purpose |
 | --- | --- |
+| `CATALOG.md` | Human-friendly discovery page: reviewed data first, raw sources below |
+| `intake/` | Searchable index of unprocessed originals kept in external storage |
 | `data/verified/` | Source-backed, independently checked game facts |
 | `data/estimated/` | Models, extrapolations, and unverified values, visibly labeled |
 | `data/manifests/` | Versioned index of datasets and their source information |
@@ -33,7 +45,7 @@ Maintain game facts in one place while keeping projects independent. A verified 
 | `docs/` | Architecture, review, integration, and recovery procedures |
 | `scripts/` | Local consistency checks |
 
-Read [architecture](docs/ARCHITECTURE.md), [data standards](docs/DATA-STANDARDS.md), [integration](docs/INTEGRATION.md), and [recovery](docs/BACKUP-RECOVERY.md).
+Read [search and intake](docs/SEARCH-AND-INTAKE.md), [architecture](docs/ARCHITECTURE.md), [data standards](docs/DATA-STANDARDS.md), [integration](docs/INTEGRATION.md), and [recovery](docs/BACKUP-RECOVERY.md).
 
 ## Rules that matter
 
