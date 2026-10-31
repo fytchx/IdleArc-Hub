@@ -1,6 +1,6 @@
 # Item Codex restoration: equipment imagery and compact navigation
 
-**Date:** 2026-10-31. **Review only. NOT published to Fandom.**
+**Date:** 2026-10-31. **Historical asset audit only. Old single-page design is SUPERSEDED by the [confirmed multi-page structure](../ITEM-CODEX-STRUCTURE-DECISION-2026-10-31.md). NOT published to Fandom.**
 
 ## Scope and protected areas
 

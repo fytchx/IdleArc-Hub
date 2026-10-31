@@ -1,6 +1,8 @@
 # Fandom wiki restoration workspace
 
-**Active focus: [Item Codex visual audit](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md)** · [24-file icon map](manifests/item-codex-icon-map-2026-10-31.json). Homepage and Combat are not in the active restoration queue because the user approved them.
+**Active plan: [Compact Item Codex + 40 family pages](ITEM-CODEX-STRUCTURE-DECISION-2026-10-31.md)**. Earlier long-page preview superseded (historic filenames remain useful).
+
+**Prior asset audit: [Item Codex visual audit](audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md)** · [24-file icon map](manifests/item-codex-icon-map-2026-10-31.json). Homepage and Combat are not in the active restoration queue because the user approved them.
 
 [Post-export change ledger](POST-EXPORT-CHANGELOG.md) · [Recoverable working XML](working-deltas/README.md) · [Historical full export audit](EXPORT-INVENTORY-2026-10-27.md) · [Main page inventory](manifests/pages.json) · [Restoration queue](RESTORATION-QUEUE.md)
 

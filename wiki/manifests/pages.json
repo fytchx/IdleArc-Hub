@@ -1158,7 +1158,7 @@
       "restoration_priority": "highest",
       "older_import_would_revert_baseline_changes": true,
       "visual_draft": {
-        "status": "review-only",
+        "status": "superseded-review-only",
         "based_on_export": "idlearc_pages_full(3).xml",
         "date": "2026-10-31",
         "families_total": 40,
@@ -1169,9 +1169,10 @@
         "audit": "wiki/audits/ITEM-CODEX-VISUAL-PASS-2026-10-31.md",
         "asset_manifest": "wiki/manifests/item-codex-icon-map-2026-10-31.json",
         "live_comparison": "pending",
-        "publishing": "not approved",
+        "publishing": "not approved; one-page preview replaced by index and family-page plan",
         "artifact": "IdleArc_Item_Codex_Restoration_REVIEW_ONLY.zip generated in conversation; not uploaded to GitHub"
-      }
+      },
+      "architecture_decision": "wiki/ITEM-CODEX-STRUCTURE-DECISION-2026-10-31.md"
     },
     {
       "title": "Item Codex/Upgrade Costs",
