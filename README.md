@@ -58,6 +58,6 @@ npm run check
 
 ## Visibility and permissions
 
-**This repository is currently public.** Publish only redistributable data you are comfortable sharing. Keep credentials, private user exports, raw APK/APKS files, and sensitive backups in properly restricted storage. Changing the repo to private is a separate GitHub Settings action.
+**This repository is private (confirmed 2026-10-30).** Access is limited by GitHub permissions, but do not treat it as a secret vault. Keep credentials, private user exports, raw APK/APKS files, and sensitive backups in purpose-built restricted storage. Review licensing and redistribution rights before publishing anything outside this repository.
 
 This is an independent community knowledge project, not an official IdleArc game service.
