@@ -49,7 +49,7 @@
 | Source | Version | Status | Original location |
 | --- | --- | --- | --- |
 | **Arcana Master Handoff October 12** (`arcana-handoff-2026-10-12`) | legacy | pending | [Open original](https://drive.google.com/file/d/1_wu3rAbq2y1HXK2J3v0tiE9O-4dptNBK/view?usp=drivesdk) |
-| **IdleArc 1.3.13 split APK source** (`idlearc-client-1.3.13-2026-10-30`) | 1.3.13 | pending | [Open original](https://drive.google.com/file/d/1oCMHyXkW5hx1kTLhfLi7x8TfhWx9BNrB/view?usp=drivesdk) |
+| **IdleArc 1.3.13 split APK source** (`idlearc-client-1.3.13-2026-10-30`) | 1.3.13 | reviewing | [Open original](https://drive.google.com/file/d/1oCMHyXkW5hx1kTLhfLi7x8TfhWx9BNrB/view?usp=drivesdk) |
 | **IdleArc prior memory snapshot** (`idlearc-memory-snapshot-legacy`) | legacy | pending | [Open original](https://drive.google.com/file/d/1cFxUiJOKiLowExXtXMiNWRBedndDK2pj/view?usp=drivesdk) |
 | **IdleArc Upgrade Materials spreadsheet** (`idlearc-upgrade-materials-spreadsheet-2026-10-17`) | config-2026-10-17-001 | pending | [Open original](https://docs.google.com/spreadsheets/d/11A8cQNrQreUcteugeEBHCAoeFA-AN_E5/edit?usp=drivesdk&ouid=108614518077399810240&rtpof=true&sd=true) |
 
