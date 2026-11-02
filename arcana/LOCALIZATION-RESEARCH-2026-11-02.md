@@ -23,3 +23,15 @@ Suggested phased approach, **proposal only, not implemented**:
 5. Prefer original-language fallback, "Auto-translated · View original", opt-in or supported detection for browser/device locale, translation quality disclosure, and use a translation-aware content revision cache. Keep translation separate from public source/wiki publishing and protect /data.
 
 No Arcana deployment authorized or performed by this investigation.
+
+## Arcana Test implementation: 12-language UI phase 1 (2026-11-02)
+
+- Owner explicitly authorized **TEST ONLY** for all 12 supported languages, no provider fees, with user-generated/player guide translation postponed. Imperfect UI translations during preview are acceptable; hold production until the feature alone passes review.
+- Work tracked in Arcana draft [PR #86](https://github.com/fytchx/Arcana/pull/86) from feature branch `feature/localization-12-languages-20261102`, based on current production commit `b8455405eae33fdbd96bcd9a8af37270ed78e24e`. PR is **not merged**.
+- Native-name header selector, 12 languages, saved local preference and browser detection; 110 curated English UI strings with human-authored localized values for each of 11 non-English locales; exact-match DOM translation of visible text and common input labels, with English fallback; local date display; no translation API, fee or new server dependency.
+- Protected rich article/guide and Handbook prose from partial automatic substitution. This is **interface-first coverage**, not a claim that the entire website, all games terms or guides are translated. Legacy /classic, user submissions, Handbook prose, featured guide prose and long descriptive content still require later scoped work.
+- Added pure localization tests and a Playwright 390px/360px browser test switching all 12 languages, testing persistence and horizontal overflow. CI workflow extended to execute it.
+- On 2026-11-02, Railway `Arcana Preview` / `Arcana-Test` was connected to this feature branch; latest deployment of commit `9501bcc4e374378e030bba323b874e7f581b1f7e` returned **SUCCESS**. Do not confuse this with live: `Arcana Clean Staging` / `Arcana Live` on `main` was untouched, and preview's separate `/data` mount stayed in place.
+- GitHub `Arcana Checks / source` passed at latest SHA. Mobile CI was still running when this note was written. Review live CI and exact preview deploy SHA before claiming browser QA passed.
+
+Next: complete browser QA, fix any issues in test, iterate on tool and Handbook UI localization and preserve original game terminology. Do not merge into production without new owner authorization.
