@@ -1,4 +1,4 @@
-package com.xfytch.ialauncher
+package com.fytchx.ialauncher
 
 import android.annotation.SuppressLint
 import android.app.Activity

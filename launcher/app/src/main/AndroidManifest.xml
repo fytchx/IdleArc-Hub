@@ -38,21 +38,21 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:process=":acct1"
-            android:taskAffinity="com.xfytch.ialauncher.acct1" />
+            android:taskAffinity="com.fytchx.ialauncher.acct1" />
         <activity
             android:name=".Account2"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="false"
             android:launchMode="singleTask"
             android:process=":acct2"
-            android:taskAffinity="com.xfytch.ialauncher.acct2" />
+            android:taskAffinity="com.fytchx.ialauncher.acct2" />
         <activity
             android:name=".Account3"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="false"
             android:launchMode="singleTask"
             android:process=":acct3"
-            android:taskAffinity="com.xfytch.ialauncher.acct3" />
+            android:taskAffinity="com.fytchx.ialauncher.acct3" />
 
         <receiver
             android:name=".TimerReceiver"

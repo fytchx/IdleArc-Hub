@@ -6,11 +6,11 @@ plugins {
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
 android {
-    namespace = "com.xfytch.ialauncher"
+    namespace = "com.fytchx.ialauncher"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.xfytch.ialauncher"
+        applicationId = "com.fytchx.ialauncher"
         minSdk = 28
         targetSdk = 34
         versionCode = buildNumber

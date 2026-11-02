@@ -5,7 +5,7 @@
 ## Repositories and boundaries
 - Private knowledge hub: `fytchx/IdleArc-Hub`. Organizes reviewed data, pending sources, decisions, and current work.
 - Independent website: `fytchx/Arcana`, deployed at https://arcanacompanion.xyz/. Never assume a Hub commit deploys Arcana.
-- Personal alt-account launcher (Android): `launcher/` in this Hub, see `launcher/README.md`. Moved here from `xfytch/IdleArc-Launcher` 2026-11-01. Its signing key is committed on purpose, so keep this repo private.
+- Personal alt-account launcher (Android): `launcher/` in this Hub, see `launcher/README.md`. Builds via `.github/workflows/launcher.yml`.
 - Independent community Fandom wiki: edited with reviewed MediaWiki XML, exports, and image uploads. Never assume the Hub automatically publishes wiki pages.
 
 **Wiki Golden Standard 2.0 restored (2026-10-31):** [Canonical reference and restoration delivery workflow](wiki/GOLDEN-STANDARD-2.md). Reconstructed from September 14 contributor framework in Library plus the October 30 reader-first decision and October 31 authentic-asset/one-XML repair. Use before any Fandom wiki edits. This is a Hub record, not a change to live Fandom.

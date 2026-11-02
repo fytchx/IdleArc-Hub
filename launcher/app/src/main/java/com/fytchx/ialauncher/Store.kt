@@ -1,4 +1,4 @@
-package com.xfytch.ialauncher
+package com.fytchx.ialauncher
 
 import android.content.Context
 import org.json.JSONArray

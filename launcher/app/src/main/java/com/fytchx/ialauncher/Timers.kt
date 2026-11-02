@@ -1,4 +1,4 @@
-package com.xfytch.ialauncher
+package com.fytchx.ialauncher
 
 import android.app.AlarmManager
 import android.app.Notification
@@ -19,8 +19,8 @@ fun accountClass(slot: Int): Class<*> = when (slot) {
 
 object Timers {
     const val CHANNEL = "timers"
-    const val ACTION_FIRE = "com.xfytch.ialauncher.FIRE"
-    const val ACTION_DISMISS = "com.xfytch.ialauncher.DISMISS"
+    const val ACTION_FIRE = "com.fytchx.ialauncher.FIRE"
+    const val ACTION_DISMISS = "com.fytchx.ialauncher.DISMISS"
 
     fun ensureChannel(c: Context) {
         val nm = c.getSystemService(NotificationManager::class.java)
