@@ -64,6 +64,13 @@ class PetSelect(private val act: Activity, private val web: WebView) {
                 if (m.isEmpty()) { toast("Nothing matches"); return@setPositiveButton }
                 web.evaluateJavascript("window.__ialSel.apply(${JSONArray(m)})", null)
             }
+            .setNeutralButton("Reforge (×3)") { _, _ ->
+                val m = matches()
+                saveLast(feats.filterIndexed { i, _ -> checked[i] })
+                val n3 = m.size / 3 * 3
+                if (n3 == 0) { toast("Fewer than 3 match, so not enough for Reforge"); return@setNeutralButton }
+                web.evaluateJavascript("window.__ialSel.apply(${JSONArray(m.take(n3))})", null)
+            }
             .setNegativeButton("Cancel", null)
             .create()
         dlg.show()
@@ -73,10 +80,10 @@ class PetSelect(private val act: Activity, private val web: WebView) {
         val o = JSONObject(json)
         when {
             o.optString("err") == "nochange" -> msg("Tapping a pet didn't select it",
-                "Turn on the game's multi-select (release/feed) mode first, then run Select pets again. Nothing was changed.")
+                "Long-press one pet first to turn on IdleArc's select mode, then run Select pets again. Nothing else was changed.")
             o.optInt("total") == 0 -> toast("Those pets were already selected")
             else -> msg("Selected ${o.optInt("done")} pets",
-                "Check the selection, then confirm in the game yourself. Start with nothing selected next time; already-selected pets can get unticked.\n\n" +
+                "Check the selection, then confirm in the game yourself. Reforge needs all pets to be the same rarity, so filter by one background colour.\n\n" +
                 "If the game only draws the pets that are on screen, scroll down and run it again for the rest.")
         }
     }

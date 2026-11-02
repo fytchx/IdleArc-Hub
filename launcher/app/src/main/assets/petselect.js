@@ -81,6 +81,18 @@
     if (a) return a === 'true';
     return /(^|[-_\s])(selected|checked|is-selected|picked)([-_\s]|$)/i.test(card.className || '');
   }
+  function press(el, how) {
+    if (how === 'click') { el.click(); return; }
+    var r = el.getBoundingClientRect();
+    var o = { bubbles: true, cancelable: true, view: window, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2,
+              pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 };
+    try { el.dispatchEvent(new PointerEvent('pointerdown', o)); } catch (e) {}
+    el.dispatchEvent(new MouseEvent('mousedown', o));
+    o.buttons = 0;
+    try { el.dispatchEvent(new PointerEvent('pointerup', o)); } catch (e) {}
+    el.dispatchEvent(new MouseEvent('mouseup', o));
+    el.dispatchEvent(new MouseEvent('click', o));
+  }
   function send(fn, o) { if (window.IALBridge) window.IALBridge[fn](JSON.stringify(o)); }
 
   window.__ialSel = {
@@ -109,27 +121,36 @@
       document.addEventListener('click', done, { capture: true, passive: false });
     },
 
-    // Tick the cards at these positions (skipping ones already ticked). Checks the first
-    // tap really selected something before doing the rest.
+    // Tick the cards at these positions (skipping ones already ticked). Only ever taps
+    // pet cards, never empty space (which clears IdleArc's whole selection).
+    // Tries a plain click first, then a real press-and-release, and keeps whichever works.
     apply: function (idx) {
       var cards = cardsNow();
       var todo = idx.filter(function (i) { return cards[i] && !isOn(cards[i]); });
       if (!todo.length) { send('onSelDone', { done: 0, total: 0 }); return; }
-      var first = cards[todo[0]], before = first.outerHTML, beforeCls = Array.prototype.slice.call(first.classList);
-      first.click();
-      setTimeout(function () {
-        var now = cardsNow()[todo[0]];
-        if (!now || now.outerHTML === before) { send('onSelDone', { done: 0, total: todo.length, err: 'nochange' }); return; }
-        var added = Array.prototype.filter.call(now.classList, function (c) { return beforeCls.indexOf(c) < 0; });
-        if (added.length) onMark = added;
-        var k = 1, count = 1;
-        (function next() {
-          if (k >= todo.length) { send('onSelDone', { done: count, total: todo.length }); return; }
-          var c = cardsNow()[todo[k++]];
-          if (c && !isOn(c)) { c.click(); count++; }
-          requestAnimationFrame(next);   // one per frame so the game's UI keeps up
-        })();
-      }, 350);
+      var methods = ['click', 'press'];
+      function attempt(m) {
+        var first = cardsNow()[todo[0]];
+        var before = first.outerHTML, beforeCls = Array.prototype.slice.call(first.classList);
+        press(first, methods[m]);
+        setTimeout(function () {
+          var now = cardsNow()[todo[0]];
+          if (!now || now.outerHTML === before) {
+            if (m + 1 < methods.length) return attempt(m + 1);
+            send('onSelDone', { done: 0, total: todo.length, err: 'nochange' }); return;
+          }
+          var added = Array.prototype.filter.call(now.classList, function (c) { return beforeCls.indexOf(c) < 0; });
+          if (added.length) onMark = added;
+          var how = methods[m], k = 1, count = 1;
+          (function next() {
+            if (k >= todo.length) { send('onSelDone', { done: count, total: todo.length }); return; }
+            var c = cardsNow()[todo[k++]];
+            if (c && !isOn(c)) { press(c, how); count++; }
+            requestAnimationFrame(next);   // one per frame so the game's UI keeps up
+          })();
+        }, 350);
+      }
+      attempt(0);
     }
   };
 })();
