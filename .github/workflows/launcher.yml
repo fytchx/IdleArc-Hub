@@ -34,10 +34,12 @@ jobs:
           KS: ${{ secrets.LAUNCHER_KEYSTORE_B64 }}
         run: |
           if [ -f app/release.jks ]; then echo "Using committed launcher/app/release.jks"; exit 0; fi
-          if [ -z "$KS" ]; then
-            echo "::error::No signing key: upload launcher/app/release.jks or add secret LAUNCHER_KEYSTORE_B64 (see launcher/README.md)"; exit 1
-          fi
-          echo "$KS" | base64 -d > app/release.jks
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > app/release.jks; exit 0; fi
+          # No saved key: make a fresh one for this build. Each such build has a different key,
+          # so installing it means uninstalling the previous launcher first.
+          echo "::warning::No saved signing key - using a fresh one. Uninstall the old launcher before installing."
+          keytool -genkeypair -keystore app/release.jks -storetype PKCS12 -alias ial -keyalg RSA -keysize 2048 \
+            -validity 36500 -storepass idlearc-launcher -keypass idlearc-launcher -dname "CN=IdleArc Launcher"
 
       - name: Build
         run: gradle :app:assembleRelease --no-daemon --stacktrace
