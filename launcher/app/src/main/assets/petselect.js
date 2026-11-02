@@ -62,7 +62,9 @@
     });
     return Object.keys(f);
   }
+  var onMark = null;   // classes the game adds when a card gets selected (learned from the first tap)
   function isOn(card) {
+    if (onMark && onMark.length) return onMark.every(function (c) { return card.classList.contains(c); });
     var cb = card.querySelector('input[type=checkbox]');
     if (cb) return cb.checked;
     var a = card.getAttribute('aria-checked') || card.getAttribute('aria-selected') || card.getAttribute('aria-pressed');
@@ -76,24 +78,24 @@
       var box = document.createElement('div');
       box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:10px;' +
         'background:rgba(120,80,220,.92);color:#fff;font:600 14px sans-serif;text-align:center;pointer-events:none';
-      box.textContent = 'Tap any one pet in the list (the tap is not sent to the game)';
+      box.textContent = 'Scroll freely, then tap any one pet';
       document.documentElement.appendChild(box);
-      var types = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'];
-      function swallow(e) { e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+      // Only the final tap (click) is caught; touches and scrolling go through untouched.
       function done(e) {
-        e.preventDefault(); swallow(e);
-        types.forEach(function (t) { document.removeEventListener(t, swallow, true); });
+        e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
         document.removeEventListener('click', done, true);
         box.remove();
-        if (!findCards(e.target)) { send('onSelScan', { error: 'nolist' }); return; }
+        // The game may have see-through layers on top; look at everything under the finger.
+        var stack = document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [e.target];
+        var ok = false;
+        for (var i = 0; i < stack.length && !ok; i++) {
+          if (stack[i] === document.body || stack[i] === document.documentElement) continue;
+          ok = findCards(stack[i]);
+        }
+        if (!ok) { send('onSelScan', { error: 'nolist' }); return; }
         var cards = cardsNow();
-        send('onSelScan', {
-          n: cards.length,
-          feats: cards.map(feats),
-          on: cards.map(isOn)
-        });
+        send('onSelScan', { n: cards.length, feats: cards.map(feats), on: cards.map(isOn) });
       }
-      types.forEach(function (t) { document.addEventListener(t, swallow, { capture: true, passive: false }); });
       document.addEventListener('click', done, { capture: true, passive: false });
     },
 
@@ -103,11 +105,13 @@
       var cards = cardsNow();
       var todo = idx.filter(function (i) { return cards[i] && !isOn(cards[i]); });
       if (!todo.length) { send('onSelDone', { done: 0, total: 0 }); return; }
-      var first = cards[todo[0]], before = first.outerHTML;
+      var first = cards[todo[0]], before = first.outerHTML, beforeCls = Array.prototype.slice.call(first.classList);
       first.click();
       setTimeout(function () {
         var now = cardsNow()[todo[0]];
         if (!now || now.outerHTML === before) { send('onSelDone', { done: 0, total: todo.length, err: 'nochange' }); return; }
+        var added = Array.prototype.filter.call(now.classList, function (c) { return beforeCls.indexOf(c) < 0; });
+        if (added.length) onMark = added;
         var k = 1, count = 1;
         (function next() {
           if (k >= todo.length) { send('onSelDone', { done: count, total: todo.length }); return; }

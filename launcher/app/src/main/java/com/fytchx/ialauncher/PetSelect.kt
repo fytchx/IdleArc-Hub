@@ -24,7 +24,7 @@ class PetSelect(private val act: Activity, private val web: WebView) {
         val o = JSONObject(json)
         if (o.has("error")) {
             msg("Couldn't find a list there",
-                "Open the pet list in the game (with its select/release mode on), then tap a pet card itself.")
+                "Tap right on a pet's picture. If it keeps failing, send a screenshot. The game may build its list in a way this can't read.")
             return
         }
         val fa = o.getJSONArray("feats")
@@ -76,7 +76,7 @@ class PetSelect(private val act: Activity, private val web: WebView) {
                 "Turn on the game's multi-select (release/feed) mode first, then run Select pets again. Nothing was changed.")
             o.optInt("total") == 0 -> toast("Those pets were already selected")
             else -> msg("Selected ${o.optInt("done")} pets",
-                "Check the selection, then confirm in the game yourself.\n\n" +
+                "Check the selection, then confirm in the game yourself. Start with nothing selected next time; already-selected pets can get unticked.\n\n" +
                 "If the game only draws the pets that are on screen, scroll down and run it again for the rest.")
         }
     }
