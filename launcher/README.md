@@ -26,7 +26,11 @@ If the game changes and detection stops working, delete the timer and learn it a
 
 Lives in the IdleArc Hub under `launcher/`. Pushes to `main` that touch `launcher/` run `.github/workflows/launcher.yml`, which builds a signed APK and publishes it as a `launcher-build-N` release.
 
-The signing key is **not** in git (the Hub ignores `*.jks`). It's stored in the repo secret `LAUNCHER_KEYSTORE_B64` (base64 of `release.jks`, alias `ial`, password `idlearc-launcher`). Keep a copy of the key somewhere safe. A build signed with a different key can't update the installed app, and reinstalling wipes the alts' logins.
+The build needs the signing key (alias `ial`, password `idlearc-launcher`) in one of two places:
+- **Uploaded file:** `launcher/app/release.jks`, added through GitHub's web *Add file → Upload files*. The Hub's `.gitignore` only blocks `*.jks` for local git, not web uploads.
+- **Secret:** `LAUNCHER_KEYSTORE_B64`, holding the base64 of the key.
+
+Always use the same key. A build signed with a different key can't update the installed app, and reinstalling wipes the alts' logins.
 
 ## Known limits
 

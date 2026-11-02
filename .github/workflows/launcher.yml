@@ -33,8 +33,9 @@ jobs:
         env:
           KS: ${{ secrets.LAUNCHER_KEYSTORE_B64 }}
         run: |
+          if [ -f app/release.jks ]; then echo "Using committed launcher/app/release.jks"; exit 0; fi
           if [ -z "$KS" ]; then
-            echo "::error::Missing secret LAUNCHER_KEYSTORE_B64 (see launcher/README.md)"; exit 1
+            echo "::error::No signing key: upload launcher/app/release.jks or add secret LAUNCHER_KEYSTORE_B64 (see launcher/README.md)"; exit 1
           fi
           echo "$KS" | base64 -d > app/release.jks
 
