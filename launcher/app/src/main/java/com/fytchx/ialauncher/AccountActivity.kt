@@ -56,7 +56,7 @@ abstract class AccountActivity : Activity() {
     private var hookJs = ""
     private var injectOnPageStart = false
     private var choiceBar: View? = null
-    private var pickJs = ""
+    private var scanJs = ""
     private var watches: List<Watch> = emptyList()
     private var fileCb: ValueCallback<Array<Uri>?>? = null
     private val ui = Handler(Looper.getMainLooper())
@@ -67,7 +67,7 @@ abstract class AccountActivity : Activity() {
         Timers.ensureChannel(this)
         setTaskDescription(ActivityManager.TaskDescription(cfg.names[slot]))
         hookJs = assets.open("hook.js").bufferedReader().use { it.readText() }
-        pickJs = assets.open("pick.js").bufferedReader().use { it.readText() }
+        scanJs = assets.open("scan.js").bufferedReader().use { it.readText() }
         watches = Watches.load(this)
 
         root = FrameLayout(this)
@@ -196,7 +196,7 @@ abstract class AccountActivity : Activity() {
         }
 
         @JavascriptInterface
-        fun onPick(text: String) { ui.post { onPicked(text) } }
+        fun onScan(json: String) { ui.post { this@AccountActivity.onScan(json) } }
     }
 
     /** Incoming live messages are heavier to forward, so only ask for them when something needs them. */
@@ -462,69 +462,87 @@ abstract class AccountActivity : Activity() {
         ui.postDelayed({ pick(rule.cooldownMin) }, 20_000)
     }
 
-    // ---------- upgrade watcher ----------
+    // ---------- upgrade watcher (scan the Forge) ----------
 
     private fun watchIntro() {
         AlertDialog.Builder(this)
             .setTitle("Watch an upgrade")
-            .setMessage("Open The Forge for the item you're grinding toward. Then tap the material row " +
-                "you're short on — the one showing have / need (e.g. 249 / 285).\n\n" +
-                "The launcher reads that, counts that material's drops as you farm, and alerts you the " +
-                "moment you have enough. It only watches — it never plays for you.")
-            .setPositiveButton("Pick the material") { _, _ -> web.evaluateJavascript(pickJs, null) }
+            .setMessage("Open The Forge for the item you want to upgrade — the screen that lists the materials " +
+                "with their have / need. Then tap Scan.\n\n" +
+                "The launcher reads the whole list, watches the materials you're short on, and alerts you the " +
+                "moment the last one fills — i.e. the item can be upgraded. It only reads the screen; it never plays for you.")
+            .setPositiveButton("Scan the Forge") { _, _ -> web.evaluateJavascript(scanJs, null) }
             .setNegativeButton("Cancel", null)
             .show()
     }
 
-    private fun onPicked(text: String) {
-        val hn = parseHaveNeed(text)
-        if (hn == null) {
-            AlertDialog.Builder(this).setTitle("No have / need there")
-                .setMessage("Tap the row that shows two numbers with a slash, like 249 / 285.")
+    private data class Mat(val name: String, val have: Int, val need: Int) {
+        val short get() = need > have
+        fun label() = "$name — $have / $need" + if (short) "  (need ${need - have})" else "  ✓"
+    }
+
+    private fun onScan(json: String) {
+        val o = org.json.JSONObject(json)
+        var item = o.optString("item").ifBlank { "Gear" }
+        val arr = o.optJSONArray("rows") ?: org.json.JSONArray()
+        val mats = ArrayList<Mat>()
+        for (i in 0 until arr.length()) {
+            val r = arr.getJSONObject(i)
+            val have = parseGameNumber(r.optString("have")) ?: continue
+            val need = parseGameNumber(r.optString("need")) ?: continue
+            mats.add(Mat(r.optString("name").trim(), have, need))
+        }
+        if (mats.isEmpty()) {
+            AlertDialog.Builder(this).setTitle("No materials found")
+                .setMessage("Open The Forge on the material list (the rows showing have / need), then Scan again.")
                 .setPositiveButton("OK", null).show()
             return
         }
-        val material = text.lineSequence().map { it.trim() }
-            .firstOrNull { it.isNotEmpty() && it.any { ch -> ch.isLetter() } } ?: "Material"
-        val w = Watch(slot = slot, item = "", material = material, match = normalize(material),
-            have = hn.first, need = hn.second)
-        editWatch(w)
-    }
-
-    private fun editWatch(w: Watch) {
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
-        fun field(label: String, v: String, num: Boolean = false): EditText {
-            box.addView(TextView(this).apply { text = label; alpha = 0.7f; setPadding(0, dp(6), 0, 0) })
-            val e = EditText(this).apply { setText(v); if (num) inputType = InputType.TYPE_CLASS_NUMBER }
-            box.addView(e); return e
-        }
-        val item = field("Item you're upgrading (for the alert)", w.item.ifBlank { "Gear" })
-        val mat = field("Material name", w.material)
-        val have = field("Have now", w.have.toString(), num = true)
-        val need = field("Need", w.need.toString(), num = true)
-        box.addView(TextView(this).apply {
-            alpha = 0.6f; textSize = 12f; setPadding(0, dp(8), 0, 0)
-            text = "It matches drops containing this material name, ignoring spaces and case. " +
-                "Watch the count climb on the launcher home to confirm it's tracking right."
-        })
+        // Pre-check the ones you're short on; let the user adjust.
+        val labels = mats.map { it.label() }.toTypedArray<CharSequence>()
+        val checked = BooleanArray(mats.size) { mats[it].short }
         AlertDialog.Builder(this)
-            .setTitle("Watch upgrade")
-            .setView(box)
-            .setPositiveButton("Start watching") { _, _ ->
-                w.item = item.text.toString().trim()
-                w.material = mat.text.toString().trim().ifBlank { "Material" }
-                w.match = normalize(w.material)
-                w.have = have.text.toString().toIntOrNull() ?: w.have
-                w.need = need.text.toString().toIntOrNull() ?: w.need
-                w.counted = 0; w.done = false
-                if (w.match.isBlank() || w.need <= 0) { toast("Need a material and a target"); return@setPositiveButton }
-                Watches.put(this, w)
+            .setTitle("$item — watch which?")
+            .setMultiChoiceItems(labels, checked) { _, i, on -> checked[i] = on }
+            .setPositiveButton("Watch selected") { _, _ ->
+                val chosen = mats.filterIndexed { i, _ -> checked[i] }
+                if (chosen.isEmpty()) { toast("Nothing selected"); return@setPositiveButton }
+                val group = java.util.UUID.randomUUID().toString().take(8)
+                for (mt in chosen) {
+                    Watches.put(this, Watch(
+                        slot = slot, item = item, material = mt.name, match = normalize(mt.name),
+                        have = mt.have, need = mt.need, group = group,
+                    ))
+                }
                 watches = Watches.load(this)
                 syncIncoming()
-                toast("Watching ${w.material} → ${w.need} (${w.remaining()} to go)")
+                val short = chosen.count { it.short }
+                toast(if (short == 0) "Watching $item (already looks ready)"
+                      else "Watching $item — $short material${if (short > 1) "s" else ""} to fill")
             }
+            .setNeutralButton("Rename item") { _, _ -> renameThenScan(item, mats, checked) }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+    private fun renameThenScan(item: String, mats: List<Mat>, checked: BooleanArray) {
+        val e = EditText(this).apply { setText(item) }
+        AlertDialog.Builder(this).setTitle("Item name (for the alert)")
+            .setView(LinearLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(e, LinearLayout.LayoutParams(-1, -2)) })
+            .setPositiveButton("OK") { _, _ ->
+                val name = e.text.toString().trim().ifBlank { "Gear" }
+                val group = java.util.UUID.randomUUID().toString().take(8)
+                mats.forEachIndexed { i, mt ->
+                    if (checked[i]) Watches.put(this, Watch(
+                        slot = slot, item = name, material = mt.name, match = normalize(mt.name),
+                        have = mt.have, need = mt.need, group = group,
+                    ))
+                }
+                watches = Watches.load(this)
+                syncIncoming()
+                toast("Watching $name")
+            }
+            .setNegativeButton("Cancel", null).show()
     }
 
     // ---------- lifecycle / perf ----------

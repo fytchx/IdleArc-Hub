@@ -25,18 +25,22 @@ data class Watch(
     var need: Int = 0,
     var counted: Int = 0,
     var done: Boolean = false,
+    var group: String = "",      // materials captured together for one item share this
 ) {
     fun current() = have + counted
     fun remaining() = (need - current()).coerceAtLeast(0)
+    fun groupKey() = if (group.isNotBlank()) group else id
 
     fun toJson() = JSONObject()
         .put("id", id).put("slot", slot).put("item", item).put("material", material)
-        .put("match", match).put("have", have).put("need", need).put("counted", counted).put("done", done)
+        .put("match", match).put("have", have).put("need", need).put("counted", counted)
+        .put("done", done).put("group", group)
 
     companion object {
         fun from(o: JSONObject) = Watch(
             o.optString("id"), o.optInt("slot"), o.optString("item"), o.optString("material"),
-            o.optString("match"), o.optInt("have"), o.optInt("need"), o.optInt("counted"), o.optBoolean("done"),
+            o.optString("match"), o.optInt("have"), o.optInt("need"), o.optInt("counted"),
+            o.optBoolean("done"), o.optString("group"),
         )
     }
 }
@@ -71,31 +75,36 @@ object Watches {
         if (norm.isEmpty()) return false
         var changed = false
         val list = load(c)
+        val justDone = ArrayList<Watch>()
         for (w in list) {
             if (w.slot != slot || w.done || w.match.isBlank()) continue
             if (!norm.contains(w.match)) continue
             w.counted += 1
             changed = true
-            if (w.current() >= w.need) {
-                w.done = true
-                notifyReady(c, w)
-            }
+            if (w.current() >= w.need) { w.done = true; justDone.add(w) }
         }
         if (changed) save(c, list)
+        // One alert per item: fire when the LAST short material in a group fills.
+        for (w in justDone) {
+            val group = list.filter { it.groupKey() == w.groupKey() }
+            if (group.all { it.done }) notifyGroupReady(c, group)
+        }
         return changed
     }
 
-    private fun notifyReady(c: Context, w: Watch) {
+    private fun notifyGroupReady(c: Context, group: List<Watch>) {
         Timers.ensureChannel(c)
         val cfg = Config.load(c)
+        val w = group.first()
         val who = cfg.names.getOrElse(w.slot) { "Alt ${w.slot + 1}" }
         val open = PendingIntent.getActivity(
-            c, notifId(w.id),
+            c, notifId(w.groupKey()),
             Intent(c, accountClass(w.slot)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val title = "$who: ${w.item.ifBlank { "Gear" }} ready to upgrade"
-        val text = "${w.material} reached ${w.need}. Stop farming and swap back."
+        val text = if (group.size == 1) "${w.material} reached ${w.need}. Stop farming and swap back."
+                   else "All materials ready (${group.joinToString(", ") { it.material }}). Stop farming and swap back."
         val n = Notification.Builder(c, Timers.CHANNEL)
             .setSmallIcon(R.drawable.ic_stat)
             .setContentTitle(title)
@@ -107,7 +116,7 @@ object Watches {
             .setPriority(Notification.PRIORITY_HIGH)
             .setDefaults(Notification.DEFAULT_ALL)
             .build()
-        c.getSystemService(NotificationManager::class.java).notify(notifId(w.id), n)
+        c.getSystemService(NotificationManager::class.java).notify(notifId(w.groupKey()), n)
     }
 }
 
