@@ -35,3 +35,10 @@ No Arcana deployment authorized or performed by this investigation.
 - GitHub `Arcana Checks / source` passed at latest SHA. Mobile CI was still running when this note was written. Review live CI and exact preview deploy SHA before claiming browser QA passed.
 
 Next: complete browser QA, fix any issues in test, iterate on tool and Handbook UI localization and preserve original game terminology. Do not merge into production without new owner authorization.
+
+### Preview verification completed (2026-11-02)
+
+- Arcana Test Railway deployment `3626c669-c36b-4feb-a75b-da297fc58efc` **SUCCESS** at exact SHA `9501bcc4e374378e030bba323b874e7f581b1f7e` on feature branch.
+- GitHub Actions `Arcana Checks` run `41538937985`: **source SUCCESS and mobile SUCCESS**; the new `tests/next_mobile_locales.py` Playwright step completed successfully, switching all 12 choices on mobile width, checking persisted selection and horizontal overflow.
+- Live Railway service still **SUCCESS** at original production SHA `b8455405eae33fdbd96bcd9a8af37270ed78e24e` with no release or data-volume change.
+- Preview link: `https://arcana-preview-app-preview.up.railway.app/#/home`. This confirms basic UI/localization plumbing, **not** full translation coverage or native-speaker review.
