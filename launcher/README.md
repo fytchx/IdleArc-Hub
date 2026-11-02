@@ -27,3 +27,9 @@ Lives in the IdleArc Hub under `launcher/`. Pushes to `main` that touch `launche
 - Google sign-in sometimes refuses to work inside embedded browsers. If it fails, use another login method for the alts.
 - Notifications from IdleArc's own servers don't reach the alts — only this app's timers do.
 - The background freeze means a hidden alt isn't running; turn it off in Settings if the web version must keep progressing while hidden.
+
+## Watch an upgrade
+
+For min-maxing material farming: in an alt, open **The Forge** for the item you're building toward, tap **⌁ Watch an upgrade**, and tap the material row you're short on (the one showing have / need, e.g. 249 / 285). The launcher reads that number, counts that material's drops from the live messages as you farm, and sends a heads-up the moment you have enough — so you can stop and swap back to higher-XP monsters without overshooting. Live progress shows on the launcher home. Passive only: it counts messages, it never plays for you.
+
+Note: counting assumes each drop of that material arrives as its own live message (the same channel boss/loot timers use). Watch the count on the home screen; if it climbs wrong, tell me what a drop message looks like and the matcher can be tuned.

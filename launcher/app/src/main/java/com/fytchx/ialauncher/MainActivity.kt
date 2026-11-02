@@ -43,8 +43,14 @@ class MainActivity : Activity() {
     private val good = 0xFF7BE0A4.toInt()
     private val muted = 0xFFB4ADC6.toInt()
 
+    private var watchBox: LinearLayout? = null
+    private var ticks = 0
     private val tick = object : Runnable {
-        override fun run() { refreshStatus(); ui.postDelayed(this, 1000) }
+        override fun run() {
+            refreshStatus()
+            if (ticks++ % 2 == 0) refreshWatches()
+            ui.postDelayed(this, 1000)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -97,8 +103,33 @@ class MainActivity : Activity() {
         }
         for (r in cfg.rules) content.addView(timerCard(r))
 
+        content.addView(section("UPGRADE WATCHES"))
+        watchBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        content.addView(watchBox)
+        refreshWatches()
+
         content.addView(section("SETTINGS"))
         content.addView(settingsCard())
+    }
+
+    private fun refreshWatches() {
+        val box = watchBox ?: return
+        box.removeAllViews()
+        val list = Watches.load(this)
+        if (list.isEmpty()) {
+            box.addView(hint("None. In an alt, open the Forge, tap ⌁ Watch an upgrade, and pick the material row you're short on."))
+            return
+        }
+        for (w in list) {
+            val c = cardBox()
+            val who = cfg.names.getOrElse(w.slot) { "Alt ${w.slot + 1}" }
+            c.addView(text("$who · ${w.item.ifBlank { "Gear" }}", 15f, bold = true))
+            val line = if (w.done) "${w.material}: ready (${w.need}/${w.need})"
+                       else "${w.material}: ${w.current()}/${w.need}  ·  ${w.remaining()} to go"
+            c.addView(text(line, 13f, color = if (w.done) good else muted).also { pad(it, t = 1) })
+            c.addView(buttons(b("Remove") { Watches.remove(this, w.id); refreshWatches() }))
+            box.addView(c)
+        }
     }
 
     private fun notifState(): View? {

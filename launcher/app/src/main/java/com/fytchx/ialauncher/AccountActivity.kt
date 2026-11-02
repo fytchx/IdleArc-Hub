@@ -56,6 +56,8 @@ abstract class AccountActivity : Activity() {
     private var hookJs = ""
     private var injectOnPageStart = false
     private var choiceBar: View? = null
+    private var pickJs = ""
+    private var watches: List<Watch> = emptyList()
     private var fileCb: ValueCallback<Array<Uri>?>? = null
     private val ui = Handler(Looper.getMainLooper())
 
@@ -65,6 +67,8 @@ abstract class AccountActivity : Activity() {
         Timers.ensureChannel(this)
         setTaskDescription(ActivityManager.TaskDescription(cfg.names[slot]))
         hookJs = assets.open("hook.js").bufferedReader().use { it.readText() }
+        pickJs = assets.open("pick.js").bufferedReader().use { it.readText() }
+        watches = Watches.load(this)
 
         root = FrameLayout(this)
         web = WebView(this)
@@ -190,17 +194,26 @@ abstract class AccountActivity : Activity() {
             val r = Req(System.currentTimeMillis(), kind, method, url, body)
             ui.post { handle(r) }
         }
+
+        @JavascriptInterface
+        fun onPick(text: String) { ui.post { onPicked(text) } }
     }
 
-    /** Incoming live messages are heavier to forward, so only ask for them when a rule needs them. */
+    /** Incoming live messages are heavier to forward, so only ask for them when something needs them. */
     private fun syncIncoming() {
-        val on = learnStart > 0 || cfg.rules.any { it.kind == "ws-in" || it.kind == "any" }
+        val on = learnStart > 0 ||
+            cfg.rules.any { it.kind == "ws-in" || it.kind == "any" } ||
+            watches.any { it.slot == slot && !it.done }
         web.evaluateJavascript("window.__ialIn=$on", null)
     }
 
     private fun handle(r: Req) {
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
+        if (r.kind == "ws-in" && watches.any { it.slot == slot && !it.done }) {
+            // Counting + the "ready" notification happen inside Watches; just refresh our cache.
+            if (Watches.onMessage(this, slot, r.body)) watches = Watches.load(this)
+        }
         for (rule in cfg.rules) {
             if (!rule.matches(r.kind, r.method, r.url, r.body)) continue
             val last = lastFire[rule.id] ?: 0L
@@ -251,6 +264,7 @@ abstract class AccountActivity : Activity() {
             "⇄  Switch account…",
             if (learning) "■ Finish learning (pick the action)" else "＋ Learn a timer…",
             "Start a timer now…",
+            "⌁ Watch an upgrade (notify when ready)…",
             "Reload game",
             "Back to launcher",
         )
@@ -261,8 +275,9 @@ abstract class AccountActivity : Activity() {
                     0 -> switchMenu()
                     1 -> if (learning) finishLearning() else beginLearning()
                     2 -> manualStart()
-                    3 -> web.reload()
-                    4 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    3 -> watchIntro()
+                    4 -> web.reload()
+                    5 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }
             .show()
@@ -447,11 +462,77 @@ abstract class AccountActivity : Activity() {
         ui.postDelayed({ pick(rule.cooldownMin) }, 20_000)
     }
 
+    // ---------- upgrade watcher ----------
+
+    private fun watchIntro() {
+        AlertDialog.Builder(this)
+            .setTitle("Watch an upgrade")
+            .setMessage("Open The Forge for the item you're grinding toward. Then tap the material row " +
+                "you're short on — the one showing have / need (e.g. 249 / 285).\n\n" +
+                "The launcher reads that, counts that material's drops as you farm, and alerts you the " +
+                "moment you have enough. It only watches — it never plays for you.")
+            .setPositiveButton("Pick the material") { _, _ -> web.evaluateJavascript(pickJs, null) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun onPicked(text: String) {
+        val hn = parseHaveNeed(text)
+        if (hn == null) {
+            AlertDialog.Builder(this).setTitle("No have / need there")
+                .setMessage("Tap the row that shows two numbers with a slash, like 249 / 285.")
+                .setPositiveButton("OK", null).show()
+            return
+        }
+        val material = text.lineSequence().map { it.trim() }
+            .firstOrNull { it.isNotEmpty() && it.any { ch -> ch.isLetter() } } ?: "Material"
+        val w = Watch(slot = slot, item = "", material = material, match = normalize(material),
+            have = hn.first, need = hn.second)
+        editWatch(w)
+    }
+
+    private fun editWatch(w: Watch) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
+        fun field(label: String, v: String, num: Boolean = false): EditText {
+            box.addView(TextView(this).apply { text = label; alpha = 0.7f; setPadding(0, dp(6), 0, 0) })
+            val e = EditText(this).apply { setText(v); if (num) inputType = InputType.TYPE_CLASS_NUMBER }
+            box.addView(e); return e
+        }
+        val item = field("Item you're upgrading (for the alert)", w.item.ifBlank { "Gear" })
+        val mat = field("Material name", w.material)
+        val have = field("Have now", w.have.toString(), num = true)
+        val need = field("Need", w.need.toString(), num = true)
+        box.addView(TextView(this).apply {
+            alpha = 0.6f; textSize = 12f; setPadding(0, dp(8), 0, 0)
+            text = "It matches drops containing this material name, ignoring spaces and case. " +
+                "Watch the count climb on the launcher home to confirm it's tracking right."
+        })
+        AlertDialog.Builder(this)
+            .setTitle("Watch upgrade")
+            .setView(box)
+            .setPositiveButton("Start watching") { _, _ ->
+                w.item = item.text.toString().trim()
+                w.material = mat.text.toString().trim().ifBlank { "Material" }
+                w.match = normalize(w.material)
+                w.have = have.text.toString().toIntOrNull() ?: w.have
+                w.need = need.text.toString().toIntOrNull() ?: w.need
+                w.counted = 0; w.done = false
+                if (w.match.isBlank() || w.need <= 0) { toast("Need a material and a target"); return@setPositiveButton }
+                Watches.put(this, w)
+                watches = Watches.load(this)
+                syncIncoming()
+                toast("Watching ${w.material} → ${w.need} (${w.remaining()} to go)")
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
     // ---------- lifecycle / perf ----------
 
     override fun onResume() {
         super.onResume()
         cfg = Config.load(this)
+        watches = Watches.load(this)
         web.resumeTimers()
         web.onResume()
         syncIncoming()
