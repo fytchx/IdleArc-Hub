@@ -8,21 +8,20 @@ import java.util.UUID
 
 const val SLOTS = 3
 
-/** A pattern that, when the game page sends a matching request, starts a countdown. */
+/** A pattern that, when the game sends/receives a matching message, starts a countdown. */
 data class Rule(
     val id: String = UUID.randomUUID().toString().take(8),
     var name: String = "Boss",
-    var kind: String = "any",        // fetch | xhr | ws | any
+    var kind: String = "any",        // fetch | xhr | ws | ws-in | any
     var method: String = "",         // e.g. POST; empty = any
     var urlContains: String = "",
     var bodyContains: String = "",
     var cooldownMin: Int = 180,
-    /** If more than one, you pick the cooldown each time (e.g. dungeons: 30 / 120 / 480). */
+    /** If more than one, you pick the cooldown each time it fires (dungeons: 30 / 120 / 480). */
     var choices: MutableList<Int> = mutableListOf(),
 ) {
     val hasChoices get() = choices.size > 1
 
-    /** "180" or "30, 120, 480" */
     fun cooldownText() = if (hasChoices) choices.joinToString(", ") else cooldownMin.toString()
     fun cooldownLabel() = if (hasChoices) choices.joinToString(" / ") { fmtMin(it) } else fmtMin(cooldownMin)
 
@@ -31,7 +30,6 @@ data class Rule(
             .map { it.coerceIn(1, 7 * 24 * 60) }.distinct()
         if (list.isEmpty()) return
         choices = if (list.size > 1) list.toMutableList() else mutableListOf()
-        // For choice timers, cooldownMin remembers your last pick (used as the default).
         if (list.size == 1 || cooldownMin !in list) cooldownMin = list.first()
     }
 
@@ -47,8 +45,7 @@ data class Rule(
     fun toJson() = JSONObject()
         .put("id", id).put("name", name).put("kind", kind).put("method", method)
         .put("urlContains", urlContains).put("bodyContains", bodyContains)
-        .put("cooldownMin", cooldownMin)
-        .put("choices", JSONArray(choices))
+        .put("cooldownMin", cooldownMin).put("choices", JSONArray(choices))
 
     companion object {
         fun from(o: JSONObject) = Rule(
@@ -62,8 +59,8 @@ data class Rule(
 
 class Config(
     var gameUrl: String = "https://idlearc.com/app/",
-    var nagMin: Int = 30,
-    var maxNags: Int = 12,
+    var nagMin: Int = 15,
+    var maxNags: Int = 20,
     var throttle: Boolean = true,
     val names: MutableList<String> = MutableList(SLOTS) { "Alt ${it + 1}" },
     val rules: MutableList<Rule> = mutableListOf(),
@@ -81,8 +78,8 @@ class Config(
         fun load(c: Context): Config {
             val o = Store.read(c, "config.json") ?: return Config()
             val cfg = Config(
-                o.optString("gameUrl").ifBlank { "https://idlearc.com/app/" }, o.optInt("nagMin", 30), o.optInt("maxNags", 12),
-                o.optBoolean("throttle", true),
+                o.optString("gameUrl").ifBlank { "https://idlearc.com/app/" },
+                o.optInt("nagMin", 15), o.optInt("maxNags", 20), o.optBoolean("throttle", true),
             )
             o.optJSONArray("names")?.let { a ->
                 for (i in 0 until minOf(a.length(), SLOTS)) cfg.names[i] = a.optString(i, cfg.names[i])
@@ -97,10 +94,7 @@ class Config(
 
 data class TimerState(var readyAt: Long, var nagging: Boolean = false, var nagCount: Int = 0)
 
-/**
- * Tiny JSON-file store. Files are re-read on every access because the alt
- * accounts run in separate processes and SharedPreferences doesn't sync across them.
- */
+/** Tiny JSON-file store; re-read on access because alts run in separate processes. */
 object Store {
     private val lock = Any()
 
@@ -134,4 +128,10 @@ object Store {
         }
         write(c, "timers_$slot.json", o)
     }
+}
+
+fun fmtMin(m: Int): String = when {
+    m % 60 == 0 -> "${m / 60}h"
+    m > 60 -> "${m / 60}h ${m % 60}m"
+    else -> "${m}m"
 }

@@ -8,6 +8,8 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 
@@ -18,18 +20,26 @@ fun accountClass(slot: Int): Class<*> = when (slot) {
 }
 
 object Timers {
-    const val CHANNEL = "timers"
+    const val CHANNEL = "timers_v2"
     const val ACTION_FIRE = "com.fytchx.ialauncher.FIRE"
     const val ACTION_DISMISS = "com.fytchx.ialauncher.DISMISS"
 
+    /** High-importance channel so notifications pop as heads-up (like a chat message). */
     fun ensureChannel(c: Context) {
         val nm = c.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) {
-            nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Timers ready", NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = "Boss fights and other timers that are ready on your alts"
-                }
-            )
+            val ch = NotificationChannel(CHANNEL, "Timers ready", NotificationManager.IMPORTANCE_HIGH)
+            ch.description = "Boss, dungeon and loot timers on your alts"
+            ch.enableVibration(true)
+            ch.vibrationPattern = longArrayOf(0, 220, 140, 220)
+            ch.enableLights(true)
+            ch.setShowBadge(true)
+            val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            val attrs = AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION).build()
+            ch.setSound(sound, attrs)
+            nm.createNotificationChannel(ch)
         }
     }
 
@@ -59,7 +69,7 @@ object Timers {
         pi.cancel()
     }
 
-    /** Start (or restart) a countdown for this alt. Called when a matching request is seen. */
+    /** Start (or restart) a countdown for this alt. Called when a matching message is seen. */
     fun start(c: Context, slot: Int, rule: Rule, minutes: Int = rule.cooldownMin): Long {
         val readyAt = System.currentTimeMillis() + minutes * 60_000L
         val m = Store.loadTimers(c, slot)
@@ -86,28 +96,6 @@ object Timers {
                 schedule(c, slot, id, if (t.nagging || t.readyAt < now) now + 5_000 else t.readyAt)
             }
         }
-        Goals.rescheduleAll(c)
-    }
-
-    fun notifyGoal(c: Context, g: Goal) {
-        ensureChannel(c)
-        val cfg = Config.load(c)
-        val key = "goal-${g.id}"
-        val who = if (g.slot in 0 until SLOTS) cfg.names[g.slot] else "Main"
-        val target = if (g.slot in 0 until SLOTS) Intent(c, accountClass(g.slot)) else Intent(c, MainActivity::class.java)
-        val open = PendingIntent.getActivity(
-            c, notifId(MAIN_SLOT, key), target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        val n = Notification.Builder(c, CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle("$who: ${g.name.ifBlank { "Material" }} should be at ${fmtNum(g.target)}")
-            .setContentText("Estimate based on ${fmtNum(g.perHour)}/h. Check it, then upgrade.")
-            .setContentIntent(open)
-            .setAutoCancel(true)
-            .setCategory(Notification.CATEGORY_REMINDER)
-            .build()
-        c.getSystemService(NotificationManager::class.java).notify(notifId(MAIN_SLOT, key), n)
     }
 
     fun notifyReady(c: Context, slot: Int, rule: Rule, nagCount: Int) {
@@ -122,18 +110,43 @@ object Timers {
             c, 0, intent(c, ACTION_DISMISS, slot, rule.id),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val text = if (nagCount <= 1) "Ready now. Tap to open ${cfg.names[slot]}."
+        val text = if (nagCount <= 1) "Ready now — tap to open ${cfg.names[slot]}."
                    else "Still waiting on you (reminder $nagCount)."
         val n = Notification.Builder(c, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat)
             .setContentTitle("${cfg.names[slot]}: ${rule.name} ready")
             .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(open)
             .setAutoCancel(true)
             .setCategory(Notification.CATEGORY_REMINDER)
+            .setPriority(Notification.PRIORITY_HIGH)
+            .setDefaults(Notification.DEFAULT_ALL)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
             .addAction(Notification.Action.Builder(null as android.graphics.drawable.Icon?, "Stop reminding", dismiss).build())
             .build()
         c.getSystemService(NotificationManager::class.java).notify(notifId(slot, rule.id), n)
+    }
+
+    /** Instant heads-up so you can confirm notifications work without waiting for a timer. */
+    fun notifyTest(c: Context) {
+        ensureChannel(c)
+        val open = PendingIntent.getActivity(
+            c, 999, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val n = Notification.Builder(c, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle("Test notification")
+            .setContentText("If this popped up with sound, timers will too.")
+            .setStyle(Notification.BigTextStyle().bigText("If this popped up at the top of your screen with sound, your timer notifications will work the same way."))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setPriority(Notification.PRIORITY_HIGH)
+            .setDefaults(Notification.DEFAULT_ALL)
+            .build()
+        c.getSystemService(NotificationManager::class.java).notify(424242, n)
     }
 }
 
@@ -141,18 +154,6 @@ class TimerReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         val slot = i.getIntExtra("slot", -1)
         val ruleId = i.getStringExtra("rule") ?: return
-        if (ruleId.startsWith("goal-")) {
-            val id = ruleId.removePrefix("goal-")
-            val list = Goals.load(c)
-            val g = list.firstOrNull { it.id == id } ?: return
-            val eta = g.eta() ?: return
-            if (System.currentTimeMillis() < eta - 2_000) { Goals.schedule(c, g); return }
-            if (g.notified) return
-            g.notified = true
-            Goals.save(c, list)
-            Timers.notifyGoal(c, g)
-            return
-        }
         if (slot !in 0 until SLOTS) return
         when (i.action) {
             Timers.ACTION_DISMISS -> Timers.stop(c, slot, ruleId)
