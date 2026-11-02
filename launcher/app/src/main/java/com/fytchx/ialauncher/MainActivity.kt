@@ -122,6 +122,30 @@ class MainActivity : Activity() {
         content.addView(buttons(b("+ Goal for main account (type numbers in)") { editMainGoal(Goal(slot = MAIN_SLOT)) }))
         refreshGoals()
 
+        content.addView(text("Bug hunting", 18f, bold = true).also { pad(it, t = 20, b = 4) })
+        val log = cardBox()
+        val recording = (0 until SLOTS).filter { TrafficLog.enabled(this, it) }
+        val counts = (0 until SLOTS).map { TrafficLog.count(this, it) }
+        val totalLogged = counts.sum()
+        log.addView(text(
+            if (recording.isEmpty()) "Not recording. Turn it on inside an alt (☰ → Record traffic)."
+            else "Recording: ${recording.joinToString(", ") { cfg.names[it] }}",
+            13f, alpha = 0.85f))
+        log.addView(text("$totalLogged entries captured. Passive only — nothing is sent or changed.", 12f, alpha = 0.55f).also { pad(it, t = 2) })
+        log.addView(buttons(
+            b("Share log") {
+                val intent = TrafficLog.export(this, cfg.names)
+                if (intent == null) toast("Nothing logged yet")
+                else startActivity(Intent.createChooser(intent, "Share traffic log"))
+            },
+            b("Clear log") {
+                AlertDialog.Builder(this).setMessage("Delete all captured traffic?")
+                    .setPositiveButton("Delete") { _, _ -> (0 until SLOTS).forEach { TrafficLog.clear(this, it) }; build() }
+                    .setNegativeButton("Cancel", null).show()
+            },
+        ))
+        content.addView(log)
+
         content.addView(text("Settings", 18f, bold = true).also { pad(it, t = 20, b = 4) })
         val set = cardBox()
         set.addView(text("Game URL", 13f, alpha = 0.6f))
@@ -341,6 +365,8 @@ class MainActivity : Activity() {
     private fun wrap(v: View) = LinearLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(v, LinearLayout.LayoutParams(-1, -2)) }
 
     private fun pad(v: View, t: Int = 0, b: Int = 0) { v.setPadding(v.paddingLeft, dp(t), v.paddingRight, dp(b)) }
+
+    private fun toast(t: String) = Toast.makeText(this, t, Toast.LENGTH_SHORT).show()
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 

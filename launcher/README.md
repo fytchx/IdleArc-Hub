@@ -41,3 +41,13 @@ Always use the same key. A build signed with a different key can't update the in
 ## Select pets
 
 In an alt, long-press one pet to turn on IdleArc's select mode, then **☰ → Select pets by rarity / type / bonus…**. Tap any one pet. You get a list of what differs between pets: text like `"+#% Gold Find" (any amount)`, border/glow colours (rarity), and pictures (type). Tick what you want (all ticked must match) and press **Select them** (or **Reforge (×3)** for the largest multiple of 3). It ticks the matching pets only. **You press the game's confirm yourself.** If tapping a pet doesn't visibly select it, it stops after the first one and changes nothing else.
+
+## Switching alts
+
+Inside any alt, tap **☰ → Switch account…** to jump straight to another alt or the launcher home. Each alt also keeps its own entry in Recents and can have its own home-screen icon.
+
+## Recording traffic (bug hunting)
+
+For finding flaws to report, an alt can record what it sends and receives: **☰ → Record traffic**. Turn it on, do the thing you want to inspect, then **Stop** and **Share log** (also available from the launcher home under *Bug hunting*). The log is a plain-text file of requests and responses.
+
+This is strictly passive. The launcher records traffic; it never forges, edits, replays, or automates requests. The intended use is to spot places where the server trusts the client — a result the client reports rather than the server deciding it, a skipped cooldown check, a value never re-validated — and **report** them. Finding is the paid work; farming an exploit instead of reporting it is not.

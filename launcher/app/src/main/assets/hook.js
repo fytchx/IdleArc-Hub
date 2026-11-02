@@ -10,15 +10,15 @@
       if (b == null) return '';
       // Binary frames: decode as text and keep the readable parts (keys like "boss" survive).
       if (dec && (b instanceof ArrayBuffer || ArrayBuffer.isView(b))) {
-        return dec.decode(b instanceof ArrayBuffer ? new Uint8Array(b.slice(0, 2000)) : b)
-          .replace(/[^ -~]+/g, ' ').trim().slice(0, 600);
+        return dec.decode(b instanceof ArrayBuffer ? new Uint8Array(b.slice(0, 4000)) : b)
+          .replace(/[^ -~]+/g, ' ').trim().slice(0, 4000);
       }
-      if (typeof b === 'string') return b.slice(0, 600);
-      if (typeof URLSearchParams !== 'undefined' && b instanceof URLSearchParams) return b.toString().slice(0, 600);
+      if (typeof b === 'string') return b.slice(0, 4000);
+      if (typeof URLSearchParams !== 'undefined' && b instanceof URLSearchParams) return b.toString().slice(0, 4000);
       if (typeof FormData !== 'undefined' && b instanceof FormData) {
         var parts = [];
         b.forEach(function (v, k) { parts.push(k + '=' + (typeof v === 'string' ? v : '[file]')); });
-        return parts.join('&').slice(0, 600);
+        return parts.join('&').slice(0, 4000);
       }
     } catch (e) {}
     return '';

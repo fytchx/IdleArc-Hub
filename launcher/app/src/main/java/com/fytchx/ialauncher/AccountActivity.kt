@@ -55,6 +55,7 @@ abstract class AccountActivity : Activity() {
     private var draft: Goal? = null
     private var pickField = ""          // "cur" | "rate"
     private var choiceBar: View? = null
+    private var logging = false
     private val petSel by lazy { PetSelect(this, web) }
     private var injectOnPageStart = false
     private var fileCb: ValueCallback<Array<Uri>?>? = null
@@ -63,6 +64,7 @@ abstract class AccountActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cfg = Config.load(this)
+        logging = TrafficLog.enabled(this, slot)
         setTaskDescription(ActivityManager.TaskDescription(cfg.names[slot]))
         hookJs = assets.open("hook.js").bufferedReader().use { it.readText() }
         pickJs = assets.open("pick.js").bufferedReader().use { it.readText() }
@@ -199,6 +201,7 @@ abstract class AccountActivity : Activity() {
     private fun handle(r: Req) {
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
+        if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
         for (rule in cfg.rules) {
             if (!rule.matches(r.kind, r.method, r.url, r.body)) continue
             val last = lastFire[rule.id] ?: 0L
@@ -248,6 +251,8 @@ abstract class AccountActivity : Activity() {
     private fun showMenu() {
         val learning = learnStart > 0
         val items = arrayOf(
+            "⇄  Switch account…",
+            if (logging) "⏺ Logging ON — stop & review…" else "○ Record traffic (for bug hunting)…",
             if (learning) "■ Finish learning (show captured requests)" else "● Learn a timer…",
             "Start a timer manually…",
             "Material goal (when will I have enough?)…",
@@ -259,15 +264,73 @@ abstract class AccountActivity : Activity() {
             .setTitle(cfg.names[slot])
             .setItems(items) { _, which ->
                 when (which) {
-                    0 -> if (learning) finishLearning() else beginLearning()
-                    1 -> manualStart()
-                    2 -> goalMenu()
-                    3 -> petSel.begin()
-                    4 -> web.reload()
-                    5 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    0 -> switchMenu()
+                    1 -> loggingMenu()
+                    2 -> if (learning) finishLearning() else beginLearning()
+                    3 -> manualStart()
+                    4 -> goalMenu()
+                    5 -> petSel.begin()
+                    6 -> web.reload()
+                    7 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }
             .show()
+    }
+
+    // ---------- quick alt switching ----------
+
+    private fun switchMenu() {
+        cfg = Config.load(this)
+        val targets = (0 until SLOTS).filter { it != slot }
+        val labels = targets.map { "→  ${cfg.names[it]}" } + "⌂  Launcher home"
+        AlertDialog.Builder(this)
+            .setTitle("Switch to")
+            .setItems(labels.toTypedArray()) { _, i ->
+                val intent = if (i < targets.size) Intent(this, accountClass(targets[i]))
+                             else Intent(this, MainActivity::class.java)
+                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            .show()
+    }
+
+    // ---------- traffic logging (passive, for exploit review) ----------
+
+    private fun loggingMenu() {
+        if (!logging) {
+            AlertDialog.Builder(this)
+                .setTitle("Record traffic")
+                .setMessage("Records what this account sends and receives, so you can review it afterwards " +
+                    "for flaws to report. It does not change, resend, or automate anything.\n\n" +
+                    "Turn it on, do the thing you want to inspect, then come back and stop to review or share the log.")
+                .setPositiveButton("Start recording") { _, _ ->
+                    logging = true
+                    TrafficLog.setEnabled(this, slot, true)
+                    syncIncoming()
+                    toast("Recording ${cfg.names[slot]} traffic")
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+            return
+        }
+        val n = TrafficLog.count(this, slot)
+        AlertDialog.Builder(this)
+            .setTitle("Logging on — ${cfg.names[slot]}")
+            .setMessage("$n entries captured so far.")
+            .setPositiveButton("Stop") { _, _ ->
+                logging = false
+                TrafficLog.setEnabled(this, slot, false)
+                syncIncoming()
+                toast("Stopped. Export from the launcher home or here.")
+            }
+            .setNeutralButton("Share log") { _, _ -> shareLog() }
+            .setNegativeButton("Keep recording", null)
+            .show()
+    }
+
+    private fun shareLog() {
+        val intent = TrafficLog.export(this, cfg.names)
+        if (intent == null) { toast("Nothing logged yet"); return }
+        startActivity(Intent.createChooser(intent, "Share traffic log"))
     }
 
     private fun beginLearning() {
@@ -287,7 +350,7 @@ abstract class AccountActivity : Activity() {
 
     /** Tell the page whether to forward incoming live messages (only when needed, to stay light). */
     private fun syncIncoming() {
-        val on = learnStart > 0 || cfg.rules.any { it.kind == "ws-in" }
+        val on = learnStart > 0 || logging || cfg.rules.any { it.kind == "ws-in" }
         web.evaluateJavascript("window.__ialIn=$on", null)
     }
 
