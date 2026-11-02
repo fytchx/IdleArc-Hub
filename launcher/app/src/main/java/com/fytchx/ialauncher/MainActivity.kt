@@ -8,7 +8,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.Icon
@@ -26,6 +30,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -43,26 +48,17 @@ class MainActivity : Activity() {
     private val good = 0xFF7BE0A4.toInt()
     private val muted = 0xFFB4ADC6.toInt()
 
-    private var watchBox: LinearLayout? = null
-    private var ticks = 0
     private val tick = object : Runnable {
-        override fun run() {
-            refreshStatus()
-            if (ticks++ % 2 == 0) refreshWatches()
-            ui.postDelayed(this, 1000)
-        }
+        override fun run() { refreshStatus(); ui.postDelayed(this, 1000) }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = bg
-        window.navigationBarColor = bg
+        window.statusBarColor = bg; window.navigationBarColor = bg
         content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(22), dp(16), dp(36))
+            orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(22), dp(16), dp(36))
         }
         setContentView(ScrollView(this).apply { setBackgroundColor(bg); addView(content) })
-
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -75,10 +71,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        cfg = Config.load(this)
-        build()
-        publishShortcuts()
-        ui.post(tick)
+        cfg = Config.load(this); build(); publishShortcuts(); ui.post(tick)
         if (cfg.gameUrl.isBlank()) editUrl()
     }
 
@@ -89,7 +82,7 @@ class MainActivity : Activity() {
     private fun build() {
         content.removeAllViews()
         content.addView(text("IdleArc Launcher", 25f, bold = true))
-        content.addView(text("Run your alts with timers and heads-up alerts.", 13f, color = muted).also { pad(it, b = 12) })
+        content.addView(text("Alts, timers, heads-up alerts — tuned to run light.", 13f, color = muted).also { pad(it, b = 12) })
 
         notifState()?.let { content.addView(it) }
 
@@ -97,39 +90,15 @@ class MainActivity : Activity() {
         for (slot in 0 until SLOTS) content.addView(accountCard(slot))
 
         content.addView(section("TIMERS"))
-        if (cfg.rules.isEmpty()) {
-            content.addView(hint("No timers yet. Open an alt, tap ⇆ → Learn a timer, then do the action " +
-                "(attack a boss, start a dungeon, grab loot). For dungeons, enter 30, 120, 480 and pick one each time."))
-        }
+        if (cfg.rules.isEmpty())
+            content.addView(hint("No timers yet. Open an alt, tap ⇆ → Learn a timer, then do the action (boss, dungeon)."))
         for (r in cfg.rules) content.addView(timerCard(r))
 
-        content.addView(section("UPGRADE WATCHES"))
-        watchBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        content.addView(watchBox)
-        refreshWatches()
+        content.addView(section("PERFORMANCE"))
+        content.addView(perfCard())
 
         content.addView(section("SETTINGS"))
         content.addView(settingsCard())
-    }
-
-    private fun refreshWatches() {
-        val box = watchBox ?: return
-        box.removeAllViews()
-        val list = Watches.load(this)
-        if (list.isEmpty()) {
-            box.addView(hint("None. In an alt, open the Forge, tap ⌁ Watch an upgrade, and pick the material row you're short on."))
-            return
-        }
-        for (w in list) {
-            val c = cardBox()
-            val who = cfg.names.getOrElse(w.slot) { "Alt ${w.slot + 1}" }
-            c.addView(text("$who · ${w.item.ifBlank { "Gear" }}", 15f, bold = true))
-            val line = if (w.done) "${w.material}: ready (${w.need}/${w.need})"
-                       else "${w.material}: ${w.current()}/${w.need}  ·  ${w.remaining()} to go"
-            c.addView(text(line, 13f, color = if (w.done) good else muted).also { pad(it, t = 1) })
-            c.addView(buttons(b("Remove") { Watches.remove(this, w.id); refreshWatches() }))
-            box.addView(c)
-        }
     }
 
     private fun notifState(): View? {
@@ -160,20 +129,16 @@ class MainActivity : Activity() {
     private fun accountCard(slot: Int): View {
         val c = cardBox()
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        head.addView(dot(accent))
+        head.addView(dot(cfg.colors[slot]))
         head.addView(text(cfg.names[slot], 17f, bold = true).also { it.setPadding(dp(8), 0, 0, 0) })
         c.addView(head)
-        val st = text("", 13f, color = muted)
-        statusViews[slot] = st
+        val st = text("", 13f, color = muted); statusViews[slot] = st
         c.addView(st.also { pad(it, t = 2) })
         c.addView(buttons(
             b("Open") { startActivity(Intent(this, accountClass(slot)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
             b("Rename") { rename(slot) },
+            b("Colour") { pickColor(slot) },
             b("Home icon") { pinShortcut(slot) },
-            b("Clear timers") {
-                Store.loadTimers(this, slot).keys.toList().forEach { Timers.stop(this, slot, it) }
-                refreshStatus()
-            },
         ))
         return c
     }
@@ -193,6 +158,22 @@ class MainActivity : Activity() {
         return c
     }
 
+    private fun perfCard(): View {
+        val c = cardBox()
+        c.addView(Switch(this).apply {
+            text = "Performance mode (run the game lighter)"; setTextColor(Color.WHITE)
+            isChecked = cfg.perfOn
+            setOnCheckedChangeListener { _, on -> cfg.perfOn = on; cfg.save(this@MainActivity); build() }
+        })
+        if (cfg.perfOn) {
+            c.addView(slider("Frame cap", cfg.fpsCap, 5, 60, "fps") { cfg.fpsCap = it; cfg.save(this) })
+            c.addView(slider("Render resolution", cfg.renderScale, 30, 100, "%") { cfg.renderScale = it; cfg.save(this) })
+            c.addView(text("Lower = lighter and more responsive while multitasking, but choppier and softer. " +
+                "Changes apply when an alt reloads — reopen it or use ⇆ → Reload game.", 12f, color = muted).also { pad(it, t = 8) })
+        }
+        return c
+    }
+
     private fun settingsCard(): View {
         val set = cardBox()
         set.addView(text("Game URL", 13f, color = muted))
@@ -201,8 +182,7 @@ class MainActivity : Activity() {
         set.addView(text("Remind every ${cfg.nagMin} min until you act (max ${cfg.maxNags}×)", 13f).also { pad(it, t = 10) })
         set.addView(buttons(b("Change") { editNag() }))
         set.addView(Switch(this).apply {
-            text = "Freeze alts in the background (saves battery)"
-            setTextColor(Color.WHITE)
+            text = "Freeze alts in the background (saves battery)"; setTextColor(Color.WHITE)
             isChecked = cfg.throttle
             setOnCheckedChangeListener { _, on -> cfg.throttle = on; cfg.save(this@MainActivity) }
             pad(this, t = 8)
@@ -227,13 +207,10 @@ class MainActivity : Activity() {
     // ---------- dialogs ----------
 
     private fun editUrl() {
-        val e = EditText(this).apply {
-            setText(cfg.gameUrl.ifBlank { "https://" }); inputType = InputType.TYPE_TEXT_VARIATION_URI
-        }
+        val e = EditText(this).apply { setText(cfg.gameUrl.ifBlank { "https://" }); inputType = InputType.TYPE_TEXT_VARIATION_URI }
         AlertDialog.Builder(this).setTitle("IdleArc web address").setView(wrap(e))
             .setPositiveButton("Save") { _, _ ->
-                var u = e.text.toString().trim()
-                if (u.isNotBlank() && !u.startsWith("http")) u = "https://$u"
+                var u = e.text.toString().trim(); if (u.isNotBlank() && !u.startsWith("http")) u = "https://$u"
                 cfg.gameUrl = u; cfg.save(this); build()
             }.setNegativeButton("Cancel", null).show()
     }
@@ -241,28 +218,73 @@ class MainActivity : Activity() {
     private fun editNag() {
         val e = EditText(this).apply { setText(cfg.nagMin.toString()); inputType = InputType.TYPE_CLASS_NUMBER }
         AlertDialog.Builder(this).setTitle("Reminder interval (minutes, 0 = once)").setView(wrap(e))
-            .setPositiveButton("Save") { _, _ ->
-                cfg.nagMin = e.text.toString().toIntOrNull()?.coerceIn(0, 600) ?: 15
-                cfg.save(this); build()
-            }.setNegativeButton("Cancel", null).show()
+            .setPositiveButton("Save") { _, _ -> cfg.nagMin = e.text.toString().toIntOrNull()?.coerceIn(0, 600) ?: 15; cfg.save(this); build() }
+            .setNegativeButton("Cancel", null).show()
     }
 
     private fun rename(slot: Int) {
         val e = EditText(this).apply { setText(cfg.names[slot]) }
         AlertDialog.Builder(this).setTitle("Rename").setView(wrap(e))
             .setPositiveButton("Save") { _, _ ->
-                cfg.names[slot] = e.text.toString().ifBlank { "Alt ${slot + 1}" }
-                cfg.save(this); build(); publishShortcuts()
+                cfg.names[slot] = e.text.toString().ifBlank { "Alt ${slot + 1}" }; cfg.save(this); build(); publishShortcuts()
             }.setNegativeButton("Cancel", null).show()
     }
 
+    private val swatches = listOf(
+        0xFF8B6FFF, 0xFF53B7FF, 0xFF57D9A3, 0xFFFFC75A, 0xFFFF7A6B,
+        0xFFFF6FB5, 0xFF9AE05A, 0xFF4ED6D6, 0xFFB4A0FF, 0xFFE0E0E0,
+    ).map { it.toInt() }
+
+    private fun pickColor(slot: Int) {
+        val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(10), dp(16), dp(4)) }
+        var row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        grid.addView(row)
+        val dlgRef = arrayOfNulls<AlertDialog>(1)
+        swatches.forEachIndexed { i, col ->
+            if (i % 5 == 0 && i != 0) { row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; grid.addView(row) }
+            row.addView(View(this).apply {
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL; setColor(col)
+                    if (col == cfg.colors[slot]) setStroke(dp(3), Color.WHITE)
+                }
+                setOnClickListener {
+                    cfg.colors[slot] = col; cfg.save(this@MainActivity); build(); publishShortcuts()
+                    toast("Colour set — tap Home icon to place it"); dlgRef[0]?.dismiss()
+                }
+            }, LinearLayout.LayoutParams(dp(44), dp(44)).apply { setMargins(dp(6), dp(6), dp(6), dp(6)) })
+        }
+        dlgRef[0] = AlertDialog.Builder(this).setTitle("${cfg.names[slot]} colour").setView(grid)
+            .setNegativeButton("Close", null).create()
+        dlgRef[0]!!.show()
+    }
+
     // ---------- shortcuts ----------
+
+    private fun altIconBitmap(slot: Int): Bitmap {
+        val sz = 192
+        val bmp = Bitmap.createBitmap(sz, sz, Bitmap.Config.ARGB_8888)
+        val cv = Canvas(bmp)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color = cfg.colors[slot]
+        cv.drawRoundRect(RectF(8f, 8f, (sz - 8).toFloat(), (sz - 8).toFloat()), 44f, 44f, p)
+        // Arcana-ish triangle outline so it still reads as the launcher, tinted dark on the colour.
+        p.color = 0x33000000
+        cv.drawRoundRect(RectF(8f, 8f, (sz - 8).toFloat(), (sz - 8).toFloat()), 44f, 44f, Paint(p).apply { style = Paint.Style.STROKE; strokeWidth = 4f })
+        p.color = Color.WHITE
+        p.textAlign = Paint.Align.CENTER
+        p.textSize = 104f
+        p.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        val label = (slot + 1).toString()
+        val fm = p.fontMetrics
+        cv.drawText(label, sz / 2f, sz / 2f - (fm.ascent + fm.descent) / 2f, p)
+        return bmp
+    }
 
     private fun shortcut(slot: Int): ShortcutInfo =
         ShortcutInfo.Builder(this, "acct$slot")
             .setShortLabel(cfg.names[slot])
             .setLongLabel("IdleArc · ${cfg.names[slot]}")
-            .setIcon(Icon.createWithResource(this, R.mipmap.ic_launcher))
+            .setIcon(Icon.createWithBitmap(altIconBitmap(slot)))
             .setIntent(Intent(this, accountClass(slot)).setAction(Intent.ACTION_VIEW))
             .build()
 
@@ -283,30 +305,34 @@ class MainActivity : Activity() {
     // ---------- view helpers ----------
 
     private fun text(s: String, size: Float, bold: Boolean = false, color: Int = Color.WHITE) = TextView(this).apply {
-        text = s; textSize = size; setTextColor(color)
-        if (bold) typeface = Typeface.DEFAULT_BOLD
+        text = s; textSize = size; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD
     }
-
-    private fun section(s: String) = text(s, 12f, bold = true, color = accent).apply {
-        letterSpacing = 0.12f; setPadding(dp(4), dp(22), 0, dp(6))
-    }
-
+    private fun section(s: String) = text(s, 12f, bold = true, color = accent).apply { letterSpacing = 0.12f; setPadding(dp(4), dp(22), 0, dp(6)) }
     private fun hint(s: String) = text(s, 13f, color = muted).apply { setPadding(dp(4), 0, dp(4), 0) }
-
     private fun dot(color: Int) = View(this).apply {
         background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
-        layoutParams = LinearLayout.LayoutParams(dp(9), dp(9))
+        layoutParams = LinearLayout.LayoutParams(dp(10), dp(10))
+    }
+
+    private fun slider(label: String, value: Int, min: Int, max: Int, unit: String, onChange: (Int) -> Unit): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, 0) }
+        val lbl = text("$label: $value $unit", 13f)
+        box.addView(lbl)
+        box.addView(SeekBar(this).apply {
+            this.max = max - min; progress = (value - min).coerceIn(0, max - min)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { lbl.text = "$label: ${p + min} $unit" }
+                override fun onStartTrackingTouch(sb: SeekBar) {}
+                override fun onStopTrackingTouch(sb: SeekBar) { onChange(sb.progress + min) }
+            })
+        })
+        return box
     }
 
     private fun cardBox() = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(16), dp(13), dp(16), dp(12))
-        background = GradientDrawable().apply {
-            cornerRadius = dp(16).toFloat(); setColor(card)
-            setStroke(dp(1), 0x14FFFFFF)
-        }
-        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            .apply { topMargin = dp(10) }
+        orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(13), dp(16), dp(12))
+        background = GradientDrawable().apply { cornerRadius = dp(16).toFloat(); setColor(card); setStroke(dp(1), 0x14FFFFFF) }
+        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) }
     }
 
     private fun b(label: String, fn: () -> Unit): Pair<String, () -> Unit> = label to fn
@@ -318,26 +344,17 @@ class MainActivity : Activity() {
             addView(Button(this@MainActivity).apply {
                 text = pair.first; isAllCaps = false; textSize = 13f
                 setTextColor(if (i == 0) Color.BLACK else accent)
-                background = GradientDrawable().apply {
-                    cornerRadius = dp(10).toFloat()
-                    setColor(if (i == 0) accent else card2)
-                }
+                background = GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(if (i == 0) accent else card2) }
                 stateListAnimator = null
-                setPadding(dp(14), dp(4), dp(14), dp(4))
-                minWidth = 0; minimumWidth = 0
-                minHeight = dp(38); minimumHeight = dp(38)
+                setPadding(dp(14), dp(4), dp(14), dp(4)); minWidth = 0; minimumWidth = 0; minHeight = dp(38); minimumHeight = dp(38)
                 setOnClickListener { pair.second() }
-            }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(8) })
+            }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(8); topMargin = dp(4) })
         }
     }
 
     private fun wrap(v: View) = LinearLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(v, LinearLayout.LayoutParams(-1, -2)) }
-
     private fun pad(v: View, t: Int = 0, b: Int = 0) { v.setPadding(v.paddingLeft, dp(t), v.paddingRight, dp(b)) }
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
-    private fun hms(ms: Long): String {
-        val s = ms / 1000
-        return "ready in %d:%02d:%02d".format(s / 3600, (s % 3600) / 60, s % 60)
-    }
+    private fun hms(ms: Long): String { val s = ms / 1000; return "ready in %d:%02d:%02d".format(s / 3600, (s % 3600) / 60, s % 60) }
 }

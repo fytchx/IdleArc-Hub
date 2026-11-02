@@ -22,14 +22,17 @@ A personal Android app for running IdleArc **alt accounts** from the browser ver
 
 Lives in the IdleArc Hub under `launcher/`. Pushes to `main` that touch `launcher/` run `.github/workflows/launcher.yml`, which builds the APK and publishes it as a `launcher-build-N` release. Each build is signed with a fresh key, so installing a new build means uninstalling the old app first (which logs the alts out).
 
+## Performance mode
+
+IdleArc is a Flutter app — it repaints the whole screen on a canvas at your phone's full refresh rate, which is why it's heavy. Performance mode (on by default) makes the launcher cap how often the game redraws and how many pixels it renders. It touches only drawing, never input or game logic, so responsiveness is the same or better. Tune the frame cap and render resolution in the launcher; lower is lighter and choppier. Changes apply when an alt reloads.
+
+## Home-screen icons
+
+Each alt can have its own colour (launcher home → an account → Colour) and its own home-screen icon (→ Home icon), so you can tell them apart at a glance. The app icon is the Arcana triangle.
+
 ## Known limits
 
 - Google sign-in sometimes refuses to work inside embedded browsers. If it fails, use another login method for the alts.
 - Notifications from IdleArc's own servers don't reach the alts — only this app's timers do.
 - The background freeze means a hidden alt isn't running; turn it off in Settings if the web version must keep progressing while hidden.
 
-## Watch an upgrade
-
-For min-maxing material farming: in an alt, open **The Forge** on the item you want to upgrade (the screen listing its materials with have / need). Tap **⇆ → ⌁ Watch an upgrade → Scan the Forge**. The launcher reads the whole material list from the page's own text, pre-selects the ones you're short on, and you confirm. As you farm, it counts those materials' drops from the live messages and sends one heads-up the moment the **last** shortfall fills — i.e. the item is upgradable. Live progress shows on the launcher home. Read-only: it reads the screen and counts messages, never plays for you.
-
-Note: counting assumes each drop arrives as its own live message (the channel boss/loot timers use). Watch the counts on the home screen; if one climbs wrong, tell me what a drop message looks like and the matcher can be tuned.

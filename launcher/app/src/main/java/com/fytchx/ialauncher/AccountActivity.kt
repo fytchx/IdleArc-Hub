@@ -15,7 +15,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
-import android.text.InputType
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -25,6 +24,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.EditText
@@ -34,13 +34,14 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import java.io.ByteArrayInputStream
 import kotlin.math.abs
 
 class Account1 : AccountActivity() { override val slot = 0 }
 class Account2 : AccountActivity() { override val slot = 1 }
 class Account3 : AccountActivity() { override val slot = 2 }
 
-/** One alt account: an isolated WebView running the browser version of IdleArc. */
+/** One alt: an isolated, performance-throttled WebView running the browser game. */
 abstract class AccountActivity : Activity() {
     abstract val slot: Int
 
@@ -54,10 +55,9 @@ abstract class AccountActivity : Activity() {
     private val lastFire = HashMap<String, Long>()
     private var learnStart = 0L
     private var hookJs = ""
+    private var perfJs = ""
     private var injectOnPageStart = false
     private var choiceBar: View? = null
-    private var scanJs = ""
-    private var watches: List<Watch> = emptyList()
     private var fileCb: ValueCallback<Array<Uri>?>? = null
     private val ui = Handler(Looper.getMainLooper())
 
@@ -67,8 +67,7 @@ abstract class AccountActivity : Activity() {
         Timers.ensureChannel(this)
         setTaskDescription(ActivityManager.TaskDescription(cfg.names[slot]))
         hookJs = assets.open("hook.js").bufferedReader().use { it.readText() }
-        scanJs = assets.open("scan.js").bufferedReader().use { it.readText() }
-        watches = Watches.load(this)
+        perfJs = buildPerfJs()
 
         root = FrameLayout(this)
         web = WebView(this)
@@ -86,6 +85,14 @@ abstract class AccountActivity : Activity() {
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
             web.loadUrl(cfg.gameUrl)
         }
+    }
+
+    private fun buildPerfJs(): String {
+        if (!cfg.perfOn) return ""
+        val scale = (cfg.renderScale.coerceIn(30, 100)) / 100.0
+        return perfJs.ifEmpty { assets.open("perf.js").bufferedReader().use { it.readText() } }
+            .replace("__FPS__", cfg.fpsCap.coerceIn(5, 60).toString())
+            .replace("__SCALE__", scale.toString())
     }
 
     private fun askNotifPermission() {
@@ -108,7 +115,7 @@ abstract class AccountActivity : Activity() {
         s.loadWithOverviewMode = true
         s.useWideViewPort = true
         s.setSupportZoom(false)
-        s.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
+        s.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT   // reuse the cached game bundle
         s.javaScriptCanOpenWindowsAutomatically = true
         s.setSupportMultipleWindows(true)
         s.userAgentString = s.userAgentString
@@ -123,6 +130,8 @@ abstract class AccountActivity : Activity() {
         if (main) {
             w.addJavascriptInterface(Bridge(), "IALBridge")
             if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                if (perfJs.isNotEmpty() && cfg.perfOn)
+                    WebViewCompat.addDocumentStartJavaScript(w, buildPerfJs(), setOf("*"))
                 WebViewCompat.addDocumentStartJavaScript(w, hookJs, setOf("*"))
             } else {
                 injectOnPageStart = true
@@ -131,12 +140,23 @@ abstract class AccountActivity : Activity() {
 
         w.webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-                if (main && injectOnPageStart) view.evaluateJavascript(hookJs, null)
+                if (main && injectOnPageStart) {
+                    if (cfg.perfOn) view.evaluateJavascript(buildPerfJs(), null)
+                    view.evaluateJavascript(hookJs, null)
+                }
             }
             override fun onPageFinished(view: WebView, url: String?) {
                 if (main && injectOnPageStart) view.evaluateJavascript(hookJs, null)
                 if (main) syncIncoming()
                 CookieManager.getInstance().flush()
+            }
+            // Skip the game's crash-reporter calls (Sentry) to save a little startup work.
+            override fun shouldInterceptRequest(view: WebView, req: WebResourceRequest): WebResourceResponse? {
+                val h = req.url.host ?: return null
+                if (h.contains("sentry") || h.contains("ingest.")) {
+                    return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+                }
+                return null
             }
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
                 val scheme = req.url.scheme ?: return false
@@ -158,9 +178,7 @@ abstract class AccountActivity : Activity() {
                 resultMsg.sendToTarget()
                 return true
             }
-            override fun onCloseWindow(window: WebView) {
-                if (window == popup) closePopup()
-            }
+            override fun onCloseWindow(window: WebView) { if (window == popup) closePopup() }
             override fun onShowFileChooser(view: WebView, cb: ValueCallback<Array<Uri>?>, params: FileChooserParams): Boolean {
                 fileCb?.onReceiveValue(null)
                 fileCb = cb
@@ -186,7 +204,7 @@ abstract class AccountActivity : Activity() {
         }
     }
 
-    // ---------- request watching ----------
+    // ---------- request watching (for timers) ----------
 
     inner class Bridge {
         @JavascriptInterface
@@ -194,30 +212,20 @@ abstract class AccountActivity : Activity() {
             val r = Req(System.currentTimeMillis(), kind, method, url, body)
             ui.post { handle(r) }
         }
-
-        @JavascriptInterface
-        fun onScan(json: String) { ui.post { this@AccountActivity.onScan(json) } }
     }
 
-    /** Incoming live messages are heavier to forward, so only ask for them when something needs them. */
     private fun syncIncoming() {
-        val on = learnStart > 0 ||
-            cfg.rules.any { it.kind == "ws-in" || it.kind == "any" } ||
-            watches.any { it.slot == slot && !it.done }
+        val on = learnStart > 0 || cfg.rules.any { it.kind == "ws-in" || it.kind == "any" }
         web.evaluateJavascript("window.__ialIn=$on", null)
     }
 
     private fun handle(r: Req) {
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
-        if (r.kind == "ws-in" && watches.any { it.slot == slot && !it.done }) {
-            // Counting + the "ready" notification happen inside Watches; just refresh our cache.
-            if (Watches.onMessage(this, slot, r.body)) watches = Watches.load(this)
-        }
         for (rule in cfg.rules) {
             if (!rule.matches(r.kind, r.method, r.url, r.body)) continue
             val last = lastFire[rule.id] ?: 0L
-            if (r.t - last < 30_000) continue          // ignore retries / double-sends
+            if (r.t - last < 30_000) continue
             lastFire[rule.id] = r.t
             if (rule.hasChoices) showChoice(rule)
             else {
@@ -233,15 +241,10 @@ abstract class AccountActivity : Activity() {
     private fun makeHandle(): View {
         val size = dp(40)
         val v = TextView(this).apply {
-            text = "⇆"
-            textSize = 18f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            alpha = 0.7f
+            text = "⇆"; textSize = 18f; gravity = Gravity.CENTER
+            setTextColor(Color.WHITE); alpha = 0.7f
             background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(0xE62A2140.toInt()) }
-            layoutParams = FrameLayout.LayoutParams(size, size, Gravity.TOP or Gravity.END).apply {
-                setMargins(0, dp(44), dp(8), 0)
-            }
+            layoutParams = FrameLayout.LayoutParams(size, size, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(44), dp(8), 0) }
         }
         var dx = 0f; var dy = 0f; var sx = 0f; var sy = 0f; var moved = false
         v.setOnTouchListener { view, e ->
@@ -264,54 +267,43 @@ abstract class AccountActivity : Activity() {
             "⇄  Switch account…",
             if (learning) "■ Finish learning (pick the action)" else "＋ Learn a timer…",
             "Start a timer now…",
-            "⌁ Watch an upgrade (notify when ready)…",
             "Reload game",
             "Back to launcher",
         )
-        AlertDialog.Builder(this)
-            .setTitle(cfg.names[slot])
+        AlertDialog.Builder(this).setTitle(cfg.names[slot])
             .setItems(items) { _, which ->
                 when (which) {
                     0 -> switchMenu()
                     1 -> if (learning) finishLearning() else beginLearning()
                     2 -> manualStart()
-                    3 -> watchIntro()
-                    4 -> web.reload()
-                    5 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    3 -> web.reload()
+                    4 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
-            }
-            .show()
+            }.show()
     }
 
     private fun switchMenu() {
         cfg = Config.load(this)
         val targets = (0 until SLOTS).filter { it != slot }
         val labels = targets.map { "→  ${cfg.names[it]}" } + "⌂  Launcher home"
-        AlertDialog.Builder(this)
-            .setTitle("Switch to")
+        AlertDialog.Builder(this).setTitle("Switch to")
             .setItems(labels.toTypedArray()) { _, i ->
-                val intent = if (i < targets.size) Intent(this, accountClass(targets[i]))
-                             else Intent(this, MainActivity::class.java)
+                val intent = if (i < targets.size) Intent(this, accountClass(targets[i])) else Intent(this, MainActivity::class.java)
                 startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
-            .show()
+            }.show()
     }
 
     // ---------- learn / manual ----------
 
     private fun beginLearning() {
-        AlertDialog.Builder(this)
-            .setTitle("Learn a timer")
-            .setMessage("Press Start, then do the thing in the game (attack a boss, start a dungeon, open a chest). " +
+        AlertDialog.Builder(this).setTitle("Learn a timer")
+            .setMessage("Press Start, then do the thing in the game (attack a boss, start a dungeon). " +
                 "Then open this menu and choose Finish. It also finishes on its own after 25 seconds.")
             .setPositiveButton("Start") { _, _ ->
-                learnStart = System.currentTimeMillis()
-                syncIncoming()
+                learnStart = System.currentTimeMillis(); syncIncoming()
                 toast("Recording… do it now")
                 ui.postDelayed({ if (learnStart > 0) finishLearning() }, 25_000)
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
+            }.setNegativeButton("Cancel", null).show()
     }
 
     private val assetRx = Regex("[.](png|jpe?g|webp|gif|svg|ico|css|js|mjs|map|woff2?|ttf|otf|mp3|ogg|wav|mp4|webm)$", RegexOption.IGNORE_CASE)
@@ -349,26 +341,21 @@ abstract class AccountActivity : Activity() {
             val what = when (r.kind) { "ws" -> "SENT"; "ws-in" -> "RECEIVED"; else -> "${r.method} $path" }
             "$what  (${r.kind})$b"
         }.toTypedArray<CharSequence>()
-        val dlg = AlertDialog.Builder(this)
-            .setTitle("Which one was the action?")
+        val dlg = AlertDialog.Builder(this).setTitle("Which one was the action?")
             .setItems(labels) { _, i -> editRule(fromReq(list[i]), isNew = true) }
             .setNegativeButton("Cancel", null)
-        if (!showAssets && hiddenAssets > 0) {
-            dlg.setNeutralButton("Show $hiddenAssets images/files") { _, _ -> finishLearning(true, start) }
-        }
+        if (!showAssets && hiddenAssets > 0) dlg.setNeutralButton("Show $hiddenAssets images/files") { _, _ -> finishLearning(true, start) }
         dlg.show()
     }
 
     private fun fromReq(r: Req): Rule {
         val path = Uri.parse(r.url).path ?: r.url
         return if (r.kind.startsWith("ws")) {
-            val words = listOf("boss", "dungeon", "raid", "chest", "guildstone", "guild_stone", "loot", "reward")
+            val words = listOf("boss", "dungeon", "raid", "chest", "guildstone", "loot", "reward")
             val hit = words.firstOrNull { r.body.contains(it, true) }
-            Rule(name = hit?.replaceFirstChar { it.uppercase() } ?: "Timer",
+            Rule(name = if (hit == "dungeon") "Dungeon" else hit?.replaceFirstChar { it.uppercase() } ?: "Timer",
                 kind = r.kind, method = "", urlContains = "", bodyContains = hit ?: r.body.take(40))
-        } else {
-            Rule(name = "Timer", kind = "any", method = r.method, urlContains = path, bodyContains = "")
-        }
+        } else Rule(name = "Timer", kind = "any", method = r.method, urlContains = path, bodyContains = "")
     }
 
     private fun editRule(rule: Rule, isNew: Boolean) {
@@ -384,9 +371,7 @@ abstract class AccountActivity : Activity() {
         val method = field("Method (blank = any)", rule.method)
         val url = field("URL contains", rule.urlContains)
         val body = field("Message contains (optional)", rule.bodyContains)
-        AlertDialog.Builder(this)
-            .setTitle(if (isNew) "New timer" else "Edit timer")
-            .setView(box)
+        AlertDialog.Builder(this).setTitle(if (isNew) "New timer" else "Edit timer").setView(box)
             .setPositiveButton("Save") { _, _ ->
                 rule.name = name.text.toString().ifBlank { "Timer" }
                 rule.setCooldowns(mins.text.toString())
@@ -395,29 +380,19 @@ abstract class AccountActivity : Activity() {
                 rule.bodyContains = body.text.toString().trim()
                 val c = Config.load(this)
                 c.rules.removeAll { it.id == rule.id }
-                c.rules.add(rule)
-                c.save(this)
-                cfg = c
-                syncIncoming()
+                c.rules.add(rule); c.save(this); cfg = c; syncIncoming()
                 toast("Saved. Works on all alts.")
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
+            }.setNegativeButton("Cancel", null).show()
     }
 
     private fun manualStart() {
         cfg = Config.load(this)
         if (cfg.rules.isEmpty()) { toast("No timers yet. Use Learn first."); return }
-        AlertDialog.Builder(this)
-            .setTitle("Start which timer now?")
+        AlertDialog.Builder(this).setTitle("Start which timer now?")
             .setItems(cfg.rules.map { "${it.name} (${it.cooldownLabel()})" }.toTypedArray()) { _, i ->
                 val r = cfg.rules[i]
-                if (r.hasChoices) showChoice(r) else {
-                    Timers.start(this, slot, r)
-                    toast("${r.name}: timer started")
-                }
-            }
-            .show()
+                if (r.hasChoices) showChoice(r) else { Timers.start(this, slot, r); toast("${r.name}: timer started") }
+            }.show()
     }
 
     // ---------- dungeon cooldown picker ----------
@@ -436,15 +411,13 @@ abstract class AccountActivity : Activity() {
             toast("${rule.name}: timer started (${fmtMin(min)})")
         }
         val bar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14), dp(10), dp(10), dp(10))
             background = GradientDrawable().apply { cornerRadius = dp(16).toFloat(); setColor(0xF2241D33.toInt()) }
             elevation = dp(10).toFloat()
         }
-        bar.addView(TextView(this).apply {
-            text = "${rule.name} cooldown?"; setTextColor(Color.WHITE); textSize = 14f
-        }, LinearLayout.LayoutParams(0, -2, 1f))
+        bar.addView(TextView(this).apply { text = "${rule.name} cooldown?"; setTextColor(Color.WHITE); textSize = 14f },
+            LinearLayout.LayoutParams(0, -2, 1f))
         for (m in rule.choices) {
             bar.addView(TextView(this).apply {
                 text = fmtMin(m); textSize = 15f; gravity = Gravity.CENTER
@@ -462,117 +435,23 @@ abstract class AccountActivity : Activity() {
         ui.postDelayed({ pick(rule.cooldownMin) }, 20_000)
     }
 
-    // ---------- upgrade watcher (scan the Forge) ----------
-
-    private fun watchIntro() {
-        AlertDialog.Builder(this)
-            .setTitle("Watch an upgrade")
-            .setMessage("Open The Forge for the item you want to upgrade — the screen that lists the materials " +
-                "with their have / need. Then tap Scan.\n\n" +
-                "The launcher reads the whole list, watches the materials you're short on, and alerts you the " +
-                "moment the last one fills — i.e. the item can be upgraded. It only reads the screen; it never plays for you.")
-            .setPositiveButton("Scan the Forge") { _, _ -> web.evaluateJavascript(scanJs, null) }
-            .setNegativeButton("Cancel", null)
-            .show()
-    }
-
-    private data class Mat(val name: String, val have: Int, val need: Int) {
-        val short get() = need > have
-        fun label() = "$name — $have / $need" + if (short) "  (need ${need - have})" else "  ✓"
-    }
-
-    private fun onScan(json: String) {
-        val o = org.json.JSONObject(json)
-        var item = o.optString("item").ifBlank { "Gear" }
-        val arr = o.optJSONArray("rows") ?: org.json.JSONArray()
-        val mats = ArrayList<Mat>()
-        for (i in 0 until arr.length()) {
-            val r = arr.getJSONObject(i)
-            val have = parseGameNumber(r.optString("have")) ?: continue
-            val need = parseGameNumber(r.optString("need")) ?: continue
-            mats.add(Mat(r.optString("name").trim(), have, need))
-        }
-        if (mats.isEmpty()) {
-            AlertDialog.Builder(this).setTitle("No materials found")
-                .setMessage("Open The Forge on the material list (the rows showing have / need), then Scan again.")
-                .setPositiveButton("OK", null).show()
-            return
-        }
-        // Pre-check the ones you're short on; let the user adjust.
-        val labels = mats.map { it.label() }.toTypedArray<CharSequence>()
-        val checked = BooleanArray(mats.size) { mats[it].short }
-        AlertDialog.Builder(this)
-            .setTitle("$item — watch which?")
-            .setMultiChoiceItems(labels, checked) { _, i, on -> checked[i] = on }
-            .setPositiveButton("Watch selected") { _, _ ->
-                val chosen = mats.filterIndexed { i, _ -> checked[i] }
-                if (chosen.isEmpty()) { toast("Nothing selected"); return@setPositiveButton }
-                val group = java.util.UUID.randomUUID().toString().take(8)
-                for (mt in chosen) {
-                    Watches.put(this, Watch(
-                        slot = slot, item = item, material = mt.name, match = normalize(mt.name),
-                        have = mt.have, need = mt.need, group = group,
-                    ))
-                }
-                watches = Watches.load(this)
-                syncIncoming()
-                val short = chosen.count { it.short }
-                toast(if (short == 0) "Watching $item (already looks ready)"
-                      else "Watching $item — $short material${if (short > 1) "s" else ""} to fill")
-            }
-            .setNeutralButton("Rename item") { _, _ -> renameThenScan(item, mats, checked) }
-            .setNegativeButton("Cancel", null)
-            .show()
-    }
-
-    private fun renameThenScan(item: String, mats: List<Mat>, checked: BooleanArray) {
-        val e = EditText(this).apply { setText(item) }
-        AlertDialog.Builder(this).setTitle("Item name (for the alert)")
-            .setView(LinearLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(e, LinearLayout.LayoutParams(-1, -2)) })
-            .setPositiveButton("OK") { _, _ ->
-                val name = e.text.toString().trim().ifBlank { "Gear" }
-                val group = java.util.UUID.randomUUID().toString().take(8)
-                mats.forEachIndexed { i, mt ->
-                    if (checked[i]) Watches.put(this, Watch(
-                        slot = slot, item = name, material = mt.name, match = normalize(mt.name),
-                        have = mt.have, need = mt.need, group = group,
-                    ))
-                }
-                watches = Watches.load(this)
-                syncIncoming()
-                toast("Watching $name")
-            }
-            .setNegativeButton("Cancel", null).show()
-    }
-
     // ---------- lifecycle / perf ----------
 
     override fun onResume() {
         super.onResume()
         cfg = Config.load(this)
-        watches = Watches.load(this)
-        web.resumeTimers()
-        web.onResume()
-        syncIncoming()
+        web.resumeTimers(); web.onResume(); syncIncoming()
     }
 
     override fun onPause() {
         web.onPause()
-        if (cfg.throttle) web.pauseTimers()   // own process, so only this hidden alt is frozen
+        if (cfg.throttle) web.pauseTimers()
         CookieManager.getInstance().flush()
         super.onPause()
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        web.saveState(outState)
-    }
-
-    override fun onDestroy() {
-        closePopup()
-        web.destroy()
-        super.onDestroy()
-    }
+    override fun onSaveInstanceState(outState: Bundle) { super.onSaveInstanceState(outState); web.saveState(outState) }
+    override fun onDestroy() { closePopup(); web.destroy(); super.onDestroy() }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
