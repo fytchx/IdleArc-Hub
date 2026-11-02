@@ -42,3 +42,15 @@ Next: complete browser QA, fix any issues in test, iterate on tool and Handbook 
 - GitHub Actions `Arcana Checks` run `41538937985`: **source SUCCESS and mobile SUCCESS**; the new `tests/next_mobile_locales.py` Playwright step completed successfully, switching all 12 choices on mobile width, checking persisted selection and horizontal overflow.
 - Live Railway service still **SUCCESS** at original production SHA `b8455405eae33fdbd96bcd9a8af37270ed78e24e` with no release or data-volume change.
 - Preview link: `https://arcana-preview-app-preview.up.railway.app/#/home`. This confirms basic UI/localization plumbing, **not** full translation coverage or native-speaker review.
+
+## Arcana Test localization phase 2 (2026-11-02)
+
+Owner: “Okay looks good keep sending it.” This continues **test only**, without authorizing production deployment, paid translators, or translating contributed long-form content.
+
+- Added `next/i18n-extra.js` (46 additional UI phrases for 11 non-English locales) and `next/i18n-handbook.js` (23 Handbook navigation / question / featured guide metadata phrases), building on existing 110 phrases per locale. Total **179** curated phrases per non-English locale, with English fallback.
+- Added header-synchronized Profile language select, curated labels for more Pathfinder, Codex, Account, tool categories and chapter cards; locale-sensitive uppercase chapter context; localized featured-guide title; small transparent notice on English-only featured guides, community guides and Handbook article text.
+- Does **not** auto-translate arbitrary player submissions, Handbook bodies, full featured guide text or preserve exact locale-specific game naming beyond the reviewed glossary. Source HTML/wiki editor text and original item/skill values are preserved; no network translation.
+- Expanded `tests/next_mobile_locales.py` to check Account selector, switching to German, Handbook chapter title and featured-guide heading. CI first caught a legitimate bug: composite chapter title `1 · Getting started` didn't match exact-string translation. Fixed by explicitly translating the structured Handbook label. At commit `eea26742534cad2e98ffbf0ef9eab404a17ca155`, both GitHub `Arcana Checks / source` and `Arcana Checks / mobile` are **SUCCESS** (run `41541249022`).
+- Railway Arcana Test had watch patterns excluding `next/**`, causing this Handbook-only commit to be SKIPPED. Updated **Test service only** to include `next/**`, preserving all existing patterns and the isolated `/data` volume, then reattached the same feature branch to trigger an exact-current-commit build. This does not change the live Railway service or production watch patterns.
+- GitHub PR [#86](https://github.com/fytchx/Arcana/pull/86) stays draft and unmerged. No production deployment authorized.
+
