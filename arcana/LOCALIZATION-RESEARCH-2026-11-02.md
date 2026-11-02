@@ -54,3 +54,9 @@ Owner: “Okay looks good keep sending it.” This continues **test only**, with
 - Railway Arcana Test had watch patterns excluding `next/**`, causing this Handbook-only commit to be SKIPPED. Updated **Test service only** to include `next/**`, preserving all existing patterns and the isolated `/data` volume, then reattached the same feature branch to trigger an exact-current-commit build. This does not change the live Railway service or production watch patterns.
 - GitHub PR [#86](https://github.com/fytchx/Arcana/pull/86) stays draft and unmerged. No production deployment authorized.
 
+
+### Phase 2 preview release verification
+
+- Railway Arcana Test deployment `b279c97c-d975-4b97-9b7d-b6492f40031a` reached **SUCCESS** on 2026-11-02 at exact commit `eea26742534cad2e98ffbf0ef9eab404a17ca155`.
+- GitHub Actions run `41541249022`: both `source` and `mobile` completed successfully, including 12-language selector smoke, Account preference changes, German Handbook chapter and featured guide title checks.
+- Live `Arcana Clean Staging` / `Arcana Live` remained on previously verified production `b8455405eae33fdbd96bcd9a8af37270ed78e24e` with SUCCESS. **Only the isolated Test service source/watch patterns were changed.**
