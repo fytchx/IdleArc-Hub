@@ -35,7 +35,7 @@ class PetSelect(private val act: Activity, private val web: WebView) {
         // Only things that some pets have and others don't are useful filters.
         val counts = HashMap<String, Int>()
         cards.forEach { s -> s.forEach { counts[it] = (counts[it] ?: 0) + 1 } }
-        val order = listOf("t:", "g:", "b:", "s:", "i:", "a:", "c:")
+        val order = listOf("t:", "g:", "k:", "b:", "s:", "v:", "i:", "a:", "c:")
         val feats = counts.filter { it.value in 1 until n }.keys
             .sortedWith(compareBy<String> { k -> order.indexOfFirst { k.startsWith(it) } }.thenByDescending { counts[it] })
             .take(120)
@@ -88,14 +88,16 @@ class PetSelect(private val act: Activity, private val web: WebView) {
         val text = when (k.take(2)) {
             "t:" -> "\"$v\""
             "g:" -> "\"${v.replace("#", "…")}\" (any amount)"
+            "k:" -> "■ Background colour"
             "b:" -> "■ Border colour"
             "s:" -> "■ Glow colour"
+            "v:" -> "Icon #$v"
             "i:" -> "Picture: $v"
             "a:" -> "Picture: $v"
             else -> "Style: $v"
         } + "  ·  $count"
         val sp = SpannableString(text)
-        if (k.startsWith("b:") || k.startsWith("s:")) {
+        if (k.startsWith("b:") || k.startsWith("s:") || k.startsWith("k:")) {
             parseCss(v)?.let { sp.setSpan(ForegroundColorSpan(it), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
         }
         return sp

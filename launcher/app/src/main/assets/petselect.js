@@ -47,6 +47,13 @@
     var all = [card].concat(Array.prototype.slice.call(card.querySelectorAll('*'), 0, 250));
     all.forEach(function (e) {
       if (e.classList) for (var i = 0; i < e.classList.length; i++) f['c:' + e.classList[i]] = 1;
+      // Vector icons (e.g. the small bonus badge): fingerprint the drawing so same icon = same tag.
+      if (e.tagName && e.tagName.toLowerCase() === 'svg') {
+        var d = '', ps = e.querySelectorAll('path,use,circle,rect,polygon');
+        for (var j = 0; j < ps.length && j < 6; j++) d += (ps[j].getAttribute('d') || ps[j].getAttribute('href') || ps[j].getAttribute('xlink:href') || ps[j].tagName).slice(0, 40);
+        var h = 0; for (var q = 0; q < d.length; q++) h = (h * 31 + d.charCodeAt(q)) | 0;
+        if (d) f['v:' + (e.getAttribute('aria-label') || e.getAttribute('data-icon') || (h >>> 0).toString(36))] = 1;
+      }
       if (e.tagName === 'IMG') {
         var n = file(e.currentSrc || e.src);
         if (n) f['i:' + n] = 1;
@@ -58,6 +65,9 @@
       var bi = cs.backgroundImage;
       if (bi && bi !== 'none') { var m = bi.match(/url\("?([^")]+)/); if (m) f['i:' + file(m[1])] = 1; }
       if (cs.borderTopWidth !== '0px' && cs.borderTopStyle !== 'none') f['b:' + cs.borderTopColor] = 1;
+      if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') f['k:' + cs.backgroundColor] = 1;
+      var bg = cs.backgroundImage && cs.backgroundImage.match(/gradient\(.*?(rgba?\([^)]+\))/);
+      if (bg) f['k:' + bg[1]] = 1;
       if (cs.boxShadow && cs.boxShadow !== 'none') { var s = cs.boxShadow.match(/rgba?\([^)]+\)/); if (s) f['s:' + s[0]] = 1; }
     });
     return Object.keys(f);
