@@ -1,0 +1,121 @@
+// Bulk-select helper. You tap one card in a list; it finds all similar cards,
+// describes them (text lines, images, colours, style classes) for the launcher to
+// filter on, then ticks the chosen ones. It never presses any confirm button.
+(function () {
+  if (window.__ialSel) return;
+
+  var container = null, ref = null;
+
+  function same(a, b) {
+    if (!a || !b || a.tagName !== b.tagName) return false;
+    var ca = a.classList, cb = b.classList;
+    if (!ca.length && !cb.length) return a.childElementCount > 0 && b.childElementCount > 0;
+    var n = 0;
+    for (var i = 0; i < ca.length; i++) if (cb.contains(ca[i])) n++;
+    return n > 0 && n >= Math.min(ca.length, cb.length) * 0.5;
+  }
+  function cardsNow() {
+    if (!container) return [];
+    return Array.prototype.filter.call(container.children, function (s) { return same(s, ref); });
+  }
+  // Walk up from the tapped element; the level with the most look-alike siblings is the card list.
+  function findCards(el) {
+    var best = null, bestN = 0, cur = el, depth = 0;
+    while (cur && cur.parentElement && cur !== document.body && depth < 14) {
+      var c = cur;
+      var n = Array.prototype.filter.call(cur.parentElement.children, function (s) { return same(s, c); }).length;
+      if (n > bestN) { best = cur; bestN = n; }
+      cur = cur.parentElement; depth++;
+    }
+    if (bestN < 2) return false;
+    ref = best; container = best.parentElement;
+    return true;
+  }
+  function file(u) {
+    try { var p = String(u).split('?')[0].split('#')[0].split('/'); return p[p.length - 1].replace(/\.[a-z0-9]+$/i, ''); }
+    catch (e) { return ''; }
+  }
+  function feats(card) {
+    var f = {};
+    (card.innerText || '').split('\n').forEach(function (l) {
+      l = l.trim();
+      if (!l || l.length > 40) return;
+      f['t:' + l] = 1;
+      var g = l.replace(/[0-9]+([.,][0-9]+)?/g, '#');
+      if (g !== l && /[a-z]/i.test(g)) f['g:' + g] = 1;
+    });
+    var all = [card].concat(Array.prototype.slice.call(card.querySelectorAll('*'), 0, 250));
+    all.forEach(function (e) {
+      if (e.classList) for (var i = 0; i < e.classList.length; i++) f['c:' + e.classList[i]] = 1;
+      if (e.tagName === 'IMG') {
+        var n = file(e.currentSrc || e.src);
+        if (n) f['i:' + n] = 1;
+        if (e.alt) f['a:' + e.alt.slice(0, 40)] = 1;
+      }
+    });
+    [card].concat(Array.prototype.slice.call(card.children, 0, 6)).forEach(function (e) {
+      var cs = getComputedStyle(e);
+      var bi = cs.backgroundImage;
+      if (bi && bi !== 'none') { var m = bi.match(/url\("?([^")]+)/); if (m) f['i:' + file(m[1])] = 1; }
+      if (cs.borderTopWidth !== '0px' && cs.borderTopStyle !== 'none') f['b:' + cs.borderTopColor] = 1;
+      if (cs.boxShadow && cs.boxShadow !== 'none') { var s = cs.boxShadow.match(/rgba?\([^)]+\)/); if (s) f['s:' + s[0]] = 1; }
+    });
+    return Object.keys(f);
+  }
+  function isOn(card) {
+    var cb = card.querySelector('input[type=checkbox]');
+    if (cb) return cb.checked;
+    var a = card.getAttribute('aria-checked') || card.getAttribute('aria-selected') || card.getAttribute('aria-pressed');
+    if (a) return a === 'true';
+    return /(^|[-_\s])(selected|checked|is-selected|picked)([-_\s]|$)/i.test(card.className || '');
+  }
+  function send(fn, o) { if (window.IALBridge) window.IALBridge[fn](JSON.stringify(o)); }
+
+  window.__ialSel = {
+    begin: function () {
+      var box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:10px;' +
+        'background:rgba(120,80,220,.92);color:#fff;font:600 14px sans-serif;text-align:center;pointer-events:none';
+      box.textContent = 'Tap any one pet in the list (the tap is not sent to the game)';
+      document.documentElement.appendChild(box);
+      var types = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'];
+      function swallow(e) { e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+      function done(e) {
+        e.preventDefault(); swallow(e);
+        types.forEach(function (t) { document.removeEventListener(t, swallow, true); });
+        document.removeEventListener('click', done, true);
+        box.remove();
+        if (!findCards(e.target)) { send('onSelScan', { error: 'nolist' }); return; }
+        var cards = cardsNow();
+        send('onSelScan', {
+          n: cards.length,
+          feats: cards.map(feats),
+          on: cards.map(isOn)
+        });
+      }
+      types.forEach(function (t) { document.addEventListener(t, swallow, { capture: true, passive: false }); });
+      document.addEventListener('click', done, { capture: true, passive: false });
+    },
+
+    // Tick the cards at these positions (skipping ones already ticked). Checks the first
+    // tap really selected something before doing the rest.
+    apply: function (idx) {
+      var cards = cardsNow();
+      var todo = idx.filter(function (i) { return cards[i] && !isOn(cards[i]); });
+      if (!todo.length) { send('onSelDone', { done: 0, total: 0 }); return; }
+      var first = cards[todo[0]], before = first.outerHTML;
+      first.click();
+      setTimeout(function () {
+        var now = cardsNow()[todo[0]];
+        if (!now || now.outerHTML === before) { send('onSelDone', { done: 0, total: todo.length, err: 'nochange' }); return; }
+        var k = 1, count = 1;
+        (function next() {
+          if (k >= todo.length) { send('onSelDone', { done: count, total: todo.length }); return; }
+          var c = cardsNow()[todo[k++]];
+          if (c && !isOn(c)) { c.click(); count++; }
+          requestAnimationFrame(next);   // one per frame so the game's UI keeps up
+        })();
+      }, 350);
+    }
+  };
+})();
