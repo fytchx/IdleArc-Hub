@@ -30,22 +30,44 @@
     } catch (e) {}
   }
 
+  // Server responses are reported only while recording (__ialCapture) — that's where the
+  // useful bug-hunting signal is (what the server sends back), and it's heavier, so it's gated.
   var origFetch = window.fetch;
   if (origFetch) {
     window.fetch = function (input, init) {
+      var url = 'GET', method = 'GET';
       try {
-        var url = typeof input === 'string' ? input : (input && input.url) || String(input);
-        var method = (init && init.method) || (input && input.method) || 'GET';
+        url = typeof input === 'string' ? input : (input && input.url) || String(input);
+        method = (init && init.method) || (input && input.method) || 'GET';
         rep('fetch', method, url, init && init.body);
       } catch (e) {}
-      return origFetch.apply(this, arguments);
+      var p = origFetch.apply(this, arguments);
+      if (window.__ialCapture) {
+        try {
+          p.then(function (resp) {
+            try { resp.clone().text().then(function (t) { rep('http-in', String(resp.status), url, t); }).catch(function () {}); } catch (e) {}
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      return p;
     };
   }
 
   if (window.XMLHttpRequest) {
     var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
     XMLHttpRequest.prototype.open = function (m, u) { this.__ialM = m; this.__ialU = u; return open.apply(this, arguments); };
-    XMLHttpRequest.prototype.send = function (b) { rep('xhr', this.__ialM, this.__ialU, b); return send.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function (b) {
+      rep('xhr', this.__ialM, this.__ialU, b);
+      if (window.__ialCapture) {
+        var self = this;
+        try {
+          self.addEventListener('load', function () {
+            try { rep('http-in', String(self.status), self.__ialU, self.responseText || ''); } catch (e) {}
+          });
+        } catch (e) {}
+      }
+      return send.apply(this, arguments);
+    };
   }
 
   if (window.WebSocket) {

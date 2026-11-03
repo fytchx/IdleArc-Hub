@@ -94,6 +94,9 @@ class MainActivity : Activity() {
             content.addView(hint("No timers yet. Open an alt, tap ⇆ → Learn a timer, then do the action (boss, dungeon)."))
         for (r in cfg.rules) content.addView(timerCard(r))
 
+        content.addView(section("BUG HUNTING"))
+        content.addView(bugCard())
+
         content.addView(section("PERFORMANCE"))
         content.addView(perfCard())
 
@@ -155,6 +158,29 @@ class MainActivity : Activity() {
                     cfg.rules.remove(r); cfg.save(this); build()
                 }.setNegativeButton("Cancel", null).show()
         }))
+        return c
+    }
+
+    private fun bugCard(): View {
+        val c = cardBox()
+        val recording = (0 until SLOTS).filter { TrafficLog.enabled(this, it) }
+        val total = (0 until SLOTS).sumOf { TrafficLog.count(this, it) }
+        c.addView(text(
+            if (recording.isEmpty()) "Not recording. In an alt: ⇆ → Record traffic."
+            else "Recording: ${recording.joinToString(", ") { cfg.names[it] }}",
+            13f, color = if (recording.isEmpty()) muted else good))
+        c.addView(text("$total entries captured (sent + server responses). Passive; nothing is modified.", 12f, color = muted).also { pad(it, t = 2) })
+        c.addView(buttons(
+            b("Share log") {
+                val i = TrafficLog.export(this, cfg.names)
+                if (i == null) toast("Nothing logged yet") else startActivity(Intent.createChooser(i, "Share traffic log"))
+            },
+            b("Clear log") {
+                AlertDialog.Builder(this).setMessage("Delete all captured traffic?")
+                    .setPositiveButton("Delete") { _, _ -> (0 until SLOTS).forEach { TrafficLog.clear(this, it) }; build() }
+                    .setNegativeButton("Cancel", null).show()
+            },
+        ))
         return c
     }
 

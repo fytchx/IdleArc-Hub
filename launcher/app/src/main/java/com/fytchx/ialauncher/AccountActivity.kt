@@ -58,12 +58,14 @@ abstract class AccountActivity : Activity() {
     private var perfJs = ""
     private var injectOnPageStart = false
     private var choiceBar: View? = null
+    private var logging = false
     private var fileCb: ValueCallback<Array<Uri>?>? = null
     private val ui = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cfg = Config.load(this)
+        logging = TrafficLog.enabled(this, slot)
         Timers.ensureChannel(this)
         setTaskDescription(ActivityManager.TaskDescription(cfg.names[slot]))
         hookJs = assets.open("hook.js").bufferedReader().use { it.readText() }
@@ -215,11 +217,13 @@ abstract class AccountActivity : Activity() {
     }
 
     private fun syncIncoming() {
-        val on = learnStart > 0 || cfg.rules.any { it.kind == "ws-in" || it.kind == "any" }
-        web.evaluateJavascript("window.__ialIn=$on", null)
+        val inOn = learnStart > 0 || logging || cfg.rules.any { it.kind == "ws-in" || it.kind == "any" }
+        web.evaluateJavascript("window.__ialIn=$inOn; window.__ialCapture=$logging", null)
     }
 
     private fun handle(r: Req) {
+        if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
+        if (r.kind == "http-in") return   // responses are for the log only, not timers
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
         for (rule in cfg.rules) {
@@ -268,6 +272,7 @@ abstract class AccountActivity : Activity() {
             "▭▯  Side by side with…",
             if (learning) "■ Finish learning (pick the action)" else "＋ Learn a timer…",
             "Start a timer now…",
+            if (logging) "⏺ Recording traffic — stop…" else "○ Record traffic (bug hunting)…",
             "Reload game",
             "Back to launcher",
         )
@@ -278,8 +283,9 @@ abstract class AccountActivity : Activity() {
                     1 -> sideBySideMenu()
                     2 -> if (learning) finishLearning() else beginLearning()
                     3 -> manualStart()
-                    4 -> web.reload()
-                    5 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    4 -> loggingMenu()
+                    5 -> web.reload()
+                    6 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }.show()
     }
@@ -311,6 +317,35 @@ abstract class AccountActivity : Activity() {
                     if (!isInMultiWindowMode) toast("If it opened full-screen, your phone may need split-screen started from Recents first.")
                 }, 1200)
             }.show()
+    }
+
+    // ---------- traffic recording (bug hunting) ----------
+
+    private fun loggingMenu() {
+        if (!logging) {
+            AlertDialog.Builder(this).setTitle("Record traffic")
+                .setMessage("Records what this account sends and receives, including server responses, " +
+                    "so you can review it for flaws to report. It changes nothing and sends nothing extra.\n\n" +
+                    "Turn it on, do the thing you want to inspect, then stop and share the log.")
+                .setPositiveButton("Start recording") { _, _ ->
+                    logging = true; TrafficLog.setEnabled(this, slot, true); syncIncoming()
+                    toast("Recording ${cfg.names[slot]}")
+                }
+                .setNegativeButton("Cancel", null).show()
+            return
+        }
+        val n = TrafficLog.count(this, slot)
+        AlertDialog.Builder(this).setTitle("Recording ${cfg.names[slot]}")
+            .setMessage("$n entries captured.")
+            .setPositiveButton("Stop") { _, _ ->
+                logging = false; TrafficLog.setEnabled(this, slot, false); syncIncoming()
+                toast("Stopped. Share from here or the launcher home.")
+            }
+            .setNeutralButton("Share log") { _, _ ->
+                val i = TrafficLog.export(this, cfg.names)
+                if (i == null) toast("Nothing logged yet") else startActivity(Intent.createChooser(i, "Share traffic log"))
+            }
+            .setNegativeButton("Keep recording", null).show()
     }
 
     // ---------- learn / manual ----------
@@ -460,6 +495,7 @@ abstract class AccountActivity : Activity() {
     override fun onResume() {
         super.onResume()
         cfg = Config.load(this)
+        logging = TrafficLog.enabled(this, slot)
         web.resumeTimers(); web.onResume(); syncIncoming()
     }
 
