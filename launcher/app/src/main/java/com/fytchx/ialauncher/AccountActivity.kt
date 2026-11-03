@@ -17,7 +17,13 @@ import android.os.Looper
 import android.os.Message
 import android.os.SystemClock
 import android.view.Gravity
+import android.app.Dialog
+import android.content.res.ColorStateList
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.RippleDrawable
 import android.view.KeyEvent
+import android.view.Window
+import android.widget.ScrollView
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -280,42 +286,127 @@ abstract class AccountActivity : Activity() {
         return v
     }
 
+    // ---------- menu palette ----------
+    private val mAccent = 0xFFB9A3FF.toInt()
+    private val mCardTop = 0xFF2A2142.toInt()
+    private val mCard = 0xFF201A32.toInt()
+    private val mChip = 0xFF342B52.toInt()
+    private val mMuted = 0xFFB1A9C9.toInt()
+
+    /** Pretty, colour-coded overlay. Top row = one-tap jump to the other characters. */
     private fun showMenu() {
+        cfg = Config.load(this)
+        val d = Dialog(this)
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        d.window?.setBackgroundDrawable(ColorDrawable(0x00000000))
+
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(mCardTop, mCard)).apply {
+                cornerRadius = dp(22).toFloat(); setStroke(dp(1), 0x22FFFFFF)
+            }
+            setPadding(dp(18), dp(18), dp(18), dp(16))
+        }
+
+        // header
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        head.addView(colorDot(cfg.colors[slot], 12))
+        head.addView(mText(cfg.names[slot], 18f, bold = true).also { it.setPadding(dp(9), 0, 0, 0) })
+        card.addView(head)
+
+        // jump-to chips (the other characters), colour-coded, one tap
+        card.addView(mLabel("JUMP TO"))
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        for (t in (0 until SLOTS).filter { it != slot }) {
+            chips.addView(altChip(cfg.names[t], cfg.colors[t]) {
+                d.dismiss(); startActivity(Intent(this, accountClass(t)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }, LinearLayout.LayoutParams(0, dp(52), 1f).apply { rightMargin = dp(8) })
+        }
+        chips.addView(altChip("⌂", mChip, textColor = Color.WHITE) {
+            d.dismiss(); startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }, LinearLayout.LayoutParams(dp(52), dp(52)))
+        card.addView(chips, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) })
+
+        if (learnStart > 0) {
+            card.addView(wideBtn("■  Finish learning — pick the action", mAccent, Color.BLACK) { d.dismiss(); finishLearning() })
+        }
+
+        // tucked-away groups
+        card.addView(mLabel("ON THIS SCREEN"))
+        card.addView(grid(
+            Triple("▭▯", "Side by side") { d.dismiss(); sideBySideMenu() },
+            Triple("⏱", "Timers") { d.dismiss(); timersMenu() },
+            Triple("⚡", "Quick actions") { d.dismiss(); quickMenu() },
+            Triple(if (logging) "⏺" else "○", "Record traffic") { d.dismiss(); loggingMenu() },
+            Triple("↻", "Reload game") { d.dismiss(); web.reload() },
+            Triple("⌂", "Launcher") { d.dismiss(); startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+        ))
+
+        d.setContentView(ScrollView(this).apply {
+            isVerticalScrollBarEnabled = false
+            addView(card, FrameLayout.LayoutParams(-1, -2).also { })
+            setPadding(dp(14), dp(40), dp(14), dp(40))
+        })
+        d.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        d.show()
+    }
+
+    private fun timersMenu() {
         val learning = learnStart > 0
-        val items = arrayOf(
-            "⇄  Switch account…",
-            "▭▯  Side by side with…",
-            if (learning) "■ Finish learning (pick the action)" else "＋ Learn a timer…",
-            "Start a timer now…",
-            "⚡ Quick actions (keybinds)…",
-            if (logging) "⏺ Recording traffic — stop…" else "○ Record traffic (bug hunting)…",
-            "Reload game",
-            "Back to launcher",
-        )
-        AlertDialog.Builder(this).setTitle(cfg.names[slot])
-            .setItems(items) { _, which ->
-                when (which) {
-                    0 -> switchMenu()
-                    1 -> sideBySideMenu()
-                    2 -> if (learning) finishLearning() else beginLearning("timer")
-                    3 -> manualStart()
-                    4 -> quickMenu()
-                    5 -> loggingMenu()
-                    6 -> web.reload()
-                    7 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                }
+        val items = (if (learning) listOf("■ Finish learning") else listOf("＋ Learn a timer")) + "Start a timer now"
+        AlertDialog.Builder(this).setTitle("Timers")
+            .setItems(items.toTypedArray()) { _, i ->
+                when (i) { 0 -> if (learning) finishLearning() else beginLearning("timer"); 1 -> manualStart() }
             }.show()
     }
 
-    private fun switchMenu() {
-        cfg = Config.load(this)
-        val targets = (0 until SLOTS).filter { it != slot }
-        val labels = targets.map { "→  ${cfg.names[it]}" } + "⌂  Launcher home"
-        AlertDialog.Builder(this).setTitle("Switch to")
-            .setItems(labels.toTypedArray()) { _, i ->
-                val intent = if (i < targets.size) Intent(this, accountClass(targets[i])) else Intent(this, MainActivity::class.java)
-                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }.show()
+    // ---------- menu view helpers ----------
+
+    private fun mText(s: String, size: Float, bold: Boolean = false, color: Int = Color.WHITE) = TextView(this).apply {
+        text = s; textSize = size; setTextColor(color); if (bold) typeface = android.graphics.Typeface.DEFAULT_BOLD
+    }
+    private fun mLabel(s: String) = mText(s, 11f, bold = true, color = mAccent).apply { letterSpacing = 0.14f; setPadding(dp(2), dp(16), 0, dp(7)) }
+    private fun colorDot(c: Int, sizeDp: Int) = View(this).apply {
+        background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(c) }
+        layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp))
+    }
+    private fun rippleBg(base: Int, radiusDp: Int): RippleDrawable {
+        val content = GradientDrawable().apply { cornerRadius = dp(radiusDp).toFloat(); setColor(base) }
+        val mask = GradientDrawable().apply { cornerRadius = dp(radiusDp).toFloat(); setColor(Color.WHITE) }
+        return RippleDrawable(ColorStateList.valueOf(0x55FFFFFF), content, mask)
+    }
+    private fun altChip(label: String, color: Int, textColor: Int = Color.BLACK, onTap: () -> Unit) = TextView(this).apply {
+        text = label; textSize = 15f; gravity = Gravity.CENTER; setTextColor(textColor)
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
+        background = rippleBg(color, 14); isClickable = true
+        maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; setPadding(dp(6), 0, dp(6), 0)
+        setOnClickListener { onTap() }
+    }
+    private fun wideBtn(label: String, bg: Int, fg: Int, onTap: () -> Unit) = TextView(this).apply {
+        text = label; textSize = 14f; gravity = Gravity.CENTER; setTextColor(fg)
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
+        background = rippleBg(bg, 13); isClickable = true
+        setPadding(0, dp(13), 0, dp(13))
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }
+        setOnClickListener { onTap() }
+    }
+    private fun grid(vararg items: Triple<String, String, () -> Unit>): View {
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        var row: LinearLayout? = null
+        items.forEachIndexed { i, (icon, label, fn) ->
+            if (i % 2 == 0) { row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; col.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) }) }
+            val cell = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                background = rippleBg(mChip, 13); isClickable = true
+                setPadding(dp(14), dp(14), dp(12), dp(14))
+                addView(mText(icon, 15f, color = mAccent))
+                addView(mText(label, 14f).also { it.setPadding(dp(9), 0, 0, 0) })
+                setOnClickListener { fn() }
+            }
+            row!!.addView(cell, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i % 2 == 0) rightMargin = dp(8) })
+        }
+        if (items.size % 2 == 1) row!!.addView(View(this), LinearLayout.LayoutParams(0, -2, 1f))
+        return col
     }
 
     /** Open another alt in Android split-screen next to this one (two accounts at once). */
