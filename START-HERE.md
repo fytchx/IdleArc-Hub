@@ -1,6 +1,6 @@
 # IdleArc: Start Here
 
-**Updated 2026-10-30.** This is the shared context entrypoint for future IdleArc conversations.
+**Updated 2026-11-02.** This is the shared context entrypoint for future IdleArc conversations.
 
 ## Repositories and boundaries
 - Private knowledge hub: `fytchx/IdleArc-Hub`. Organizes reviewed data, pending sources, decisions, and current work.
@@ -9,6 +9,8 @@
 - Independent community Fandom wiki: edited with reviewed MediaWiki XML, exports, and image uploads. Never assume the Hub automatically publishes wiki pages.
 
 **Wiki Golden Standard 2.0 restored (2026-10-31):** [Canonical reference and restoration delivery workflow](wiki/GOLDEN-STANDARD-2.md). Reconstructed from September 14 contributor framework in Library plus the October 30 reader-first decision and October 31 authentic-asset/one-XML repair. Use before any Fandom wiki edits. This is a Hub record, not a change to live Fandom.
+
+**Live game config 2026-10-30-007 (added 2026-11-02):** the full server config from `idlearc.com/api/config/game` is now in `data/verified/config/`. Readable digest: [docs/LIVE-CONFIG-DIGEST.md](docs/LIVE-CONFIG-DIGEST.md). It supersedes the older dated snapshots for any number it covers. After a patch, save a fresh config and run `python3 scripts/build_live_digest.py <config.json> docs/LIVE-CONFIG-DIGEST.md <date> .`. Notable changes vs the old snapshots: of the Bulwark 10-30 → 8-23, of the Fortress 3-8 → 2-6, of Fortification 3-10 → 3-11, and skill text for Magic blast, Arcane Surge, Hunter's Mark, First Strike and Thick Pelt.
 
 ## Current work
 - **Urgent Codex correction Oct 31:** Prior 42-page XML was imported by owner and live Wardplate screenshot exposes missing special images, ugly affix formatting and unreadable five-column stat tables. A corrected 42-page review package was generated, but uploaded Fandom File names remain unverified and no repair is published. See `wiki/ITEM-CODEX-IMPORT-INCIDENT-2026-10-31.md`. DO NOT replay old XML.

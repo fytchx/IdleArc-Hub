@@ -1,95 +1,116 @@
 {
-  "schema_version": 1,
-  "sources": [
-    {
-      "id": "idlearc-client-1.3.13-2026-10-30",
-      "title": "IdleArc 1.3.13 split APK source",
-      "kind": "game-package",
-      "status": "partially-reviewed-assets-and-localization",
-      "game_version": "1.3.13",
-      "original_filename": "IdleArc-1.3.13-split-apks.zip",
-      "size_bytes": 119128035,
-      "storage": {
-        "provider": "google-drive",
-        "url": "https://drive.google.com/file/d/1oCMHyXkW5hx1kTLhfLi7x8TfhWx9BNrB/view?usp=drivesdk"
-      },
-      "added_on": "2026-10-30",
-      "tags": [
-        "1.3.13",
-        "client",
-        "apk",
-        "datamine",
-        "game-data",
-        "season-2"
-      ],
-      "notes": "2026-10-31: authentic 40 item WEBP icons recovered from base.apk. 2026-11-02: read-only inspection of split_config.arm64_v8a.apk/lib/arm64-v8a/libapp.so verified compiled IdleArc localization modules for 12 languages (de,en,es,fr,it,ja,ko,pl,pt,ru,tr,zh), including actual German gameplay text. This is evidence of embedded locale content, not verified user-selectability or a complete export of translation key/value pairs. No 1.3.13 mechanics, numerical configuration or formulas revalidated. Original ZIP remains in Drive; see wiki/ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md and arcana/LOCALIZATION-RESEARCH-2026-11-02.md."
-    },
-    {
-      "id": "idlearc-upgrade-materials-spreadsheet-2026-10-17",
-      "title": "IdleArc Upgrade Materials spreadsheet",
-      "kind": "spreadsheet",
-      "status": "pending",
-      "game_version": "config-2026-10-17-001",
-      "original_filename": "IdleArc_Upgrade_Materials.xlsx",
-      "size_bytes": 171085,
-      "storage": {
-        "provider": "google-drive",
-        "url": "https://docs.google.com/spreadsheets/d/11A8cQNrQreUcteugeEBHCAoeFA-AN_E5/edit?usp=drivesdk&ouid=108614518077399810240&rtpof=true&sd=true"
-      },
-      "added_on": "2026-10-30",
-      "tags": [
-        "materials",
-        "upgrade",
-        "awakening",
-        "pity",
-        "spreadsheet",
-        "historical"
-      ],
-      "notes": "Arcana's compressed upgrade materials module claims validation against 4,680 rows. Spreadsheet has not been rechecked or imported to Hub; do not label current 1.3.13."
-    },
-    {
-      "id": "idlearc-memory-snapshot-legacy",
-      "title": "IdleArc prior memory snapshot",
-      "kind": "continuity-note",
-      "status": "pending",
-      "game_version": "legacy",
-      "original_filename": "IDLEARC_MEMORY_SNAPSHOT.md",
-      "size_bytes": 10415,
-      "storage": {
-        "provider": "google-drive",
-        "url": "https://drive.google.com/file/d/1cFxUiJOKiLowExXtXMiNWRBedndDK2pj/view?usp=drivesdk"
-      },
-      "added_on": "2026-10-30",
-      "tags": [
-        "chat",
-        "memory",
-        "handoff",
-        "legacy",
-        "continuity"
-      ],
-      "notes": "Older chat/project memory file in Drive, not independently reconciled. Several apparent duplicates on Drive; preserve original, don't treat as verified mechanics."
-    },
-    {
-      "id": "arcana-handoff-2026-10-12",
-      "title": "Arcana Master Handoff October 12",
-      "kind": "continuity-note",
-      "status": "pending",
-      "game_version": "legacy",
-      "original_filename": "Arcana_Master_Handoff_2026-10-12.md",
-      "size_bytes": 18666,
-      "storage": {
-        "provider": "google-drive",
-        "url": "https://drive.google.com/file/d/1_wu3rAbq2y1HXK2J3v0tiE9O-4dptNBK/view?usp=drivesdk"
-      },
-      "added_on": "2026-10-30",
-      "tags": [
-        "arcana",
-        "handoff",
-        "rollback",
-        "history",
-        "legacy"
-      ],
-      "notes": "Historic Arcana continuity file. Do not treat deployment details as live without rechecking."
-    }
-  ]
+ "schema_version": 1,
+ "sources": [
+  {
+   "id": "idlearc-client-1.3.13-2026-10-30",
+   "title": "IdleArc 1.3.13 split APK source",
+   "kind": "game-package",
+   "status": "reviewing",
+   "game_version": "1.3.13",
+   "original_filename": "IdleArc-1.3.13-split-apks.zip",
+   "size_bytes": 119128035,
+   "storage": {
+    "provider": "google-drive",
+    "url": "https://drive.google.com/file/d/1oCMHyXkW5hx1kTLhfLi7x8TfhWx9BNrB/view?usp=drivesdk"
+   },
+   "added_on": "2026-10-30",
+   "tags": [
+    "1.3.13",
+    "client",
+    "apk",
+    "datamine",
+    "game-data",
+    "season-2"
+   ],
+   "notes": "2026-10-31: authentic 40 item WEBP icons recovered from base.apk. 2026-11-02: read-only inspection of split_config.arm64_v8a.apk/lib/arm64-v8a/libapp.so verified compiled IdleArc localization modules for 12 languages (de,en,es,fr,it,ja,ko,pl,pt,ru,tr,zh), including actual German gameplay text. This is evidence of embedded locale content, not verified user-selectability or a complete export of translation key/value pairs. No 1.3.13 mechanics, numerical configuration or formulas revalidated. Original ZIP remains in Drive; see wiki/ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md and arcana/LOCALIZATION-RESEARCH-2026-11-02.md. Review state: item assets and locale modules reviewed; gameplay values not extracted (live config 2026-10-30-007 covers those)."
+  },
+  {
+   "id": "idlearc-upgrade-materials-spreadsheet-2026-10-17",
+   "title": "IdleArc Upgrade Materials spreadsheet",
+   "kind": "spreadsheet",
+   "status": "pending",
+   "game_version": "config-2026-10-17-001",
+   "original_filename": "IdleArc_Upgrade_Materials.xlsx",
+   "size_bytes": 171085,
+   "storage": {
+    "provider": "google-drive",
+    "url": "https://docs.google.com/spreadsheets/d/11A8cQNrQreUcteugeEBHCAoeFA-AN_E5/edit?usp=drivesdk&ouid=108614518077399810240&rtpof=true&sd=true"
+   },
+   "added_on": "2026-10-30",
+   "tags": [
+    "materials",
+    "upgrade",
+    "awakening",
+    "pity",
+    "spreadsheet",
+    "historical"
+   ],
+   "notes": "Arcana's compressed upgrade materials module claims validation against 4,680 rows. Spreadsheet has not been rechecked or imported to Hub; do not label current 1.3.13."
+  },
+  {
+   "id": "idlearc-memory-snapshot-legacy",
+   "title": "IdleArc prior memory snapshot",
+   "kind": "continuity-note",
+   "status": "pending",
+   "game_version": "legacy",
+   "original_filename": "IDLEARC_MEMORY_SNAPSHOT.md",
+   "size_bytes": 10415,
+   "storage": {
+    "provider": "google-drive",
+    "url": "https://drive.google.com/file/d/1cFxUiJOKiLowExXtXMiNWRBedndDK2pj/view?usp=drivesdk"
+   },
+   "added_on": "2026-10-30",
+   "tags": [
+    "chat",
+    "memory",
+    "handoff",
+    "legacy",
+    "continuity"
+   ],
+   "notes": "Older chat/project memory file in Drive, not independently reconciled. Several apparent duplicates on Drive; preserve original, don't treat as verified mechanics."
+  },
+  {
+   "id": "arcana-handoff-2026-10-12",
+   "title": "Arcana Master Handoff October 12",
+   "kind": "continuity-note",
+   "status": "pending",
+   "game_version": "legacy",
+   "original_filename": "Arcana_Master_Handoff_2026-10-12.md",
+   "size_bytes": 18666,
+   "storage": {
+    "provider": "google-drive",
+    "url": "https://drive.google.com/file/d/1_wu3rAbq2y1HXK2J3v0tiE9O-4dptNBK/view?usp=drivesdk"
+   },
+   "added_on": "2026-10-30",
+   "tags": [
+    "arcana",
+    "handoff",
+    "rollback",
+    "history",
+    "legacy"
+   ],
+   "notes": "Historic Arcana continuity file. Do not treat deployment details as live without rechecking."
+  },
+  {
+   "id": "game-config-2026-10-30-007",
+   "title": "Live server game config 2026-10-30-007",
+   "kind": "game-config",
+   "status": "processed",
+   "game_version": "config-2026-10-30-007",
+   "original_filename": "game.json",
+   "size_bytes": 642674,
+   "storage": {
+    "provider": "github",
+    "url": "https://github.com/fytchx/IdleArc-Hub/blob/main/data/verified/config/game-config-2026-10-30-007.json"
+   },
+   "added_on": "2026-11-02",
+   "tags": [
+    "config",
+    "live",
+    "game-data",
+    "1.3.13"
+   ],
+   "notes": "Saved by Zane from https://idlearc.com/api/config/game. Readable digest: docs/LIVE-CONFIG-DIGEST.md, rebuilt with scripts/build_live_digest.py."
+  }
+ ]
 }

@@ -2,6 +2,20 @@
   "schema_version": 1,
   "datasets": [
     {
+      "id": "config.game-2026-10-30-007",
+      "title": "Full live server game config 2026-10-30-007",
+      "category": "other",
+      "game_version": "config-2026-10-30-007",
+      "status": "verified",
+      "path": "data/verified/config/game-config-2026-10-30-007.json",
+      "source": {
+        "type": "other",
+        "reference": "https://idlearc.com/api/config/game, saved by Zane on Android 2026-11-02"
+      },
+      "updated_utc": "2026-11-03T01:45:00Z",
+      "sha256": "91d31d56849b5588e0de2bad43b14055db2a50cf00ca7042a563ca5ced81fd3e"
+    },
+    {
       "id": "pets.compounding-rules-2026-10-09",
       "title": "Pet bonuses, affixes and compounding rules (Oct 9 snapshot)",
       "category": "pets",
