@@ -136,7 +136,7 @@ class MainActivity : Activity() {
             // Quietly fine: a slim bar instead of a whole card.
             val c = cardBox()
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-            row.addView(text("Notifications on", 14f, bold = true).also { (it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f)) })
+            row.addView(text("Notifications on", 14f, bold = true), LinearLayout.LayoutParams(0, -2, 1f))
             row.addView(ghost("Send test") { Timers.notifyTest(this); toast("Sent, look at the top of your screen") })
             c.addView(row)
             return c
