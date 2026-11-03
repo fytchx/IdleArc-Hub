@@ -83,3 +83,8 @@ Implementation branch: `fytchx/Arcana:feature/localization-12-languages-20261102
 - Added `tests/classic_mobile_locales.py` to exercise Classic's actual header language control, German navigation and English restoration, and isolated the unrelated legacy `tests/mobile_smoke.py` mock-loader from loading the real new entrypoint twice.
 - GitHub `Arcana Checks` run **41549087675** on commit `f32cf0309754675a168162a5a686ff072612b983` completed **source SUCCESS and mobile SUCCESS**. Railway Arcana-Test on the same commit **SUCCESS**, while Main remains unchanged on `b8455405...`.
 - **Editorial model build and strict audit remain pending**; do not call this production-ready or propose merge before all eleven JSON translations, audit and native-language quality review.
+
+### Offline translation build reliability update
+
+- The initial GitHub Actions job (`41547440161`) was observed still running a single serial 11-locale M2M100 translation step with no generated JSON yet. To reduce the sequential runtime and require complete successful output, the TEST feature branch changed `.github/workflows/arcana-translations.yml` in commit `925a10eda40f73e7c1130e7c09bde8fc072f6b94` to 4 parallel language shards (de/es/fr, it/ja/ko, pl/pt/ru, tr/zh), each uploading JSON artifacts. An `assemble` job combines all shards, runs `node scripts/audit-i18n.mjs --strict`, and only then commits JSON to the Test branch. The new workflow is run `41550105156`, initially pending. This is a build process, NOT proof the translations are finished.
+- Production remains forbidden until all shard jobs and assemble succeed, GitHub source/mobile checks pass on the resulting commit, Railway Test reports SUCCESS at the exact SHA, and the owner has reviewed/explicitly authorized Main.
