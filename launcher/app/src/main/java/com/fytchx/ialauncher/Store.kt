@@ -69,6 +69,7 @@ class Config(
     var perfOn: Boolean = true,
     var fpsCap: Int = 20,          // frames/sec the game is allowed to redraw
     var renderScale: Int = 60,     // % of native resolution the game renders at
+    var assetCache: Boolean = true,  // cache the engine + art on disk, shared across alts
     val names: MutableList<String> = MutableList(SLOTS) { "Alt ${it + 1}" },
     val colors: MutableList<Int> = DEFAULT_COLORS.toMutableList(),
     val rules: MutableList<Rule> = mutableListOf(),
@@ -76,7 +77,7 @@ class Config(
     fun save(c: Context) {
         val o = JSONObject()
             .put("gameUrl", gameUrl).put("nagMin", nagMin).put("maxNags", maxNags)
-            .put("throttle", throttle).put("perfOn", perfOn).put("fpsCap", fpsCap).put("renderScale", renderScale)
+            .put("throttle", throttle).put("perfOn", perfOn).put("fpsCap", fpsCap).put("renderScale", renderScale).put("assetCache", assetCache)
             .put("names", JSONArray(names))
             .put("colors", JSONArray(colors))
             .put("rules", JSONArray().also { a -> rules.forEach { a.put(it.toJson()) } })
@@ -90,6 +91,7 @@ class Config(
                 o.optString("gameUrl").ifBlank { "https://idlearc.com/app/" },
                 o.optInt("nagMin", 15), o.optInt("maxNags", 20), o.optBoolean("throttle", true),
                 o.optBoolean("perfOn", true), o.optInt("fpsCap", 20), o.optInt("renderScale", 60),
+                o.optBoolean("assetCache", true),
             )
             o.optJSONArray("names")?.let { a ->
                 for (i in 0 until minOf(a.length(), SLOTS)) cfg.names[i] = a.optString(i, cfg.names[i])

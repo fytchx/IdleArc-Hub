@@ -173,6 +173,11 @@ abstract class AccountActivity : Activity() {
                 if (h.contains("sentry") || h.contains("ingest.")) {
                     return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
                 }
+                if (cfg.assetCache) {
+                    val url = req.url.toString()
+                    val hasRange = req.requestHeaders.keys.any { it.equals("Range", true) }
+                    if (AssetCache.cacheable(url, req.method, hasRange)) AssetCache.serve(this@AccountActivity, url)?.let { return it }
+                }
                 return null
             }
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {

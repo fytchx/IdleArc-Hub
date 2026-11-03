@@ -274,6 +274,18 @@ class MainActivity : Activity() {
             c.addView(text("Lower is lighter and more responsive while multitasking, but choppier and softer. " +
                 "Applies when an alt reloads (reopen it or ⇆ → Reload game).", 12f, color = muted).also { pad(it, t = 8) })
         }
+        c.addView(Switch(this).apply {
+            text = "Cache game files (faster re-opens)"; setTextColor(Color.WHITE)
+            isChecked = cfg.assetCache
+            setOnCheckedChangeListener { _, on -> cfg.assetCache = on; cfg.save(this@MainActivity); build() }
+            pad(this, t = 10)
+        })
+        if (cfg.assetCache) {
+            val sz = AssetCache.size(this)
+            c.addView(text("${TrafficLog.sizeLabel(sz)} cached. The engine and art download once and are shared by all alts.",
+                12f, color = muted).also { pad(it, t = 2) })
+            c.addView(buttons(b("Clear game cache") { AssetCache.clear(this); build(); toast("Cleared") }))
+        }
         return c
     }
 
