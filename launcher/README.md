@@ -6,6 +6,7 @@ A personal Android app for running IdleArc **alt accounts** from the browser ver
 
 - **Up to 3 alts, isolated.** Each alt runs in its own process with its own browser storage (cookies, localStorage, IndexedDB), so every alt stays logged in. Each gets its own Recents entry and can have its own home-screen icon.
 - **Fast switching.** Inside any alt, tap the floating **⇆** → **Switch account…** to jump to another alt or the launcher home.
+- **Two at once.** Inside an alt, **⇆ → Side by side with…** opens another alt in split-screen. Go full-screen on one and the other keeps running in the background (turn off the background freeze in Settings if you want it fully active while hidden).
 - **Timers from the game's own messages.** A passive watcher sees the requests and live-connection messages the game sends and receives. When one matches a timer you've taught it (attack a boss, start a dungeon, receive loot), that alt's countdown starts. It only observes — it never sends, changes, or automates anything.
 - **Heads-up notifications.** When a timer finishes you get a high-priority pop-up with sound, like a chat message. It repeats every N minutes until you act or tap **Stop reminding**.
 - **Dungeon cooldown picker.** A timer can have several cooldowns (e.g. 30 / 120 / 480); when it fires you pick which one, defaulting to your last choice.
@@ -20,7 +21,7 @@ A personal Android app for running IdleArc **alt accounts** from the browser ver
 
 ## Building
 
-Lives in the IdleArc Hub under `launcher/`. Pushes to `main` that touch `launcher/` run `.github/workflows/launcher.yml`, which builds the APK and publishes it as a `launcher-build-N` release. Each build is signed with a fresh key, so installing a new build means uninstalling the old app first (which logs the alts out).
+Lives in the IdleArc Hub under `launcher/`. Pushes to `main` that touch `launcher/` run `.github/workflows/launcher.yml`, which builds the APK and publishes it as a `launcher-build-N` release. The signing key is stored in the repo (`launcher/app/release.jks`, generated and committed on the first keyless build), so every build installs over the last and keeps your data. Keep the Hub private.
 
 ## Performance mode
 

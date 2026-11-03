@@ -27,19 +27,24 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      # The Hub's .gitignore keeps *.jks out of git, so the signing key lives in a secret.
-      # Same key every build = updates install over the old app without wiping logins.
-      - name: Restore signing key
+      # One fixed signing key, stored in the repo, so every build installs over the last
+      # without wiping data. The first build that finds no key generates one and commits it
+      # back, so from then on updates keep logins, settings and timers.
+      - name: Restore or create signing key
         env:
           KS: ${{ secrets.LAUNCHER_KEYSTORE_B64 }}
         run: |
-          if [ -f app/release.jks ]; then echo "Using committed launcher/app/release.jks"; exit 0; fi
-          if [ -n "$KS" ]; then echo "$KS" | base64 -d > app/release.jks; exit 0; fi
-          # No saved key: make a fresh one for this build. Each such build has a different key,
-          # so installing it means uninstalling the previous launcher first.
-          echo "::warning::No saved signing key - using a fresh one. Uninstall the old launcher before installing."
+          if [ -f app/release.jks ]; then echo "Using committed signing key"; exit 0; fi
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > app/release.jks; echo "Using secret signing key"; exit 0; fi
+          echo "No signing key yet: generating one and committing it so future builds reuse it."
           keytool -genkeypair -keystore app/release.jks -storetype PKCS12 -alias ial -keyalg RSA -keysize 2048 \
             -validity 36500 -storepass idlearc-launcher -keypass idlearc-launcher -dname "CN=IdleArc Launcher"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f launcher/app/release.jks
+          git commit -m "Persist launcher signing key so updates stop wiping data [skip ci]" || true
+          git push || echo "::warning::Could not push the signing key; next build will regenerate it."
 
       - name: Build
         run: gradle :app:assembleRelease --no-daemon --stacktrace

@@ -265,6 +265,7 @@ abstract class AccountActivity : Activity() {
         val learning = learnStart > 0
         val items = arrayOf(
             "⇄  Switch account…",
+            "▭▯  Side by side with…",
             if (learning) "■ Finish learning (pick the action)" else "＋ Learn a timer…",
             "Start a timer now…",
             "Reload game",
@@ -274,10 +275,11 @@ abstract class AccountActivity : Activity() {
             .setItems(items) { _, which ->
                 when (which) {
                     0 -> switchMenu()
-                    1 -> if (learning) finishLearning() else beginLearning()
-                    2 -> manualStart()
-                    3 -> web.reload()
-                    4 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    1 -> sideBySideMenu()
+                    2 -> if (learning) finishLearning() else beginLearning()
+                    3 -> manualStart()
+                    4 -> web.reload()
+                    5 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }.show()
     }
@@ -290,6 +292,24 @@ abstract class AccountActivity : Activity() {
             .setItems(labels.toTypedArray()) { _, i ->
                 val intent = if (i < targets.size) Intent(this, accountClass(targets[i])) else Intent(this, MainActivity::class.java)
                 startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }.show()
+    }
+
+    /** Open another alt in Android split-screen next to this one (two accounts at once). */
+    private fun sideBySideMenu() {
+        cfg = Config.load(this)
+        val targets = (0 until SLOTS).filter { it != slot }
+        AlertDialog.Builder(this).setTitle("Open beside ${cfg.names[slot]}")
+            .setItems(targets.map { cfg.names[it] }.toTypedArray()) { _, i ->
+                val intent = Intent(this, accountClass(targets[i]))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
+                try { startActivity(intent) } catch (e: Exception) {
+                    toast("Couldn't split the screen here; open Recents and split manually.")
+                    return@setItems
+                }
+                ui.postDelayed({
+                    if (!isInMultiWindowMode) toast("If it opened full-screen, your phone may need split-screen started from Recents first.")
+                }, 1200)
             }.show()
     }
 
