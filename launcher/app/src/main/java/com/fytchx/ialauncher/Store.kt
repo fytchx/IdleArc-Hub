@@ -19,6 +19,7 @@ data class Rule(
     var cooldownMin: Int = 180,
     /** If more than one, you pick the cooldown each time it fires (dungeons: 30 / 120 / 480). */
     var choices: MutableList<Int> = mutableListOf(),
+    var enabled: Boolean = true,
 ) {
     val hasChoices get() = choices.size > 1
 
@@ -45,7 +46,7 @@ data class Rule(
     fun toJson() = JSONObject()
         .put("id", id).put("name", name).put("kind", kind).put("method", method)
         .put("urlContains", urlContains).put("bodyContains", bodyContains)
-        .put("cooldownMin", cooldownMin).put("choices", JSONArray(choices))
+        .put("cooldownMin", cooldownMin).put("choices", JSONArray(choices)).put("enabled", enabled)
 
     companion object {
         fun from(o: JSONObject) = Rule(
@@ -53,6 +54,7 @@ data class Rule(
             o.optString("method"), o.optString("urlContains"), o.optString("bodyContains"),
             o.optInt("cooldownMin", 180),
             o.optJSONArray("choices")?.let { a -> MutableList(a.length()) { a.optInt(it) } } ?: mutableListOf(),
+            o.optBoolean("enabled", true),
         )
     }
 }

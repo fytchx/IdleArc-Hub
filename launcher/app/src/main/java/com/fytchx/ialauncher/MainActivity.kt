@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -16,6 +17,7 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.Icon
+import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -28,6 +30,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
@@ -41,12 +44,17 @@ class MainActivity : Activity() {
     private lateinit var content: LinearLayout
     private var cfg = Config()
 
-    private val bg = 0xFF14111E.toInt()
-    private val card = 0xFF211B30.toInt()
-    private val card2 = 0xFF2A2340.toInt()
+    private val bgTop = 0xFF191230.toInt()
+    private val bgBot = 0xFF0E0B18.toInt()
+    private val card = 0xFF241D38.toInt()
+    private val cardTop = 0xFF2A2142.toInt()
+    private val chip = 0xFF322A4E.toInt()
     private val accent = 0xFFB9A3FF.toInt()
+    private val crystal = 0xFF8B6FFF.toInt()
     private val good = 0xFF7BE0A4.toInt()
-    private val muted = 0xFFB4ADC6.toInt()
+    private val warn = 0xFFFFD79A.toInt()
+    private val rec = 0xFFFF6B6B.toInt()
+    private val muted = 0xFFB1A9C9.toInt()
 
     private val tick = object : Runnable {
         override fun run() { refreshStatus(); ui.postDelayed(this, 1000) }
@@ -54,11 +62,16 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = bg; window.navigationBarColor = bg
+        window.statusBarColor = bgTop; window.navigationBarColor = bgBot
         content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(22), dp(16), dp(36))
+            orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(20), dp(16), dp(40))
         }
-        setContentView(ScrollView(this).apply { setBackgroundColor(bg); addView(content) })
+        val scroll = ScrollView(this).apply {
+            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(bgTop, bgBot))
+            isVerticalScrollBarEnabled = false
+            addView(content)
+        }
+        setContentView(scroll)
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -81,8 +94,7 @@ class MainActivity : Activity() {
 
     private fun build() {
         content.removeAllViews()
-        content.addView(text("IdleArc Launcher", 25f, bold = true))
-        content.addView(text("Alts, timers, heads-up alerts — tuned to run light.", 13f, color = muted).also { pad(it, b = 12) })
+        content.addView(header())
 
         notifState()?.let { content.addView(it) }
 
@@ -104,61 +116,128 @@ class MainActivity : Activity() {
         content.addView(settingsCard())
     }
 
+    private fun header(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(2), 0, 0, dp(6))
+        addView(ImageView(this@MainActivity).apply { setImageResource(R.drawable.ic_fg) },
+            LinearLayout.LayoutParams(dp(40), dp(40)))
+        addView(LinearLayout(this@MainActivity).apply {
+            orientation = LinearLayout.VERTICAL; setPadding(dp(10), 0, 0, 0)
+            addView(text("IdleArc Launcher", 23f, bold = true))
+            addView(text("Alts, timers and alerts, tuned to run light.", 12.5f, color = muted))
+        })
+    }
+
     private fun notifState(): View? {
         val granted = Build.VERSION.SDK_INT < 33 ||
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         val exactOk = Build.VERSION.SDK_INT < 31 || getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
+        if (granted && exactOk) {
+            // Quietly fine: a slim bar instead of a whole card.
+            val c = cardBox()
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            row.addView(text("Notifications on", 14f, bold = true).also { (it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f)) })
+            row.addView(ghost("Send test") { Timers.notifyTest(this); toast("Sent, look at the top of your screen") })
+            c.addView(row)
+            return c
+        }
         val c = cardBox()
         c.addView(text("Notifications", 15f, bold = true))
         if (!granted) {
-            c.addView(text("Off — turn them on so timers can alert you.", 13f, color = 0xFFFFB4A0.toInt()).also { pad(it, t = 2) })
+            c.addView(text("Off. Turn them on so timers can alert you.", 13f, color = rec).also { pad(it, t = 2) })
             c.addView(buttons(b("Allow notifications") {
                 if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
                 else startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
             }))
         } else {
-            c.addView(text(if (exactOk) "On. Tap test to see a pop-up." else "On, but exact alarms are off, so timers may be a few minutes late.",
-                13f, color = if (exactOk) good else 0xFFFFD79A.toInt()).also { pad(it, t = 2) })
-            val row = ArrayList<Pair<String, () -> Unit>>()
-            row.add(b("Send test") { Timers.notifyTest(this); toast("Sent — look at the top of your screen") })
-            if (!exactOk) row.add(b("Fix exact alarms") {
-                startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
-            })
-            c.addView(buttons(*row.toTypedArray()))
+            c.addView(text("On, but exact alarms are off, so timers may be a few minutes late.", 13f, color = warn).also { pad(it, t = 2) })
+            c.addView(buttons(
+                b("Send test") { Timers.notifyTest(this); toast("Sent") },
+                b("Fix exact alarms") { startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName"))) },
+            ))
         }
         return c
     }
 
     private fun accountCard(slot: Int): View {
-        val c = cardBox()
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            background = cardBg()
+            elevation = dp(2).toFloat()
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) }
+        }
+        root.addView(View(this).apply {
+            background = GradientDrawable().apply { cornerRadius = dp(3).toFloat(); setColor(cfg.colors[slot]) }
+        }, LinearLayout.LayoutParams(dp(4), -1).apply { setMargins(dp(10), dp(12), 0, dp(12)) })
+
+        val c = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(12), dp(14), dp(12)) }
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        head.addView(dot(cfg.colors[slot]))
-        head.addView(text(cfg.names[slot], 17f, bold = true).also { it.setPadding(dp(8), 0, 0, 0) })
+        head.addView(text(cfg.names[slot], 17f, bold = true))
+        if (TrafficLog.enabled(this, slot)) {
+            head.addView(dot(rec).also { (it.layoutParams as LinearLayout.LayoutParams).leftMargin = dp(8) })
+            head.addView(text("REC", 10f, bold = true, color = rec).also { it.setPadding(dp(4), 0, 0, 0) })
+        }
         c.addView(head)
         val st = text("", 13f, color = muted); statusViews[slot] = st
-        c.addView(st.also { pad(it, t = 2) })
+        c.addView(st.also { pad(it, t = 3) })
         c.addView(buttons(
             b("Open") { startActivity(Intent(this, accountClass(slot)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
             b("Rename") { rename(slot) },
             b("Colour") { pickColor(slot) },
             b("Home icon") { pinShortcut(slot) },
         ))
-        return c
+        root.addView(c, LinearLayout.LayoutParams(0, -2, 1f))
+        return root
     }
 
     private fun timerCard(r: Rule): View {
         val c = cardBox()
-        c.addView(text("${r.name} · ${r.cooldownLabel()}", 15f, bold = true))
+        c.alpha = if (r.enabled) 1f else 0.55f
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        head.addView(text("${r.name} · ${r.cooldownLabel()}", 15f, bold = true).also { it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
+        head.addView(Switch(this).apply {
+            isChecked = r.enabled
+            setOnCheckedChangeListener { _, on ->
+                r.enabled = on; cfg.save(this@MainActivity)
+                if (!on) for (s in 0 until SLOTS) Timers.stop(this@MainActivity, s, r.id)
+                build()
+            }
+        })
+        c.addView(head)
         c.addView(text(listOf(r.kind, r.method, r.urlContains, r.bodyContains).filter { it.isNotBlank() }.joinToString("  ·  "),
             12f, color = muted).also { pad(it, t = 1) })
-        c.addView(buttons(b("Delete") {
-            AlertDialog.Builder(this).setMessage("Delete timer \"${r.name}\"?")
-                .setPositiveButton("Delete") { _, _ ->
-                    for (s in 0 until SLOTS) Timers.stop(this, s, r.id)
-                    cfg.rules.remove(r); cfg.save(this); build()
-                }.setNegativeButton("Cancel", null).show()
-        }))
+        c.addView(buttons(
+            b("Edit") { editRule(r) },
+            b("Delete") {
+                AlertDialog.Builder(this).setMessage("Delete timer \"${r.name}\"?")
+                    .setPositiveButton("Delete") { _, _ ->
+                        for (s in 0 until SLOTS) Timers.stop(this, s, r.id)
+                        cfg.rules.remove(r); cfg.save(this); build()
+                    }.setNegativeButton("Cancel", null).show()
+            },
+        ))
         return c
+    }
+
+    private fun editRule(r: Rule) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
+        fun field(label: String, value: String): EditText {
+            box.addView(text(label, 13f, color = muted).also { pad(it, t = 6) })
+            val e = EditText(this).apply { setText(value) }
+            box.addView(e); return e
+        }
+        val name = field("Name", r.name)
+        val mins = field("Countdown minutes (one, or several like 30, 120, 480)", r.cooldownText())
+        val body = field("Message contains", r.bodyContains)
+        val url = field("URL contains", r.urlContains)
+        AlertDialog.Builder(this).setTitle("Edit timer").setView(box)
+            .setPositiveButton("Save") { _, _ ->
+                r.name = name.text.toString().ifBlank { "Timer" }
+                r.setCooldowns(mins.text.toString())
+                r.bodyContains = body.text.toString().trim()
+                r.urlContains = url.text.toString().trim()
+                cfg.save(this); build()
+            }.setNegativeButton("Cancel", null).show()
     }
 
     private fun bugCard(): View {
@@ -170,7 +249,7 @@ class MainActivity : Activity() {
             else "Recording: ${recording.joinToString(", ") { cfg.names[it] }}",
             13f, color = if (recording.isEmpty()) muted else good))
         c.addView(text("${TrafficLog.sizeLabel(total)} captured (sent + full server responses, images skipped). " +
-            "Share log packs it as a zip you can upload. Passive; nothing is modified.", 12f, color = muted).also { pad(it, t = 2) })
+            "Share packs it as a zip. Passive; nothing is modified.", 12f, color = muted).also { pad(it, t = 2) })
         c.addView(buttons(
             b("Share log") { TrafficLog.share(this, cfg.names) },
             b("Clear log") {
@@ -192,8 +271,8 @@ class MainActivity : Activity() {
         if (cfg.perfOn) {
             c.addView(slider("Frame cap", cfg.fpsCap, 5, 60, "fps") { cfg.fpsCap = it; cfg.save(this) })
             c.addView(slider("Render resolution", cfg.renderScale, 30, 100, "%") { cfg.renderScale = it; cfg.save(this) })
-            c.addView(text("Lower = lighter and more responsive while multitasking, but choppier and softer. " +
-                "Changes apply when an alt reloads — reopen it or use ⇆ → Reload game.", 12f, color = muted).also { pad(it, t = 8) })
+            c.addView(text("Lower is lighter and more responsive while multitasking, but choppier and softer. " +
+                "Applies when an alt reloads (reopen it or ⇆ → Reload game).", 12f, color = muted).also { pad(it, t = 8) })
         }
         return c
     }
@@ -203,7 +282,7 @@ class MainActivity : Activity() {
         set.addView(text("Game URL", 13f, color = muted))
         set.addView(text(cfg.gameUrl.ifBlank { "not set" }, 14f))
         set.addView(buttons(b("Change URL") { editUrl() }))
-        set.addView(text("Remind every ${cfg.nagMin} min until you act (max ${cfg.maxNags}×)", 13f).also { pad(it, t = 10) })
+        set.addView(text("Remind every ${cfg.nagMin} min until you act (max ${cfg.maxNags}×)", 13f).also { pad(it, t = 12) })
         set.addView(buttons(b("Change") { editNag() }))
         set.addView(Switch(this).apply {
             text = "Freeze alts in the background (saves battery)"; setTextColor(Color.WHITE)
@@ -273,12 +352,11 @@ class MainActivity : Activity() {
                 }
                 setOnClickListener {
                     cfg.colors[slot] = col; cfg.save(this@MainActivity); build(); publishShortcuts()
-                    toast("Colour set — tap Home icon to place it"); dlgRef[0]?.dismiss()
+                    toast("Colour set. Tap Home icon to place it."); dlgRef[0]?.dismiss()
                 }
             }, LinearLayout.LayoutParams(dp(44), dp(44)).apply { setMargins(dp(6), dp(6), dp(6), dp(6)) })
         }
-        dlgRef[0] = AlertDialog.Builder(this).setTitle("${cfg.names[slot]} colour").setView(grid)
-            .setNegativeButton("Close", null).create()
+        dlgRef[0] = AlertDialog.Builder(this).setTitle("${cfg.names[slot]} colour").setView(grid).setNegativeButton("Close", null).create()
         dlgRef[0]!!.show()
     }
 
@@ -291,16 +369,13 @@ class MainActivity : Activity() {
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         p.color = cfg.colors[slot]
         cv.drawRoundRect(RectF(8f, 8f, (sz - 8).toFloat(), (sz - 8).toFloat()), 44f, 44f, p)
-        // Arcana-ish triangle outline so it still reads as the launcher, tinted dark on the colour.
         p.color = 0x33000000
-        cv.drawRoundRect(RectF(8f, 8f, (sz - 8).toFloat(), (sz - 8).toFloat()), 44f, 44f, Paint(p).apply { style = Paint.Style.STROKE; strokeWidth = 4f })
-        p.color = Color.WHITE
-        p.textAlign = Paint.Align.CENTER
-        p.textSize = 104f
+        cv.drawRoundRect(RectF(8f, 8f, (sz - 8).toFloat(), (sz - 8).toFloat()), 44f, 44f,
+            Paint(p).apply { style = Paint.Style.STROKE; strokeWidth = 4f })
+        p.color = Color.WHITE; p.textAlign = Paint.Align.CENTER; p.textSize = 104f
         p.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        val label = (slot + 1).toString()
         val fm = p.fontMetrics
-        cv.drawText(label, sz / 2f, sz / 2f - (fm.ascent + fm.descent) / 2f, p)
+        cv.drawText((slot + 1).toString(), sz / 2f, sz / 2f - (fm.ascent + fm.descent) / 2f, p)
         return bmp
     }
 
@@ -331,11 +406,11 @@ class MainActivity : Activity() {
     private fun text(s: String, size: Float, bold: Boolean = false, color: Int = Color.WHITE) = TextView(this).apply {
         text = s; textSize = size; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD
     }
-    private fun section(s: String) = text(s, 12f, bold = true, color = accent).apply { letterSpacing = 0.12f; setPadding(dp(4), dp(22), 0, dp(6)) }
+    private fun section(s: String) = text(s, 12f, bold = true, color = accent).apply { letterSpacing = 0.14f; setPadding(dp(4), dp(24), 0, dp(4)) }
     private fun hint(s: String) = text(s, 13f, color = muted).apply { setPadding(dp(4), 0, dp(4), 0) }
     private fun dot(color: Int) = View(this).apply {
         background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
-        layoutParams = LinearLayout.LayoutParams(dp(10), dp(10))
+        layoutParams = LinearLayout.LayoutParams(dp(9), dp(9))
     }
 
     private fun slider(label: String, value: Int, min: Int, max: Int, unit: String, onChange: (Int) -> Unit): View {
@@ -344,6 +419,7 @@ class MainActivity : Activity() {
         box.addView(lbl)
         box.addView(SeekBar(this).apply {
             this.max = max - min; progress = (value - min).coerceIn(0, max - min)
+            progressTintList = ColorStateList.valueOf(accent); thumbTintList = ColorStateList.valueOf(accent)
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { lbl.text = "$label: ${p + min} $unit" }
                 override fun onStartTrackingTouch(sb: SeekBar) {}
@@ -353,24 +429,41 @@ class MainActivity : Activity() {
         return box
     }
 
+    private fun cardBg() = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(cardTop, card)).apply {
+        cornerRadius = dp(18).toFloat(); setStroke(dp(1), 0x1AFFFFFF)
+    }
+
     private fun cardBox() = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(13), dp(16), dp(12))
-        background = GradientDrawable().apply { cornerRadius = dp(16).toFloat(); setColor(card); setStroke(dp(1), 0x14FFFFFF) }
+        orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(14), dp(16), dp(13))
+        background = cardBg(); elevation = dp(2).toFloat()
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) }
     }
 
     private fun b(label: String, fn: () -> Unit): Pair<String, () -> Unit> = label to fn
 
+    private fun ripple(base: Int, radius: Float): RippleDrawable {
+        val content = GradientDrawable().apply { cornerRadius = radius; setColor(base) }
+        val mask = GradientDrawable().apply { cornerRadius = radius; setColor(Color.WHITE) }
+        return RippleDrawable(ColorStateList.valueOf(0x55FFFFFF), content, mask)
+    }
+
+    private fun ghost(label: String, fn: () -> Unit) = Button(this).apply {
+        text = label; isAllCaps = false; textSize = 13f; setTextColor(accent)
+        background = ripple(chip, dp(11).toFloat()); stateListAnimator = null
+        setPadding(dp(14), dp(4), dp(14), dp(4)); minWidth = 0; minimumWidth = 0; minHeight = dp(40); minimumHeight = dp(40)
+        setOnClickListener { fn() }
+    }
+
     private fun buttons(vararg bs: Pair<String, () -> Unit>) = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.START
-        setPadding(0, dp(8), 0, 0)
+        setPadding(0, dp(10), 0, 0)
         for ((i, pair) in bs.withIndex()) {
             addView(Button(this@MainActivity).apply {
                 text = pair.first; isAllCaps = false; textSize = 13f
                 setTextColor(if (i == 0) Color.BLACK else accent)
-                background = GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(if (i == 0) accent else card2) }
+                background = ripple(if (i == 0) accent else chip, dp(11).toFloat())
                 stateListAnimator = null
-                setPadding(dp(14), dp(4), dp(14), dp(4)); minWidth = 0; minimumWidth = 0; minHeight = dp(38); minimumHeight = dp(38)
+                setPadding(dp(16), dp(4), dp(16), dp(4)); minWidth = 0; minimumWidth = 0; minHeight = dp(40); minimumHeight = dp(40)
                 setOnClickListener { pair.second() }
             }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(8); topMargin = dp(4) })
         }

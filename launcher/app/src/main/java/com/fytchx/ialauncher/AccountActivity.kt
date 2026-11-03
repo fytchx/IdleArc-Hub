@@ -241,6 +241,7 @@ abstract class AccountActivity : Activity() {
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
         for (rule in cfg.rules) {
+            if (!rule.enabled) continue
             if (!rule.matches(r.kind, r.method, r.url, r.body)) continue
             val last = lastFire[rule.id] ?: 0L
             if (r.t - last < 30_000) continue
