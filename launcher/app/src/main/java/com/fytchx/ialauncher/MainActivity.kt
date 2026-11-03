@@ -164,17 +164,15 @@ class MainActivity : Activity() {
     private fun bugCard(): View {
         val c = cardBox()
         val recording = (0 until SLOTS).filter { TrafficLog.enabled(this, it) }
-        val total = (0 until SLOTS).sumOf { TrafficLog.count(this, it) }
+        val total = (0 until SLOTS).sumOf { TrafficLog.bytes(this, it) }
         c.addView(text(
             if (recording.isEmpty()) "Not recording. In an alt: ⇆ → Record traffic."
             else "Recording: ${recording.joinToString(", ") { cfg.names[it] }}",
             13f, color = if (recording.isEmpty()) muted else good))
-        c.addView(text("$total entries captured (sent + server responses). Passive; nothing is modified.", 12f, color = muted).also { pad(it, t = 2) })
+        c.addView(text("${TrafficLog.sizeLabel(total)} captured (sent + full server responses, images skipped). " +
+            "Share log packs it as a zip you can upload. Passive; nothing is modified.", 12f, color = muted).also { pad(it, t = 2) })
         c.addView(buttons(
-            b("Share log") {
-                val i = TrafficLog.export(this, cfg.names)
-                if (i == null) toast("Nothing logged yet") else startActivity(Intent.createChooser(i, "Share traffic log"))
-            },
+            b("Share log") { TrafficLog.share(this, cfg.names) },
             b("Clear log") {
                 AlertDialog.Builder(this).setMessage("Delete all captured traffic?")
                     .setPositiveButton("Delete") { _, _ -> (0 until SLOTS).forEach { TrafficLog.clear(this, it) }; build() }

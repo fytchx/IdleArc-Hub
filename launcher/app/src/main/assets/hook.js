@@ -23,10 +23,29 @@
     } catch (e) {}
     return '';
   }
+  // Full response text for the traffic log. Bodies are kept whole up to 512 KB so nothing
+  // gets cut mid-JSON; binary responses (images, fonts, audio) are skipped entirely.
+  var FULL_MAX = 512 * 1024;
+  function full(t) {
+    if (t == null) return '';
+    t = String(t);
+    return t.length > FULL_MAX ? t.slice(0, FULL_MAX) + ' [truncated at 512 KB]' : t;
+  }
+  function textual(ct, url) {
+    ct = String(ct || '').toLowerCase();
+    if (ct) return /json|text|javascript|xml|x-www-form/.test(ct);
+    return !/\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|wav|m4a|mp4|wasm|bin)(\?|$)/i.test(String(url));
+  }
   function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return String(u); } }
   function rep(kind, method, url, body) {
     try {
       if (window.IALBridge) window.IALBridge.onReq(kind, String(method || 'GET').toUpperCase(), abs(url), snip(body));
+    } catch (e) {}
+  }
+
+  function repFull(kind, method, url, text) {
+    try {
+      if (window.IALBridge) window.IALBridge.onReq(kind, String(method || 'GET').toUpperCase(), abs(url), full(text));
     } catch (e) {}
   }
 
@@ -45,7 +64,11 @@
       if (window.__ialCapture) {
         try {
           p.then(function (resp) {
-            try { resp.clone().text().then(function (t) { rep('http-in', String(resp.status), url, t); }).catch(function () {}); } catch (e) {}
+            if (!textual(resp.headers && resp.headers.get('content-type'), url)) {
+              rep('http-in', String(resp.status), url, '[binary skipped]');
+              return;
+            }
+            try { resp.clone().text().then(function (t) { repFull('http-in', String(resp.status), url, t); }).catch(function () {}); } catch (e) {}
           }).catch(function () {});
         } catch (e) {}
       }
@@ -62,7 +85,16 @@
         var self = this;
         try {
           self.addEventListener('load', function () {
-            try { rep('http-in', String(self.status), self.__ialU, self.responseText || ''); } catch (e) {}
+            try {
+              var ct = self.getResponseHeader && self.getResponseHeader('content-type');
+              var rt = self.responseType;
+              if (!textual(ct, self.__ialU) || (rt && rt !== 'text' && rt !== 'json')) {
+                rep('http-in', String(self.status), self.__ialU, '[binary skipped]');
+              } else {
+                var body = rt === 'json' ? JSON.stringify(self.response) : (self.responseText || '');
+                repFull('http-in', String(self.status), self.__ialU, body);
+              }
+            } catch (e) {}
           });
         } catch (e) {}
       }
@@ -81,7 +113,9 @@
       var ws = protocols === undefined ? new Orig(url) : new Orig(url, protocols);
       try {
         ws.addEventListener('message', function (ev) {
-          if (window.__ialIn) rep('ws-in', 'RECV', ws.url, ev.data);
+          if (!window.__ialIn) return;
+          if (window.__ialCapture && typeof ev.data === 'string') repFull('ws-in', 'RECV', ws.url, ev.data);
+          else rep('ws-in', 'RECV', ws.url, ev.data);
         });
       } catch (e) {}
       return ws;

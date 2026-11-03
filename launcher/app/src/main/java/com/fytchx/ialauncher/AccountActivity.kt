@@ -334,17 +334,14 @@ abstract class AccountActivity : Activity() {
                 .setNegativeButton("Cancel", null).show()
             return
         }
-        val n = TrafficLog.count(this, slot)
+        val size = TrafficLog.sizeLabel(TrafficLog.bytes(this, slot))
         AlertDialog.Builder(this).setTitle("Recording ${cfg.names[slot]}")
-            .setMessage("$n entries captured.")
+            .setMessage("$size captured so far. Full server responses are kept; images are skipped.")
             .setPositiveButton("Stop") { _, _ ->
                 logging = false; TrafficLog.setEnabled(this, slot, false); syncIncoming()
                 toast("Stopped. Share from here or the launcher home.")
             }
-            .setNeutralButton("Share log") { _, _ ->
-                val i = TrafficLog.export(this, cfg.names)
-                if (i == null) toast("Nothing logged yet") else startActivity(Intent.createChooser(i, "Share traffic log"))
-            }
+            .setNeutralButton("Share log") { _, _ -> TrafficLog.share(this, cfg.names) }
             .setNegativeButton("Keep recording", null).show()
     }
 

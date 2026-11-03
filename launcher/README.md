@@ -33,7 +33,7 @@ Each alt can have its own colour (launcher home → an account → Colour) and i
 
 ## Recording traffic (bug hunting)
 
-In an alt, **⇆ → Record traffic**. Turn it on, do the thing you want to inspect, then **Stop** and **Share log** (also on the launcher home under *Bug hunting*). The log is plain text of what the account sent and what the server sent back, including HTTP responses, which is where server-trust flaws show.
+In an alt, **⇆ → Record traffic**. Turn it on, do the thing you want to inspect, then **Stop** and **Share log** (also on the launcher home under *Bug hunting*). Share log packs a zip with `raw/<alt>.jsonl` (every entry, full untruncated bodies, one JSON object per line) and `readable.txt` (the same, laid out by time). Server responses are kept whole up to 512 KB each; images and other binary assets are skipped. Each alt keeps roughly the last 80 MB on the phone, rotating old entries out.
 
 Passive only: it records, it never forges, edits, replays or automates. Use it to spot where the server trusts the client (a result the client reports, a value echoed back unchecked, an action with no cooldown check) and report what you find.
 
