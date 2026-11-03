@@ -49,6 +49,24 @@
     } catch (e) {}
   }
 
+  // Quick actions: remember the headers the game itself uses for its API calls (auth token,
+  // CSRF and so on) so a re-sent action looks like the game's own. Kept in memory only.
+  function isApi(u) { return /\/api\//.test(String(u)); }
+  function grabHeaders(h) {
+    var o = {};
+    try {
+      if (!h) return o;
+      if (typeof Headers !== 'undefined' && h instanceof Headers) h.forEach(function (v, k) { o[k] = v; });
+      else if (Array.isArray(h)) h.forEach(function (p) { o[p[0]] = p[1]; });
+      else for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) o[k] = h[k];
+    } catch (e) {}
+    delete o['content-length']; delete o['Content-Length'];
+    return o;
+  }
+  function keepHeaders(u, o) {
+    try { if (isApi(u) && Object.keys(o).length) window.__ialHdr = o; } catch (e) {}
+  }
+
   // Server responses are reported only while recording (__ialCapture) — that's where the
   // useful bug-hunting signal is (what the server sends back), and it's heavier, so it's gated.
   var origFetch = window.fetch;
@@ -59,6 +77,7 @@
         url = typeof input === 'string' ? input : (input && input.url) || String(input);
         method = (init && init.method) || (input && input.method) || 'GET';
         rep('fetch', method, url, init && init.body);
+        keepHeaders(url, grabHeaders((init && init.headers) || (input && input.headers)));
       } catch (e) {}
       var p = origFetch.apply(this, arguments);
       if (window.__ialCapture) {
@@ -78,9 +97,15 @@
 
   if (window.XMLHttpRequest) {
     var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
-    XMLHttpRequest.prototype.open = function (m, u) { this.__ialM = m; this.__ialU = u; return open.apply(this, arguments); };
+    var setH = XMLHttpRequest.prototype.setRequestHeader;
+    XMLHttpRequest.prototype.open = function (m, u) { this.__ialM = m; this.__ialU = u; this.__ialH = {}; return open.apply(this, arguments); };
+    XMLHttpRequest.prototype.setRequestHeader = function (k, v) {
+      try { (this.__ialH || (this.__ialH = {}))[k] = v; } catch (e) {}
+      return setH.apply(this, arguments);
+    };
     XMLHttpRequest.prototype.send = function (b) {
       rep('xhr', this.__ialM, this.__ialU, b);
+      keepHeaders(this.__ialU, grabHeaders(this.__ialH));
       if (window.__ialCapture) {
         var self = this;
         try {
@@ -101,6 +126,29 @@
       return send.apply(this, arguments);
     };
   }
+
+  // One quick action = one request, sent through the game's own fetch (so it's logged and
+  // can start timers like anything else). Called by the launcher only on a key/button press.
+  window.__ialReplay = function (id, method, url, body) {
+    var done = function (status, text) {
+      try { if (window.IALBridge && window.IALBridge.onMacro) window.IALBridge.onMacro(String(id), Number(status) || 0, String(text || '').slice(0, 400)); } catch (e) {}
+    };
+    try {
+      method = String(method || 'POST').toUpperCase();
+      var h = {};
+      var src = window.__ialHdr || {};
+      for (var k in src) h[k] = src[k];
+      var hasCt = Object.keys(h).some(function (k) { return k.toLowerCase() === 'content-type'; });
+      var init = { method: method, headers: h, credentials: 'include' };
+      if (body && method !== 'GET' && method !== 'HEAD') {
+        init.body = body;
+        if (!hasCt) h['Content-Type'] = 'application/json';
+      }
+      window.fetch(url, init)
+        .then(function (r) { return r.text().then(function (t) { done(r.status, t); }); })
+        .catch(function (e) { done(0, e && e.message); });
+    } catch (e) { done(0, e && e.message); }
+  };
 
   if (window.WebSocket) {
     var Orig = window.WebSocket;

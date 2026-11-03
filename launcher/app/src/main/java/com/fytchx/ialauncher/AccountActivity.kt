@@ -15,7 +15,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
+import android.os.SystemClock
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -27,6 +29,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -60,6 +63,10 @@ abstract class AccountActivity : Activity() {
     private var choiceBar: View? = null
     private var logging = false
     private var fileCb: ValueCallback<Array<Uri>?>? = null
+    private var learnFor = "timer"                 // timer | macro
+    private var macros = mutableListOf<Macro>()
+    private var dock: LinearLayout? = null
+    private val lastRun = HashMap<String, Long>()
     private val ui = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -76,6 +83,8 @@ abstract class AccountActivity : Activity() {
         root.addView(web, FrameLayout.LayoutParams(-1, -1))
         root.addView(makeHandle())
         setContentView(root)
+        macros = Macros.load(this)
+        rebuildDock()
 
         setupWeb(web, main = true)
         askNotifPermission()
@@ -214,6 +223,11 @@ abstract class AccountActivity : Activity() {
             val r = Req(System.currentTimeMillis(), kind, method, url, body)
             ui.post { handle(r) }
         }
+
+        @JavascriptInterface
+        fun onMacro(id: String, status: Int, text: String) {
+            ui.post { macroResult(id, status, text) }
+        }
     }
 
     private fun syncIncoming() {
@@ -272,6 +286,7 @@ abstract class AccountActivity : Activity() {
             "▭▯  Side by side with…",
             if (learning) "■ Finish learning (pick the action)" else "＋ Learn a timer…",
             "Start a timer now…",
+            "⚡ Quick actions (keybinds)…",
             if (logging) "⏺ Recording traffic — stop…" else "○ Record traffic (bug hunting)…",
             "Reload game",
             "Back to launcher",
@@ -281,11 +296,12 @@ abstract class AccountActivity : Activity() {
                 when (which) {
                     0 -> switchMenu()
                     1 -> sideBySideMenu()
-                    2 -> if (learning) finishLearning() else beginLearning()
+                    2 -> if (learning) finishLearning() else beginLearning("timer")
                     3 -> manualStart()
-                    4 -> loggingMenu()
-                    5 -> web.reload()
-                    6 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    4 -> quickMenu()
+                    5 -> loggingMenu()
+                    6 -> web.reload()
+                    7 -> startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }.show()
     }
@@ -347,11 +363,13 @@ abstract class AccountActivity : Activity() {
 
     // ---------- learn / manual ----------
 
-    private fun beginLearning() {
-        AlertDialog.Builder(this).setTitle("Learn a timer")
+    private fun beginLearning(mode: String) {
+        val forMacro = mode == "macro"
+        AlertDialog.Builder(this).setTitle(if (forMacro) "Learn a quick action" else "Learn a timer")
             .setMessage("Press Start, then do the thing in the game (attack a boss, start a dungeon). " +
                 "Then open this menu and choose Finish. It also finishes on its own after 25 seconds.")
             .setPositiveButton("Start") { _, _ ->
+                learnFor = mode
                 learnStart = System.currentTimeMillis(); syncIncoming()
                 toast("Recording… do it now")
                 ui.postDelayed({ if (learnStart > 0) finishLearning() }, 25_000)
@@ -394,7 +412,14 @@ abstract class AccountActivity : Activity() {
             "$what  (${r.kind})$b"
         }.toTypedArray<CharSequence>()
         val dlg = AlertDialog.Builder(this).setTitle("Which one was the action?")
-            .setItems(labels) { _, i -> editRule(fromReq(list[i]), isNew = true) }
+            .setItems(labels) { _, i ->
+                val r = list[i]
+                if (learnFor == "macro") {
+                    if (r.kind != "fetch" && r.kind != "xhr") toast("Pick one of the requests (POST/GET), not a live message.")
+                    else editMacro(Macro(name = (Uri.parse(r.url).lastPathSegment ?: "Action").replace('-', ' ')
+                        .replaceFirstChar { it.uppercase() }, type = "request", method = r.method, url = r.url, body = r.body), isNew = true)
+                } else editRule(fromReq(r), isNew = true)
+            }
             .setNegativeButton("Cancel", null)
         if (!showAssets && hiddenAssets > 0) dlg.setNeutralButton("Show $hiddenAssets images/files") { _, _ -> finishLearning(true, start) }
         dlg.show()
@@ -487,6 +512,181 @@ abstract class AccountActivity : Activity() {
         ui.postDelayed({ pick(rule.cooldownMin) }, 20_000)
     }
 
+    // ---------- quick actions (macros: one press = one action, never repeats) ----------
+
+    private fun quickMenu() {
+        macros = Macros.load(this)
+        val labels = macros.map { "${it.name}   ·  ${it.keyLabel()}\n   ${it.summary()}" } +
+            listOf("＋ New: tap a button on screen", "＋ New: learn an action (works from any screen)")
+        AlertDialog.Builder(this).setTitle("Quick actions")
+            .setItems(labels.toTypedArray<CharSequence>()) { _, i ->
+                when {
+                    i < macros.size -> editMacro(macros[i], isNew = false)
+                    i == macros.size -> pickTapSpot(null)
+                    else -> beginLearning("macro")
+                }
+            }.setNegativeButton("Close", null).show()
+    }
+
+    /** Dim overlay; the next tap on it records where the button is (as a fraction of the screen). */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun pickTapSpot(existing: Macro?) {
+        val cover = TextView(this).apply {
+            text = "Tap the button you want this action to press"
+            setTextColor(Color.WHITE); textSize = 16f; gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(20), dp(120), dp(20), 0)
+            setBackgroundColor(0x55000000)
+        }
+        cover.setOnTouchListener { v, e ->
+            if (e.actionMasked == MotionEvent.ACTION_UP) {
+                root.removeView(v)
+                val m = existing ?: Macro(name = "Tap", type = "tap")
+                m.fx = (e.x / v.width).coerceIn(0f, 1f); m.fy = (e.y / v.height).coerceIn(0f, 1f)
+                editMacro(m, isNew = existing == null)
+            }
+            true
+        }
+        root.addView(cover, FrameLayout.LayoutParams(-1, -1))
+    }
+
+    private fun editMacro(m: Macro, isNew: Boolean) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
+        fun field(label: String, value: String): EditText {
+            box.addView(TextView(this).apply { text = label; alpha = 0.7f; setPadding(0, dp(6), 0, 0) })
+            val e = EditText(this).apply { setText(value) }
+            box.addView(e, LinearLayout.LayoutParams(-1, -2)); return e
+        }
+        val name = field("Name", m.name)
+        var method: EditText? = null; var url: EditText? = null; var body: EditText? = null
+        if (m.type == "request") {
+            method = field("Method", m.method)
+            url = field("URL", m.url)
+            body = field("Body (sent as-is; IDs in here can go stale)", m.body)
+        } else {
+            box.addView(TextView(this).apply {
+                text = "Taps ${m.summary()} of the game screen. Only works where that button is."
+                alpha = 0.7f; setPadding(0, dp(8), 0, 0)
+            })
+        }
+        var key = m.keyCode
+        val keyBtn = TextView(this).apply {
+            text = "Key: ${m.keyLabel()}  (tap to change)"; textSize = 15f
+            setPadding(0, dp(14), 0, dp(6)); setTextColor(0xFFB9A3FF.toInt())
+        }
+        keyBtn.setOnClickListener {
+            AlertDialog.Builder(this).setTitle("Press a key")
+                .setMessage("Volume up/down, or any key on a Bluetooth keyboard or controller.")
+                .setNeutralButton("No key") { _, _ ->
+                    key = KeyEvent.KEYCODE_UNKNOWN; keyBtn.text = "Key: no key  (tap to change)"
+                }
+                .setNegativeButton("Cancel", null)
+                .create().apply {
+                    setOnKeyListener { d, code, ev ->
+                        if (code == KeyEvent.KEYCODE_BACK) return@setOnKeyListener false
+                        if (ev.action == KeyEvent.ACTION_UP) {
+                            key = code
+                            keyBtn.text = "Key: ${Macro(keyCode = code).keyLabel()}  (tap to change)"
+                            d.dismiss()
+                        }
+                        true
+                    }
+                }.show()
+        }
+        box.addView(keyBtn)
+        val onDock = CheckBox(this).apply { text = "Show a button for it on screen"; isChecked = m.onDock }
+        box.addView(onDock)
+
+        val dlg = AlertDialog.Builder(this).setTitle(if (isNew) "New quick action" else "Edit quick action").setView(box)
+            .setPositiveButton("Save") { _, _ ->
+                m.name = name.text.toString().ifBlank { "Action" }
+                method?.let { m.method = it.text.toString().trim().ifBlank { "POST" } }
+                url?.let { m.url = it.text.toString().trim() }
+                body?.let { m.body = it.text.toString() }
+                m.keyCode = key; m.onDock = onDock.isChecked
+                // One key, one action.
+                if (key != KeyEvent.KEYCODE_UNKNOWN) Macros.load(this).filter { it.id != m.id && it.keyCode == key }
+                    .forEach { it.keyCode = KeyEvent.KEYCODE_UNKNOWN; Macros.upsert(this, it) }
+                Macros.upsert(this, m)
+                macros = Macros.load(this); rebuildDock()
+                toast("Saved. Works on all alts.")
+            }
+            .setNegativeButton("Cancel", null)
+        if (!isNew) {
+            dlg.setNeutralButton(if (m.type == "tap") "Re-pick spot / delete…" else "Delete") { _, _ ->
+                if (m.type == "tap") {
+                    AlertDialog.Builder(this).setItems(arrayOf("Re-pick the spot", "Delete")) { _, i ->
+                        if (i == 0) pickTapSpot(m) else confirmDelete(m)
+                    }.show()
+                } else confirmDelete(m)
+            }
+        }
+        dlg.show()
+    }
+
+    private fun confirmDelete(m: Macro) {
+        AlertDialog.Builder(this).setMessage("Delete \"${m.name}\"?")
+            .setPositiveButton("Delete") { _, _ -> Macros.delete(this, m.id); macros = Macros.load(this); rebuildDock() }
+            .setNegativeButton("Cancel", null).show()
+    }
+
+    private fun runMacro(m: Macro) {
+        val now = SystemClock.elapsedRealtime()
+        if (now - (lastRun[m.id] ?: 0L) < 700) return     // a double-tap or bounce is still one press
+        lastRun[m.id] = now
+        if (m.type == "tap") {
+            if (web.width == 0) return
+            val x = m.fx * web.width; val y = m.fy * web.height
+            val down = SystemClock.uptimeMillis()
+            web.dispatchTouchEvent(MotionEvent.obtain(down, down, MotionEvent.ACTION_DOWN, x, y, 0).also { it.source = android.view.InputDevice.SOURCE_TOUCHSCREEN })
+            ui.postDelayed({
+                val up = SystemClock.uptimeMillis()
+                web.dispatchTouchEvent(MotionEvent.obtain(down, up, MotionEvent.ACTION_UP, x, y, 0).also { it.source = android.view.InputDevice.SOURCE_TOUCHSCREEN })
+            }, 60)
+        } else {
+            val js = "window.__ialReplay && window.__ialReplay(" +
+                listOf(m.id, m.method, m.url, m.body).joinToString(",") { org.json.JSONObject.quote(it) } + ")"
+            web.evaluateJavascript(js, null)
+        }
+    }
+
+    private fun macroResult(id: String, status: Int, text: String) {
+        val m = macros.firstOrNull { it.id == id } ?: return
+        val msg = try { org.json.JSONObject(text).optString("message") } catch (_: Exception) { "" }
+        toast(when {
+            status in 200..299 -> "${m.name}: ${msg.ifBlank { "done" }}"
+            status == 0 -> "${m.name}: couldn't send (${text.take(60)})"
+            else -> "${m.name}: refused ($status) ${msg.take(80)}"
+        })
+    }
+
+    private fun rebuildDock() {
+        dock?.let { root.removeView(it) }; dock = null
+        val shown = macros.filter { it.onDock }
+        if (shown.isEmpty()) return
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        for (m in shown) {
+            col.addView(TextView(this).apply {
+                text = m.name.trim().take(2).uppercase(); textSize = 13f; gravity = Gravity.CENTER
+                setTextColor(Color.WHITE); alpha = 0.75f
+                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(0xE6402F6B.toInt()) }
+                setOnClickListener { runMacro(m) }
+                setOnLongClickListener { editMacro(m, isNew = false); true }
+            }, LinearLayout.LayoutParams(dp(36), dp(36)).apply { topMargin = dp(6) })
+        }
+        root.addView(col, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(90), dp(10), 0) })
+        dock = col
+    }
+
+    /** Bound keys fire their action once per press; holding the key does not repeat it. */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val m = macros.firstOrNull { it.keyCode == event.keyCode && it.keyCode != KeyEvent.KEYCODE_UNKNOWN }
+        if (m != null) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) runMacro(m)
+            return true   // swallow it (e.g. so volume keys don't change the volume)
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     // ---------- lifecycle / perf ----------
 
     override fun onResume() {
@@ -494,6 +694,7 @@ abstract class AccountActivity : Activity() {
         cfg = Config.load(this)
         logging = TrafficLog.enabled(this, slot)
         web.resumeTimers(); web.onResume(); syncIncoming()
+        macros = Macros.load(this); rebuildDock()
     }
 
     override fun onPause() {

@@ -31,6 +31,15 @@ IdleArc is a Flutter app — it repaints the whole screen on a canvas at your ph
 
 Each alt can have its own colour (launcher home → an account → Colour) and its own home-screen icon (→ Home icon), so you can tell them apart at a glance. The app icon is the Arcana triangle.
 
+## Quick actions (keybinds)
+
+In an alt, **⇆ → Quick actions**. Each quick action is one press = one action, bound to a key (volume up/down, or a Bluetooth keyboard/controller key) and/or a small button on screen. Long-press an on-screen button to edit it.
+
+- **Tap a button on screen**: you tap the spot once to record it; the action taps it for you. Works for any button, but only on the screen where that button is (the rune reforge button, for example).
+- **Learn an action**: works like learning a timer; it re-sends that exact request from any screen, using the game's own login. Best for fixed actions like starting a boss fight or a dungeon. Requests that name specific items (which runes to reforge) go stale, so use a tap for those.
+
+IdleArc allows macros but not bots, so quick actions never repeat, loop, chain or run on a schedule. Holding a key doesn't repeat it, and a press within 0.7s of the last is ignored.
+
 ## Recording traffic (bug hunting)
 
 In an alt, **⇆ → Record traffic**. Turn it on, do the thing you want to inspect, then **Stop** and **Share log** (also on the launcher home under *Bug hunting*). Share log packs a zip with `raw/<alt>.jsonl` (every entry, full untruncated bodies, one JSON object per line) and `readable.txt` (the same, laid out by time). Server responses are kept whole up to 512 KB each; images and other binary assets are skipped. Each alt keeps roughly the last 80 MB on the phone, rotating old entries out.
