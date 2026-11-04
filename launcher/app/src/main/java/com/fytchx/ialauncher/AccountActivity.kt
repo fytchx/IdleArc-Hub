@@ -250,6 +250,11 @@ abstract class AccountActivity : Activity() {
     private fun handle(r: Req) {
         if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
         if (r.kind == "gear") { if (cfg.gearCompare) showGearCard(GearCompare.parse(r.body)); return }
+        if (r.kind == "gear-stats") {
+            if (cfg.gearCompare) GearStats.ingest(this, slot, r.body)?.let { toast(it) }
+            else GearStats.ingest(this, slot, r.body)
+            return
+        }
         if (r.kind == "http-in") return   // responses are for the log only, not timers
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
@@ -806,7 +811,10 @@ abstract class AccountActivity : Activity() {
             setOnClickListener { gearCard?.let { v -> root.removeView(v) }; gearCard = null }
         })
         inner.addView(headRow)
-        inner.addView(mText("Per-stat only. Higher is better; it makes no single damage verdict.", 11f, color = muted).also { it.setPadding(0, 0, 0, dp(4)) })
+        GearStats.load(this, slot)?.let { s ->
+            inner.addView(mText("Your attack damage now: ${GearStats.big(s.adMax)}  ·  swap to see exact before/after", 12f, color = 0xFF7BE0A4.toInt()))
+        }
+        inner.addView(mText("Per-stat deltas below. Higher is better; no single verdict.", 11f, color = muted).also { it.setPadding(0, 0, 0, dp(4)) })
 
         for (it in items) {
             if (it.isEquipped) {

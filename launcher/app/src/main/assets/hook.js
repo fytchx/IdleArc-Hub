@@ -53,6 +53,24 @@
   // CSRF and so on) so a re-sent action looks like the game's own. Kept in memory only.
   function isApi(u) { return /\/api\//.test(String(u)); }
   function isGear(u) { return /\/api\/(items-page|gear\/preset)/.test(String(u)); }
+  function isDash(u) { return /\/api\/dashboard/.test(String(u)); }
+  function slimStats(d) {
+    try {
+      var bd = d.attackDamageBreakdown || {};
+      var ad = d.attackDamage || {};
+      return {
+        ad: [ad.min, ad.max], def: d.defense, retal: d.retaliation, gs: d.gear_score,
+        crit: d.criticalStrikeChance, critDmg: d.criticalDamage, dh: d.doubleHitChance, dd: d.doubleDamageChance,
+        bd: { baseMin: bd.baseMin, baseMax: bd.baseMax, addSum: bd.additivePctSum, addMult: bd.additiveMultiplier,
+              multProd: bd.multiplicativeProduct, finalMin: bd.finalMin, finalMax: bd.finalMax, postFlat: bd.postBaseFlat,
+              additive: bd.additive, multiplicative: bd.multiplicative }
+      };
+    } catch (e) { return null; }
+  }
+  function sendGear(status, url, text) {
+    if (isDash(url)) { try { var s = slimStats(JSON.parse(text)); if (s) repFull('gear-stats', status, url, JSON.stringify(s)); } catch (e) {} }
+    else repFull('gear', status, url, text);
+  }
   function grabHeaders(h) {
     var o = {};
     try {
@@ -81,7 +99,7 @@
         keepHeaders(url, grabHeaders((init && init.headers) || (input && input.headers)));
       } catch (e) {}
       var p = origFetch.apply(this, arguments);
-      var wantGear = window.__ialGear && isGear(url);
+      var wantGear = window.__ialGear && (isGear(url) || isDash(url));
       if (window.__ialCapture || wantGear) {
         try {
           p.then(function (resp) {
@@ -91,7 +109,7 @@
             }
             try { resp.clone().text().then(function (t) {
               if (window.__ialCapture) repFull('http-in', String(resp.status), url, t);
-              if (wantGear) repFull('gear', String(resp.status), url, t);
+              if (wantGear) sendGear(String(resp.status), url, t);
             }).catch(function () {}); } catch (e) {}
           }).catch(function () {});
         } catch (e) {}
@@ -111,7 +129,7 @@
     XMLHttpRequest.prototype.send = function (b) {
       rep('xhr', this.__ialM, this.__ialU, b);
       keepHeaders(this.__ialU, grabHeaders(this.__ialH));
-      if (window.__ialCapture || (window.__ialGear && isGear(this.__ialU))) {
+      if (window.__ialCapture || (window.__ialGear && (isGear(this.__ialU) || isDash(this.__ialU)))) {
         var self = this;
         try {
           self.addEventListener('load', function () {
@@ -124,7 +142,7 @@
                 if (textok) repFull('http-in', String(self.status), self.__ialU, body);
                 else rep('http-in', String(self.status), self.__ialU, '[binary skipped]');
               }
-              if (window.__ialGear && isGear(self.__ialU) && textok) repFull('gear', String(self.status), self.__ialU, body);
+              if (window.__ialGear && (isGear(self.__ialU) || isDash(self.__ialU)) && textok) sendGear(String(self.status), self.__ialU, body);
             } catch (e) {}
           });
         } catch (e) {}
