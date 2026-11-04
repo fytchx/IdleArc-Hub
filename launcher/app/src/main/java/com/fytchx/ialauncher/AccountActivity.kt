@@ -67,6 +67,7 @@ abstract class AccountActivity : Activity() {
     private var perfJs = ""
     private var injectOnPageStart = false
     private var choiceBar: View? = null
+    private var gearCard: View? = null
     private var logging = false
     private var fileCb: ValueCallback<Array<Uri>?>? = null
     private var learnFor = "timer"                 // timer | macro
@@ -243,11 +244,12 @@ abstract class AccountActivity : Activity() {
 
     private fun syncIncoming() {
         val inOn = learnStart > 0 || logging || cfg.rules.any { it.kind == "ws-in" || it.kind == "any" }
-        web.evaluateJavascript("window.__ialIn=$inOn; window.__ialCapture=$logging", null)
+        web.evaluateJavascript("window.__ialIn=$inOn; window.__ialCapture=$logging; window.__ialGear=${cfg.gearCompare}", null)
     }
 
     private fun handle(r: Req) {
         if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
+        if (r.kind == "gear") { if (cfg.gearCompare) showGearCard(GearCompare.parse(r.body)); return }
         if (r.kind == "http-in") return   // responses are for the log only, not timers
         recent.addLast(r)
         while (recent.size > 800) recent.removeFirst()
@@ -787,6 +789,65 @@ abstract class AccountActivity : Activity() {
             return true   // swallow it (e.g. so volume keys don't change the volume)
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    // ---------- gear compare card ----------
+
+    private fun showGearCard(items: List<ItemDelta>) {
+        gearCard?.let { root.removeView(it) }; gearCard = null
+        if (items.isEmpty()) return
+        val green = 0xFF7BE0A4.toInt(); val red = 0xFFFF6B6B.toInt(); val muted = 0xFFB1A9C9.toInt()
+
+        val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val headRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        headRow.addView(mText("Compare vs equipped", 15f, bold = true).also { it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
+        headRow.addView(TextView(this).apply {
+            text = "✕"; textSize = 17f; setTextColor(Color.WHITE); setPadding(dp(10), dp(2), dp(4), dp(2))
+            setOnClickListener { gearCard?.let { v -> root.removeView(v) }; gearCard = null }
+        })
+        inner.addView(headRow)
+        inner.addView(mText("Per-stat only. Higher is better; it makes no single damage verdict.", 11f, color = muted).also { pad(it, b = 4) })
+
+        for (it in items) {
+            if (it.isEquipped) {
+                inner.addView(mText("● ${it.slot}: ${it.name} (equipped)", 12f, bold = true, color = muted).also { v -> v.setPadding(0, dp(10), 0, dp(2)) })
+                continue
+            }
+            inner.addView(mText(it.name, 14f, bold = true).also { v -> v.setPadding(0, dp(4), 0, dp(2)) })
+            if (it.stats.isEmpty()) { inner.addView(mText("same stats", 12f, color = muted)); continue }
+            val flow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            var line = flow; var used = 0
+            val maxPerLine = 2
+            for (sd in it.stats) {
+                if (used >= maxPerLine) { inner.addView(line); line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; used = 0 }
+                line.addView(TextView(this).apply {
+                    text = "${GearCompare.fmt(sd.delta, sd.pct)}  ${sd.label}"
+                    textSize = 12f; setTextColor(if (sd.delta > 0) green else red)
+                    background = GradientDrawable().apply { cornerRadius = dp(8).toFloat(); setColor(0x22000000) }
+                    setPadding(dp(8), dp(4), dp(8), dp(4))
+                }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(6); topMargin = dp(4) })
+                used++
+            }
+            inner.addView(line)
+        }
+
+        val scroll = ScrollView(this).apply { isVerticalScrollBarEnabled = false; addView(inner) }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = GradientDrawable().apply { cornerRadius = dp(18).toFloat(); setColor(0xF5201730.toInt()); setStroke(dp(1), 0x22FFFFFF) }
+            elevation = dp(12).toFloat()
+            addView(scroll)
+        }
+        val maxH = (resources.displayMetrics.heightPixels * 0.5f).toInt()
+        root.addView(card, FrameLayout.LayoutParams(-1, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM).apply {
+            setMargins(dp(10), 0, dp(10), dp(20))
+        })
+        gearCard = card
+        // wrap when short, cap and scroll when tall
+        card.post {
+            if (card.height > maxH) { card.layoutParams = (card.layoutParams as FrameLayout.LayoutParams).apply { height = maxH }; card.requestLayout() }
+        }
     }
 
     // ---------- lifecycle / perf ----------

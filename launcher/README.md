@@ -46,6 +46,10 @@ In an alt, **⇆ → Record traffic**. Turn it on, do the thing you want to insp
 
 Passive only: it records, it never forges, edits, replays or automates. Use it to spot where the server trusts the client (a result the client reports, a value echoed back unchecked, an action with no cooldown check) and report what you find.
 
+## Gear compare
+
+When you browse gear (the choose list, a single item, the forge), a card pops over the game showing each item's stat changes vs what you have equipped in that slot, green up and red down. It reads the item data the game already sends and compares it to your equipped item; it shows per-stat deltas only and makes no single damage verdict, because the real damage formula is multiplicative. Toggle in Settings.
+
 ## Known limits
 
 - Google sign-in sometimes refuses to work inside embedded browsers. If it fails, use another login method for the alts.

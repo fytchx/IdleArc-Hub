@@ -52,6 +52,7 @@
   // Quick actions: remember the headers the game itself uses for its API calls (auth token,
   // CSRF and so on) so a re-sent action looks like the game's own. Kept in memory only.
   function isApi(u) { return /\/api\//.test(String(u)); }
+  function isGear(u) { return /\/api\/items-page/.test(String(u)); }
   function grabHeaders(h) {
     var o = {};
     try {
@@ -80,14 +81,18 @@
         keepHeaders(url, grabHeaders((init && init.headers) || (input && input.headers)));
       } catch (e) {}
       var p = origFetch.apply(this, arguments);
-      if (window.__ialCapture) {
+      var wantGear = window.__ialGear && isGear(url);
+      if (window.__ialCapture || wantGear) {
         try {
           p.then(function (resp) {
-            if (!textual(resp.headers && resp.headers.get('content-type'), url)) {
+            if (window.__ialCapture && !textual(resp.headers && resp.headers.get('content-type'), url)) {
               rep('http-in', String(resp.status), url, '[binary skipped]');
-              return;
+              if (!wantGear) return;
             }
-            try { resp.clone().text().then(function (t) { repFull('http-in', String(resp.status), url, t); }).catch(function () {}); } catch (e) {}
+            try { resp.clone().text().then(function (t) {
+              if (window.__ialCapture) repFull('http-in', String(resp.status), url, t);
+              if (wantGear) repFull('gear', String(resp.status), url, t);
+            }).catch(function () {}); } catch (e) {}
           }).catch(function () {});
         } catch (e) {}
       }
@@ -106,19 +111,20 @@
     XMLHttpRequest.prototype.send = function (b) {
       rep('xhr', this.__ialM, this.__ialU, b);
       keepHeaders(this.__ialU, grabHeaders(this.__ialH));
-      if (window.__ialCapture) {
+      if (window.__ialCapture || (window.__ialGear && isGear(this.__ialU))) {
         var self = this;
         try {
           self.addEventListener('load', function () {
             try {
               var ct = self.getResponseHeader && self.getResponseHeader('content-type');
               var rt = self.responseType;
-              if (!textual(ct, self.__ialU) || (rt && rt !== 'text' && rt !== 'json')) {
-                rep('http-in', String(self.status), self.__ialU, '[binary skipped]');
-              } else {
-                var body = rt === 'json' ? JSON.stringify(self.response) : (self.responseText || '');
-                repFull('http-in', String(self.status), self.__ialU, body);
+              var textok = textual(ct, self.__ialU) && (!rt || rt === 'text' || rt === 'json');
+              var body = textok ? (rt === 'json' ? JSON.stringify(self.response) : (self.responseText || '')) : '';
+              if (window.__ialCapture) {
+                if (textok) repFull('http-in', String(self.status), self.__ialU, body);
+                else rep('http-in', String(self.status), self.__ialU, '[binary skipped]');
               }
+              if (window.__ialGear && isGear(self.__ialU) && textok) repFull('gear', String(self.status), self.__ialU, body);
             } catch (e) {}
           });
         } catch (e) {}

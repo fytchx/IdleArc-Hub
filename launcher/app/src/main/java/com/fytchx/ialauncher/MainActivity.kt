@@ -302,6 +302,12 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, on -> cfg.throttle = on; cfg.save(this@MainActivity) }
             pad(this, t = 8)
         })
+        set.addView(Switch(this).apply {
+            text = "Gear compare pop-up (shows +/- vs equipped)"; setTextColor(Color.WHITE)
+            isChecked = cfg.gearCompare
+            setOnCheckedChangeListener { _, on -> cfg.gearCompare = on; cfg.save(this@MainActivity) }
+            pad(this, t = 8)
+        })
         return set
     }
 
