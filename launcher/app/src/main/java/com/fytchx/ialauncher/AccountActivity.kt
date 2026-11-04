@@ -806,7 +806,7 @@ abstract class AccountActivity : Activity() {
             setOnClickListener { gearCard?.let { v -> root.removeView(v) }; gearCard = null }
         })
         inner.addView(headRow)
-        inner.addView(mText("Per-stat only. Higher is better; it makes no single damage verdict.", 11f, color = muted).also { pad(it, b = 4) })
+        inner.addView(mText("Per-stat only. Higher is better; it makes no single damage verdict.", 11f, color = muted).also { it.setPadding(0, 0, 0, dp(4)) })
 
         for (it in items) {
             if (it.isEquipped) {
