@@ -304,6 +304,11 @@ abstract class AccountActivity : Activity() {
         val d = Dialog(this)
         d.requestWindowFeature(Window.FEATURE_NO_TITLE)
         d.window?.setBackgroundDrawable(ColorDrawable(0x00000000))
+        d.setCanceledOnTouchOutside(true)   // tap outside closes it, so it can't linger invisibly
+        d.window?.apply {
+            addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            setDimAmount(0.5f)
+        }
 
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
