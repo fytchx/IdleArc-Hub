@@ -249,10 +249,9 @@ abstract class AccountActivity : Activity() {
 
     private fun handle(r: Req) {
         if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
-        if (r.kind == "gear") { if (cfg.gearCompare) showGearCard(GearCompare.parse(r.body)); return }
+        if (r.kind == "gear") { try { if (cfg.gearCompare) showGearCard(GearCompare.parse(r.body)) } catch (e: Exception) {}; return }
         if (r.kind == "gear-stats") {
-            if (cfg.gearCompare) GearStats.ingest(this, slot, r.body)?.let { toast(it) }
-            else GearStats.ingest(this, slot, r.body)
+            try { GearStats.ingest(this, slot, r.body)?.let { if (cfg.gearCompare) toast(it) } } catch (e: Exception) {}
             return
         }
         if (r.kind == "http-in") return   // responses are for the log only, not timers
