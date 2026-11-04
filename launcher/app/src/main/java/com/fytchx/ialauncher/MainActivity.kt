@@ -303,7 +303,13 @@ class MainActivity : Activity() {
             pad(this, t = 8)
         })
         set.addView(Switch(this).apply {
-            text = "Gear compare pop-up (shows +/- vs equipped)"; setTextColor(Color.WHITE)
+            text = "Might readout at top of screen (expected damage)"; setTextColor(Color.WHITE)
+            isChecked = cfg.mightBar
+            setOnCheckedChangeListener { _, on -> cfg.mightBar = on; cfg.save(this@MainActivity) }
+            pad(this, t = 8)
+        })
+        set.addView(Switch(this).apply {
+            text = "Swap result card on equip (exact before/after)"; setTextColor(Color.WHITE)
             isChecked = cfg.gearCompare
             setOnCheckedChangeListener { _, on -> cfg.gearCompare = on; cfg.save(this@MainActivity) }
             pad(this, t = 8)

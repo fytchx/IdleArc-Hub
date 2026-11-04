@@ -76,6 +76,17 @@ abstract class AccountActivity : Activity() {
     private val lastRun = HashMap<String, Long>()
     private val ui = Handler(Looper.getMainLooper())
 
+    // Might readout (expected damage in one strike), pinned at the top of the screen.
+    private var mightBar: TextView? = null
+    private var lastMight = Double.NaN
+    private var mightFlashUntil = 0L
+    private val mightPoll = object : Runnable {
+        override fun run() {
+            if (cfg.mightBar) requestMight()
+            ui.postDelayed(this, 90_000)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cfg = Config.load(this)
@@ -92,6 +103,7 @@ abstract class AccountActivity : Activity() {
         setContentView(root)
         macros = Macros.load(this)
         rebuildDock()
+        ensureMightBar()
 
         setupWeb(web, main = true)
         askNotifPermission()
@@ -165,7 +177,11 @@ abstract class AccountActivity : Activity() {
             }
             override fun onPageFinished(view: WebView, url: String?) {
                 if (main && injectOnPageStart) view.evaluateJavascript(hookJs, null)
-                if (main) syncIncoming()
+                if (main) {
+                    syncIncoming()
+                    // Populate the Might readout shortly after load, without opening the raid screen.
+                    ui.postDelayed({ requestMight() }, 4000)
+                }
                 CookieManager.getInstance().flush()
             }
             // Skip the game's crash-reporter calls (Sentry) to save a little startup work.
@@ -244,14 +260,17 @@ abstract class AccountActivity : Activity() {
 
     private fun syncIncoming() {
         val inOn = learnStart > 0 || logging || cfg.rules.any { it.kind == "ws-in" || it.kind == "any" }
-        web.evaluateJavascript("window.__ialIn=$inOn; window.__ialCapture=$logging; window.__ialGear=${cfg.gearCompare}", null)
+        val wantStats = cfg.gearCompare || cfg.mightBar   // stats drive the swap card and the post-equip Might refresh
+        web.evaluateJavascript("window.__ialIn=$inOn; window.__ialCapture=$logging; window.__ialGear=$wantStats", null)
     }
 
     private fun handle(r: Req) {
         if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
-        if (r.kind == "gear") { try { if (cfg.gearCompare) showGearCard(GearCompare.parse(r.body)) } catch (e: Exception) {}; return }
+        if (r.kind == "might") { try { showMight(r.body) } catch (e: Exception) {}; return }
         if (r.kind == "gear-stats") {
             try { val ch = GearStats.ingest(this, slot, r.body); if (cfg.gearCompare && ch.isNotEmpty()) showSwapCard(ch) } catch (e: Exception) {}
+            // Stats just changed, so the Might number has too. Re-read it so the top readout updates.
+            if (cfg.mightBar) ui.postDelayed({ requestMight() }, 350)
             return
         }
         if (r.kind == "http-in") return   // responses are for the log only, not timers
@@ -795,66 +814,61 @@ abstract class AccountActivity : Activity() {
         return super.dispatchKeyEvent(event)
     }
 
-    // ---------- gear compare card ----------
+    // ---------- Might readout (expected damage in one strike) ----------
 
-    private fun showGearCard(items: List<ItemDelta>) {
-        gearCard?.let { root.removeView(it) }; gearCard = null
-        if (items.isEmpty()) return
-        val green = 0xFF7BE0A4.toInt(); val red = 0xFFFF6B6B.toInt(); val muted = 0xFFB1A9C9.toInt()
+    /** Ask the page to re-read /api/raids/status; the Might comes back through the bridge. */
+    private fun requestMight() {
+        if (!cfg.mightBar) return
+        web.evaluateJavascript("window.__ialMightFetch && window.__ialMightFetch()", null)
+    }
 
-        val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val headRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        headRow.addView(mText("Compare vs equipped", 15f, bold = true).also { it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
-        headRow.addView(TextView(this).apply {
-            text = "✕"; textSize = 17f; setTextColor(Color.WHITE); setPadding(dp(10), dp(2), dp(4), dp(2))
-            setOnClickListener { gearCard?.let { v -> root.removeView(v) }; gearCard = null }
-        })
-        inner.addView(headRow)
-        GearStats.currentAdMax(this, slot)?.let { adMax ->
-            inner.addView(mText("Your attack damage now: ${GearStats.big(adMax)}  ·  equip to see exact before/after", 12f, color = 0xFF7BE0A4.toInt()))
-        }
-        inner.addView(mText("Per-stat deltas below. Equip an item for the exact total change.", 11f, color = muted).also { it.setPadding(0, 0, 0, dp(4)) })
-
-        for (it in items) {
-            if (it.isEquipped) {
-                inner.addView(mText("● ${it.slot}: ${it.name} (equipped)", 12f, bold = true, color = muted).also { v -> v.setPadding(0, dp(10), 0, dp(2)) })
-                continue
+    private fun ensureMightBar() {
+        if (!cfg.mightBar) { mightBar?.let { root.removeView(it) }; mightBar = null; return }
+        if (mightBar != null) return
+        val tv = TextView(this).apply {
+            textSize = 13f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            text = "Might  —"
+            background = GradientDrawable().apply {
+                cornerRadius = dp(13).toFloat(); setColor(0xDC18122B.toInt()); setStroke(dp(1), 0x55B9A3FF)
             }
-            inner.addView(mText(it.name, 14f, bold = true).also { v -> v.setPadding(0, dp(4), 0, dp(2)) })
-            if (it.stats.isEmpty()) { inner.addView(mText("same stats", 12f, color = muted)); continue }
-            val flow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            var line = flow; var used = 0
-            val maxPerLine = 2
-            for (sd in it.stats) {
-                if (used >= maxPerLine) { inner.addView(line); line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; used = 0 }
-                line.addView(TextView(this).apply {
-                    text = "${GearCompare.fmt(sd.delta, sd.pct)}  ${sd.label}"
-                    textSize = 12f; setTextColor(if (sd.delta > 0) green else red)
-                    background = GradientDrawable().apply { cornerRadius = dp(8).toFloat(); setColor(0x22000000) }
-                    setPadding(dp(8), dp(4), dp(8), dp(4))
-                }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(6); topMargin = dp(4) })
-                used++
+            setPadding(dp(14), dp(6), dp(14), dp(6))
+            alpha = 0.94f
+            // tap = refresh now; long-press = hide (toggle back on from the launcher).
+            setOnClickListener { requestMight(); toast("Refreshing Might…") }
+            setOnLongClickListener {
+                val c = Config.load(this@AccountActivity); c.mightBar = false; c.save(this@AccountActivity); cfg = c
+                root.removeView(this); mightBar = null
+                toast("Might readout hidden — turn it back on in the launcher")
+                true
             }
-            inner.addView(line)
         }
+        root.addView(tv, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(6) })
+        mightBar = tv
+    }
 
-        val scroll = ScrollView(this).apply { isVerticalScrollBarEnabled = false; addView(inner) }
-        val card = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(12), dp(16), dp(12))
-            background = GradientDrawable().apply { cornerRadius = dp(18).toFloat(); setColor(0xF5201730.toInt()); setStroke(dp(1), 0x22FFFFFF) }
-            elevation = dp(12).toFloat()
-            addView(scroll)
+    /** New Might value from the game. Settles to the plain number; flashes the change on a swap. */
+    private fun showMight(body: String) {
+        val o = try { org.json.JSONObject(body) } catch (e: Exception) { return }
+        val v = o.optString("might").toDoubleOrNull() ?: return
+        if (!v.isFinite() || v <= 0) return
+        ensureMightBar()
+        val tv = mightBar ?: return
+        val base = "Might  ${GearStats.big(v)}"
+        val prev = lastMight
+        if (prev.isFinite() && prev > 0 && abs(v - prev) > prev * 0.0005) {
+            val pct = (v - prev) / prev * 100.0
+            val up = pct > 0
+            tv.text = base + "   " + (if (up) "▲ +" else "▼ ") + "%.1f%%".format(pct)
+            tv.setTextColor(if (up) 0xFF7BE0A4.toInt() else 0xFFFF6B6B.toInt())
+            mightFlashUntil = SystemClock.elapsedRealtime() + 6000
+            ui.postDelayed({
+                if (mightBar === tv && SystemClock.elapsedRealtime() >= mightFlashUntil) { tv.text = base; tv.setTextColor(Color.WHITE) }
+            }, 6100)
+        } else if (SystemClock.elapsedRealtime() >= mightFlashUntil) {
+            tv.text = base; tv.setTextColor(Color.WHITE)
         }
-        val maxH = (resources.displayMetrics.heightPixels * 0.5f).toInt()
-        root.addView(card, FrameLayout.LayoutParams(-1, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM).apply {
-            setMargins(dp(10), 0, dp(10), dp(20))
-        })
-        gearCard = card
-        // wrap when short, cap and scroll when tall
-        card.post {
-            if (card.height > maxH) { card.layoutParams = (card.layoutParams as FrameLayout.LayoutParams).apply { height = maxH }; card.requestLayout() }
-        }
+        lastMight = v
     }
 
     /** Exact before/after across the key stats after an equip. Server numbers, not an estimate. */
@@ -898,11 +912,14 @@ abstract class AccountActivity : Activity() {
         logging = TrafficLog.enabled(this, slot)
         web.resumeTimers(); web.onResume(); syncIncoming()
         macros = Macros.load(this); rebuildDock()
+        ensureMightBar()
+        ui.removeCallbacks(mightPoll); ui.postDelayed(mightPoll, 90_000)
     }
 
     override fun onPause() {
         web.onPause()
         if (cfg.throttle) web.pauseTimers()
+        ui.removeCallbacks(mightPoll)
         CookieManager.getInstance().flush()
         super.onPause()
     }

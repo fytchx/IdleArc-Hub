@@ -49,11 +49,32 @@
     } catch (e) {}
   }
 
-  // Quick actions: remember the headers the game itself uses for its API calls (auth token,
-  // CSRF and so on) so a re-sent action looks like the game's own. Kept in memory only.
+  // Remember the headers the game itself uses for its API calls (auth token, CSRF and so on)
+  // so a request we re-send looks like the game's own. Kept in memory only.
   function isApi(u) { return /\/api\//.test(String(u)); }
-  function isGear(u) { return /\/api\/(items-page|gear\/preset)/.test(String(u)); }
   function isStats(u) { return /\/api\/(dashboard|equip-item|gear\/equip|gear\/preset\/\d+\/apply)/.test(String(u)); }
+  function isMight(u) { return /\/api\/raids\/status/.test(String(u)); }
+
+  function grabHeaders(h) {
+    var out = {};
+    try {
+      if (!h) return out;
+      if (typeof Headers !== 'undefined' && h instanceof Headers) { h.forEach(function (v, k) { out[k] = v; }); }
+      else if (Array.isArray(h)) { h.forEach(function (p) { if (p && p.length >= 2) out[String(p[0])] = p[1]; }); }
+      else { for (var k in h) { try { out[k] = h[k]; } catch (e) {} } }
+    } catch (e) {}
+    return out;
+  }
+  function keepHeaders(url, h) {
+    try {
+      if (!isApi(url)) return;
+      var g = grabHeaders(h), any = false;
+      var store = window.__ialHdr || (window.__ialHdr = {});
+      for (var k in g) { if (!/^(content-length|cookie|host)$/i.test(k)) { store[k] = g[k]; any = true; } }
+      return any;
+    } catch (e) {}
+  }
+
   function statsSrc(d) { return (d && d.characterEquipStats) ? d.characterEquipStats : d; }
   function retalVal(r) { if (r == null) return null; if (typeof r === 'object') return r.expectedPerExchange != null ? r.expectedPerExchange : r.max; return r; }
   function slimStats(raw) {
@@ -69,9 +90,33 @@
     } catch (e) { return null; }
   }
   function sendGear(status, url, text) {
-    if (isStats(url)) { try { var s = slimStats(JSON.parse(text)); if (s) repFull('gear-stats', status, url, JSON.stringify(s)); } catch (e) {} }
-    else repFull('gear', status, url, text);
+    if (!isStats(url)) return;
+    try { var s = slimStats(JSON.parse(text)); if (s) repFull('gear-stats', status, url, JSON.stringify(s)); } catch (e) {}
   }
+
+  // Might = "expected damage in one strike", the single number that tells you your real damage.
+  // It only appears in /api/raids/status, so we read it from there and also let the launcher
+  // re-ask for it after an equip (below), so the on-screen readout updates without opening a menu.
+  function mightOf(d) {
+    try {
+      var m = d && d.might; if (!m) return null;
+      var s = m.valueStr != null ? String(m.valueStr) : (m.value != null ? String(m.value) : null);
+      if (s == null) return null;
+      return JSON.stringify({ might: s, band: (m.band != null ? m.band : 0) });
+    } catch (e) { return null; }
+  }
+  function sendMight(text) {
+    try { var s = mightOf(JSON.parse(text)); if (s) repFull('might', 'GET', '/api/raids/status', s); } catch (e) {}
+  }
+  // Fire a background raids/status read using the game's own headers. The response flows back
+  // through the fetch hook below (isMight), which reports the Might, so there's one code path.
+  window.__ialMightFetch = function () {
+    try {
+      var src = window.__ialHdr || {}, h = {};
+      for (var k in src) { if (!/^(content-length|content-type|accept-encoding)$/i.test(k)) h[k] = src[k]; }
+      window.fetch('/api/raids/status', { method: 'GET', headers: h, credentials: 'include' }).catch(function () {});
+    } catch (e) {}
+  };
 
   // Server responses are reported only while recording (__ialCapture) — that's where the
   // useful bug-hunting signal is (what the server sends back), and it's heavier, so it's gated.
@@ -83,20 +128,22 @@
         url = typeof input === 'string' ? input : (input && input.url) || String(input);
         method = (init && init.method) || (input && input.method) || 'GET';
         rep('fetch', method, url, init && init.body);
-        keepHeaders(url, grabHeaders((init && init.headers) || (input && input.headers)));
+        keepHeaders(url, (init && init.headers) || (input && input.headers));
       } catch (e) {}
       var p = origFetch.apply(this, arguments);
-      var wantGear = window.__ialGear && (isGear(url) || isStats(url));
-      if (window.__ialCapture || wantGear) {
+      var wantGear = window.__ialGear && isStats(url);
+      var wantMight = isMight(url);   // always on: the damage readout is the headline feature
+      if (window.__ialCapture || wantGear || wantMight) {
         try {
           p.then(function (resp) {
             if (window.__ialCapture && !textual(resp.headers && resp.headers.get('content-type'), url)) {
               rep('http-in', String(resp.status), url, '[binary skipped]');
-              if (!wantGear) return;
+              if (!wantGear && !wantMight) return;
             }
             try { resp.clone().text().then(function (t) {
               if (window.__ialCapture) repFull('http-in', String(resp.status), url, t);
               if (wantGear) sendGear(String(resp.status), url, t);
+              if (wantMight) sendMight(t);
             }).catch(function () {}); } catch (e) {}
           }).catch(function () {});
         } catch (e) {}
@@ -115,8 +162,8 @@
     };
     XMLHttpRequest.prototype.send = function (b) {
       rep('xhr', this.__ialM, this.__ialU, b);
-      keepHeaders(this.__ialU, grabHeaders(this.__ialH));
-      if (window.__ialCapture || (window.__ialGear && (isGear(this.__ialU) || isStats(this.__ialU)))) {
+      keepHeaders(this.__ialU, this.__ialH);
+      if (window.__ialCapture || (window.__ialGear && isStats(this.__ialU)) || isMight(this.__ialU)) {
         var self = this;
         try {
           self.addEventListener('load', function () {
@@ -129,7 +176,8 @@
                 if (textok) repFull('http-in', String(self.status), self.__ialU, body);
                 else rep('http-in', String(self.status), self.__ialU, '[binary skipped]');
               }
-              if (window.__ialGear && (isGear(self.__ialU) || isStats(self.__ialU)) && textok) sendGear(String(self.status), self.__ialU, body);
+              if (textok && window.__ialGear && isStats(self.__ialU)) sendGear(String(self.status), self.__ialU, body);
+              if (textok && isMight(self.__ialU)) sendMight(body);
             } catch (e) {}
           });
         } catch (e) {}
