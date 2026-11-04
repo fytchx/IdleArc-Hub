@@ -251,7 +251,7 @@ abstract class AccountActivity : Activity() {
         if (logging) TrafficLog.append(this, slot, r.kind, r.method, r.url, r.body)
         if (r.kind == "gear") { try { if (cfg.gearCompare) showGearCard(GearCompare.parse(r.body)) } catch (e: Exception) {}; return }
         if (r.kind == "gear-stats") {
-            try { GearStats.ingest(this, slot, r.body)?.let { if (cfg.gearCompare) toast(it) } } catch (e: Exception) {}
+            try { val ch = GearStats.ingest(this, slot, r.body); if (cfg.gearCompare && ch.isNotEmpty()) showSwapCard(ch) } catch (e: Exception) {}
             return
         }
         if (r.kind == "http-in") return   // responses are for the log only, not timers
@@ -810,10 +810,10 @@ abstract class AccountActivity : Activity() {
             setOnClickListener { gearCard?.let { v -> root.removeView(v) }; gearCard = null }
         })
         inner.addView(headRow)
-        GearStats.load(this, slot)?.let { s ->
-            inner.addView(mText("Your attack damage now: ${GearStats.big(s.adMax)}  ·  swap to see exact before/after", 12f, color = 0xFF7BE0A4.toInt()))
+        GearStats.currentAdMax(this, slot)?.let { adMax ->
+            inner.addView(mText("Your attack damage now: ${GearStats.big(adMax)}  ·  equip to see exact before/after", 12f, color = 0xFF7BE0A4.toInt()))
         }
-        inner.addView(mText("Per-stat deltas below. Higher is better; no single verdict.", 11f, color = muted).also { it.setPadding(0, 0, 0, dp(4)) })
+        inner.addView(mText("Per-stat deltas below. Equip an item for the exact total change.", 11f, color = muted).also { it.setPadding(0, 0, 0, dp(4)) })
 
         for (it in items) {
             if (it.isEquipped) {
@@ -855,6 +855,39 @@ abstract class AccountActivity : Activity() {
         card.post {
             if (card.height > maxH) { card.layoutParams = (card.layoutParams as FrameLayout.LayoutParams).apply { height = maxH }; card.requestLayout() }
         }
+    }
+
+    /** Exact before/after across the key stats after an equip. Server numbers, not an estimate. */
+    private fun showSwapCard(changes: List<GearStats.Change>) {
+        gearCard?.let { root.removeView(it) }; gearCard = null
+        val green = 0xFF7BE0A4.toInt(); val red = 0xFFFF6B6B.toInt(); val muted = 0xFFB1A9C9.toInt()
+        val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val headRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        headRow.addView(mText("Swap result (exact)", 15f, bold = true).also { it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
+        headRow.addView(TextView(this).apply {
+            text = "✕"; textSize = 17f; setTextColor(Color.WHITE); setPadding(dp(10), dp(2), dp(4), dp(2))
+            setOnClickListener { gearCard?.let { v -> root.removeView(v) }; gearCard = null }
+        })
+        inner.addView(headRow)
+        for (ch in changes) {
+            val up = ch.pct > 0
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(5), 0, dp(5)) }
+            row.addView(mText(ch.label, 13f).also { it.layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
+            row.addView(mText("${GearStats.big(ch.old)} → ${GearStats.big(ch.new)}", 13f, color = muted).also { it.setPadding(0, 0, dp(10), 0) })
+            row.addView(mText((if (up) "+" else "") + "%.1f%%".format(ch.pct), 14f, bold = true, color = if (up) green else red))
+            inner.addView(row)
+        }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = GradientDrawable().apply { cornerRadius = dp(18).toFloat(); setColor(0xF5201730.toInt()); setStroke(dp(1), 0x33FFFFFF) }
+            elevation = dp(12).toFloat()
+            addView(ScrollView(this@AccountActivity).apply { isVerticalScrollBarEnabled = false; addView(inner) })
+        }
+        root.addView(card, FrameLayout.LayoutParams(-1, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM).apply {
+            setMargins(dp(10), 0, dp(10), dp(20))
+        })
+        gearCard = card
+        ui.postDelayed({ if (gearCard === card) { root.removeView(card); gearCard = null } }, 9000)
     }
 
     // ---------- lifecycle / perf ----------

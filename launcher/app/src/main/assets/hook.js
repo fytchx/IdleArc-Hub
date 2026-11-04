@@ -53,37 +53,24 @@
   // CSRF and so on) so a re-sent action looks like the game's own. Kept in memory only.
   function isApi(u) { return /\/api\//.test(String(u)); }
   function isGear(u) { return /\/api\/(items-page|gear\/preset)/.test(String(u)); }
-  function isDash(u) { return /\/api\/dashboard/.test(String(u)); }
-  function slimStats(d) {
+  function isStats(u) { return /\/api\/(dashboard|equip-item|gear\/equip|gear\/preset\/\d+\/apply)/.test(String(u)); }
+  function statsSrc(d) { return (d && d.characterEquipStats) ? d.characterEquipStats : d; }
+  function retalVal(r) { if (r == null) return null; if (typeof r === 'object') return r.expectedPerExchange != null ? r.expectedPerExchange : r.max; return r; }
+  function slimStats(raw) {
     try {
-      var bd = d.attackDamageBreakdown || {};
+      var d = statsSrc(raw); if (!d) return null;
       var ad = d.attackDamage || {};
+      if (ad.min == null && ad.max == null) return null;
       return {
-        ad: [ad.min, ad.max], def: d.defense, retal: d.retaliation, gs: d.gear_score,
+        ad: [ad.min, ad.max], def: d.defense, retal: retalVal(d.retaliation), gs: d.gear_score,
         crit: d.criticalStrikeChance, critDmg: d.criticalDamage, dh: d.doubleHitChance, dd: d.doubleDamageChance,
-        bd: { baseMin: bd.baseMin, baseMax: bd.baseMax, addSum: bd.additivePctSum, addMult: bd.additiveMultiplier,
-              multProd: bd.multiplicativeProduct, finalMin: bd.finalMin, finalMax: bd.finalMax, postFlat: bd.postBaseFlat,
-              additive: bd.additive, multiplicative: bd.multiplicative }
+        dr: d.damageReduction, hp: d.maxHealth
       };
     } catch (e) { return null; }
   }
   function sendGear(status, url, text) {
-    if (isDash(url)) { try { var s = slimStats(JSON.parse(text)); if (s) repFull('gear-stats', status, url, JSON.stringify(s)); } catch (e) {} }
+    if (isStats(url)) { try { var s = slimStats(JSON.parse(text)); if (s) repFull('gear-stats', status, url, JSON.stringify(s)); } catch (e) {} }
     else repFull('gear', status, url, text);
-  }
-  function grabHeaders(h) {
-    var o = {};
-    try {
-      if (!h) return o;
-      if (typeof Headers !== 'undefined' && h instanceof Headers) h.forEach(function (v, k) { o[k] = v; });
-      else if (Array.isArray(h)) h.forEach(function (p) { o[p[0]] = p[1]; });
-      else for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) o[k] = h[k];
-    } catch (e) {}
-    delete o['content-length']; delete o['Content-Length'];
-    return o;
-  }
-  function keepHeaders(u, o) {
-    try { if (isApi(u) && Object.keys(o).length) window.__ialHdr = o; } catch (e) {}
   }
 
   // Server responses are reported only while recording (__ialCapture) — that's where the
@@ -99,7 +86,7 @@
         keepHeaders(url, grabHeaders((init && init.headers) || (input && input.headers)));
       } catch (e) {}
       var p = origFetch.apply(this, arguments);
-      var wantGear = window.__ialGear && (isGear(url) || isDash(url));
+      var wantGear = window.__ialGear && (isGear(url) || isStats(url));
       if (window.__ialCapture || wantGear) {
         try {
           p.then(function (resp) {
@@ -129,7 +116,7 @@
     XMLHttpRequest.prototype.send = function (b) {
       rep('xhr', this.__ialM, this.__ialU, b);
       keepHeaders(this.__ialU, grabHeaders(this.__ialH));
-      if (window.__ialCapture || (window.__ialGear && (isGear(this.__ialU) || isDash(this.__ialU)))) {
+      if (window.__ialCapture || (window.__ialGear && (isGear(this.__ialU) || isStats(this.__ialU)))) {
         var self = this;
         try {
           self.addEventListener('load', function () {
@@ -142,7 +129,7 @@
                 if (textok) repFull('http-in', String(self.status), self.__ialU, body);
                 else rep('http-in', String(self.status), self.__ialU, '[binary skipped]');
               }
-              if (window.__ialGear && (isGear(self.__ialU) || isDash(self.__ialU)) && textok) sendGear(String(self.status), self.__ialU, body);
+              if (window.__ialGear && (isGear(self.__ialU) || isStats(self.__ialU)) && textok) sendGear(String(self.status), self.__ialU, body);
             } catch (e) {}
           });
         } catch (e) {}
