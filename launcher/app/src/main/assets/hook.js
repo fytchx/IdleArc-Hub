@@ -52,7 +52,7 @@
   // Quick actions: remember the headers the game itself uses for its API calls (auth token,
   // CSRF and so on) so a re-sent action looks like the game's own. Kept in memory only.
   function isApi(u) { return /\/api\//.test(String(u)); }
-  function isGear(u) { return /\/api\/items-page/.test(String(u)); }
+  function isGear(u) { return /\/api\/(items-page|gear\/preset)/.test(String(u)); }
   function grabHeaders(h) {
     var o = {};
     try {

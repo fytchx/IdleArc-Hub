@@ -20,7 +20,7 @@ object GearCompare {
 
     fun parse(body: String): List<ItemDelta> {
         val o = try { JSONObject(body) } catch (e: Exception) { return emptyList() }
-        val data = o.optJSONArray("data") ?: return emptyList()
+        val data = o.optJSONArray("data") ?: o.optJSONArray("items") ?: return emptyList()
         val bySlot = LinkedHashMap<String, MutableList<JSONObject>>()
         for (i in 0 until data.length()) {
             val it = data.optJSONObject(i) ?: continue
@@ -66,7 +66,7 @@ object GearCompare {
             }
         }
         item.optJSONObject("implicit_bonus")?.let {
-            val t = it.optString("type").replaceFirstChar { c -> c.uppercase() }
+            val t = it.optString("type").split('_').joinToString(" ") { w -> w.replaceFirstChar { c -> c.uppercase() } }
             if (t.isNotBlank()) m[t] = num(it.opt("value")) to false
         }
         val db = item.optString("drop_bonus_type", "")
