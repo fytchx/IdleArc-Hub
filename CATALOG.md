@@ -2,7 +2,7 @@
 
 **Start with reviewed game data.** Unsorted originals remain safely indexed in [Intake](intake/README.md) instead of crowding the clean data folders.
 
-**13 curated dataset(s) | 6 raw source reference(s)**
+**14 curated dataset(s) | 8 raw source reference(s)**
 
 ## Quick access
 
@@ -25,6 +25,7 @@
 
 - **[Pet bonuses, affixes and compounding rules (Oct 9 snapshot)](data/verified/pets/pet-rules-2026-10-09.json)** · config-2026-10-09 · verified · `pets.compounding-rules-2026-10-09`
 - **[1.3.15 pet management client evidence: batch hatch and Bulk Reforge](docs/PET-MANAGEMENT-UPDATE-1.3.15.md)** · 1.3.15 · verified client evidence · `pets.client-management-1.3.15`
+- **[De-identified pet-management traffic observations (Nov 3)](docs/PET-MANAGEMENT-TRAFFIC-CAPTURE-OBSERVATIONS-2026-11-03.md)** · 1.3.x · verified observations · `pets.traffic-observations-2026-11-03`
 
 ### Runes and runewords
 
@@ -54,6 +55,8 @@
 | Source | Version | Status | Original location |
 | --- | --- | --- | --- |
 | **Arcana Master Handoff October 12** (`arcana-handoff-2026-10-12`) | legacy | pending | [Open original](https://drive.google.com/file/d/1_wu3rAbq2y1HXK2J3v0tiE9O-4dptNBK/view?usp=drivesdk) |
+| **IdleArc traffic capture 2026-11-03 22:14** (`idlearc-traffic-20261103-221449`) | 1.3.x | processed | [Open original](https://chatgpt.com/library?file_id=libfile_47be64824e9881919b1eb7e2614e3698&account_id=personal) |
+| **IdleArc traffic capture 2026-11-03 22:09** (`idlearc-traffic-20261103-220915`) | 1.3.x | processed | [Open original](https://chatgpt.com/library?file_id=libfile_7c3065b4b5688191bb2ec74eb7c15b7b&account_id=personal) |
 | **IdleArc 1.3.15 split APK source** (`idlearc-client-1.3.15-2026-11-05`) | 1.3.15 | reviewing | [Open original](https://chatgpt.com/library?file_id=libfile_ae1f927ed6e08191b11022bfada69bdc&account_id=personal) |
 | **Live server game config 2026-10-30-007** (`game-config-2026-10-30-007`) | config-2026-10-30-007 | processed | [Open original](https://github.com/fytchx/IdleArc-Hub/blob/main/data/verified/config/game-config-2026-10-30-007.json) |
 | **IdleArc 1.3.13 split APK source** (`idlearc-client-1.3.13-2026-10-30`) | 1.3.13 | reviewing | [Open original](https://drive.google.com/file/d/1oCMHyXkW5hx1kTLhfLi7x8TfhWx9BNrB/view?usp=drivesdk) |

@@ -170,6 +170,19 @@
         "reference": "User-provided IdleArc-1.3.15-split-apks.zip (Library file libfile_ae1f927ed6e08191b11022bfada69bdc), compared with Hub source idlearc-client-1.3.13-2026-10-30. Scope is client strings/code presence only."
       },
       "updated_utc": "2026-11-05T05:36:33Z"
+    },
+    {
+      "id": "pets.traffic-observations-2026-11-03",
+      "title": "De-identified pet-management traffic observations (Nov 3)",
+      "category": "pets",
+      "game_version": "1.3.x (exact client build not identified)",
+      "status": "verified",
+      "path": "docs/PET-MANAGEMENT-TRAFFIC-CAPTURE-OBSERVATIONS-2026-11-03.md",
+      "source": {
+        "type": "other",
+        "reference": "Private user-provided traffic captures idlearc-traffic-20261103-220915.zip and idlearc-traffic-20261103-221449.zip; raw content remains in user Library. Summary omits account and pet values."
+      },
+      "updated_utc": "2026-11-05T05:36:33Z"
     }
   ]
 }

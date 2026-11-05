@@ -2,6 +2,52 @@
  "schema_version": 1,
  "sources": [
   {
+   "id": "idlearc-traffic-20261103-221449",
+   "title": "IdleArc traffic capture 2026-11-03 22:14",
+   "kind": "traffic-capture",
+   "status": "processed",
+   "game_version": "1.3.x (exact client build not identified)",
+   "original_filename": "idlearc-traffic-20261103-221449.zip",
+   "size_bytes": 8641913,
+   "sha256": "5b9983fd8bfcce0107ee72085f6b070f1fca9be4d10b5e9119b1eb7e2614e3698",
+   "storage": {
+    "provider": "chatgpt-library",
+    "url": "https://chatgpt.com/library?file_id=libfile_47be64824e9881919b1eb7e2614e3698&account_id=personal"
+   },
+   "added_on": "2026-11-05",
+   "tags": [
+    "traffic",
+    "pets",
+    "hatching",
+    "bulk-reforge",
+    "private-source"
+   ],
+   "notes": "Reviewed only for route names, body/response field names, status/error codes, and de-identified aggregate counts. Contains private account/character traffic; raw values must not be copied into Hub documents. Overlaps the 22:09 archive and is the later superset. See docs/PET-MANAGEMENT-TRAFFIC-CAPTURE-OBSERVATIONS-2026-11-03.md."
+  },
+  {
+   "id": "idlearc-traffic-20261103-220915",
+   "title": "IdleArc traffic capture 2026-11-03 22:09",
+   "kind": "traffic-capture",
+   "status": "processed",
+   "game_version": "1.3.x (exact client build not identified)",
+   "original_filename": "idlearc-traffic-20261103-220915.zip",
+   "size_bytes": 8023690,
+   "sha256": "7d896e86d503d6bf7df35e0f1165f56c2c30b0a65d4fec630d91d199d5251c55",
+   "storage": {
+    "provider": "chatgpt-library",
+    "url": "https://chatgpt.com/library?file_id=libfile_7c3065b4b5688191bb2ec74eb7c15b7b&account_id=personal"
+   },
+   "added_on": "2026-11-05",
+   "tags": [
+    "traffic",
+    "pets",
+    "hatching",
+    "bulk-reforge",
+    "private-source"
+   ],
+   "notes": "Reviewed only for route names, body/response field names, status/error codes, and de-identified aggregate counts. Contains private account/character traffic; raw values must not be copied into Hub documents. Superseded by the overlapping 22:14 archive. See docs/PET-MANAGEMENT-TRAFFIC-CAPTURE-OBSERVATIONS-2026-11-03.md."
+  },
+  {
    "id": "idlearc-client-1.3.15-2026-11-05",
    "title": "IdleArc 1.3.15 split APK source",
    "kind": "game-package",
