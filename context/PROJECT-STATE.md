@@ -21,6 +21,12 @@ Recovered a historical `Wiki Editing Guide` and `Style guide/Layout` from a Sept
 
 - **Arcana Polish editorial translations — 2026-11-04:** PR [#94](https://github.com/fytchx/Arcana/pull/94) merged into `main` at `8237d564c84b42ce91c334652144b028debb20b1`. It contains 18 source-matched Handbook pages plus the Retaliation Warrior guide, adds `pl` to `REVIEWED_LANGUAGES`, and keeps `scripts/audit-i18n.mjs` unchanged from main. Other Handbook pages remain in English until translated. Strict audit and all 526 source tests passed locally; GitHub CI succeeded. Superseded PR #89 is closed. No production release is authorized by this work.
 
+- **Arcana Spanish Handbook translation — 2026-11-04:** PR [#97](https://github.com/fytchx/Arcana/pull/97) is open and unmerged. It contains the 59 current Handbook pages and Retaliation Warrior guide, with `es` marked reviewed. Local strict audit and all 526 tests passed before opening.
+
+- **Arcana French Handbook translation — 2026-11-05:** PR [#98](https://github.com/fytchx/Arcana/pull/98) is open and unmerged. It contains the 59 current Handbook pages and Retaliation Warrior guide, with `fr` marked reviewed. Local strict audit and all 526 tests passed. PR #98 is based on main at `f792244db53ad73a6a5f97e2ed71a7e27bc2b75a`.
+
+- **Next localization:** Italian is being prepared on a fresh branch from current main; the source export has been regenerated. No Italian translation PR exists yet.
+
 **2026-10-31 authentic Item Codex assets FOUND:** The connected user-supplied Drive ZIP for IdleArc 1.3.13 was fetched; 16 previously missing authentic item WEBP images and 24 other family images were extracted from Flutter assets in `base.apk`. Created 16-file and optional full-40 image ZIPs and one repaired 42-page XML with exact image references and Android-friendly stat tables, SHA-256 `816f20015d6b43d5c36c9fe5d012ad62edf58c1ffa4b91983a0a497e8d80d7b5`. [Asset recovery record](../wiki/ITEM-CODEX-CLIENT-ASSET-RECOVERY-2026-10-31.md). **Game data values not newly verified, Fandom media uploads and import remain unverified; do not imply publication.**
 
 
