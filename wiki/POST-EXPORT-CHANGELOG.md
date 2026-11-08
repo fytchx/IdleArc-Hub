@@ -13,6 +13,7 @@
 
 | Date | Page(s) / work | Evidence recovered | State | Live publication |
 | --- | --- | --- | --- | --- |
+| 2026-11-07 | `IdleArc Wiki`, `Hallowed Harvest`, `Events` | [Legacy transition and three-page XML record](HALLOWED-HARVEST-2026-LEGACY-TRANSITION.md), prepared from owner's new 1,264-page export | XML validated; review against any newer live homepage sections before import | **Not published** |
 | 2026-10-28–29 | Hallowed Harvest Halloween event and homepage feature | Project conversation records an event article package and homepage feature preparation; exact post-baseline publish state not confirmed here | Prepared package reported in project history | Unknown |
 | 2026-10-29 | `Combat (Tab)`, `Fighting monsters` | [Complete two-page candidate XML](working-deltas/2026-10-29-combat-gif-import.xml) recovered from a Project/Library file titled `IdleArc_Combat_Animated_GIF_Import.xml`. Includes direct `GLD_Player_Combat_Wiki.gif` references and existing interface links | Exact source available; needs review against live page before importing | Unknown |
 | 2026-10-30 | Homepage section imagery, including combat miniature | Project conversation records a **safe visual package** and seven compact section images; described combat GIF as 136×148 and 64 frames. The referenced package and image bytes were not recovered in the current file search | Prepared/proposed, exact assets not recovered | Unknown |
