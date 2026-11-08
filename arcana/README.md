@@ -8,6 +8,8 @@ The production site's database/account content stays in its separately backed-up
 
 ## Current project status
 
+[Post-Halloween homepage and archive transition, November 7, 2026](HALLOWEEN-HOME-TRANSITION-2026-11-07.md) records the agreed evergreen Home direction and links the unmerged Arcana PR #96.
+
 [Verified Arcana status snapshot, November 5, 2026](STATUS-2026-11-05.md) covers the production Railway release, live data protection, preview branch, merged localization, open PRs, and known risks. Recheck GitHub/Railway before using it as a current deployment claim.
 
 ## Editorial reference
