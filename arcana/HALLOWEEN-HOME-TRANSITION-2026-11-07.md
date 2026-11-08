@@ -24,3 +24,11 @@ Source: October 28 in-game event help screenshots captured in Arcana's `docs/IDL
 
 ## Risk and legacy
 Preserve the Arcana Classic and Next routes and their data. If any event returns in a later season, reuse the event scheduling pattern rather than the old permanent Halloween feature. The event's rules are from dated evidence, not guaranteed for future seasons.
+
+## Release tracking — November 7 PT (November 8 UTC)
+
+- Owner explicitly authorized **Merge #96**.
+- GitHub PR #96 merged successfully into `fytchx/Arcana/main` with merge SHA `1ccb76626d4d6ea71557b514109d4f0d375bad2b`.
+- The final PR head SHA `fa3b89a2c6152aa7f829bc2496afab5900c303dd` passed both **Arcana Checks / source** and **Arcana Checks / mobile** in GitHub Actions run #1273.
+- Railway auto-created deployment `d3bbf6dc-d8e7-45f7-85f4-cc2a6c747173` for the matching merge SHA; its initial status was **WAITING**, not yet confirmed live. Follow up with Railway to confirm final SUCCESS before calling deployment complete.
+- No Railway `/data` volume changes or manual deployments were performed.
