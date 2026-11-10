@@ -26,6 +26,7 @@
 - ArcanaWiki: Arcana's own browsable reference library, distinct from the Fandom wiki.
 - Explain that these separately maintained resources do not automatically sync.
 - Keep the existing gameplay `Last verified` marker unchanged because gameplay was not re-verified.
+- Preserve the Halloween end-date distinction: pumpkin earning, Pumpkin Shop, and Hallowed Track ended by Nov. 7; the Arcstone Halloween Shop was scheduled through Nov. 14, 2026.
 
 ## Package and validation
 
