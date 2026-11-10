@@ -25,4 +25,4 @@
 - The site can serve saved Handbook versions from its environment's `/data/handbook/pages.json` in preference to seed content. Arcana-Test's public `/api/handbook` was observed at revision 0 serving the edited seed; verify this again at final deploy.
 - Changes are only for Arcana Test until the owner reviews the result and authorizes any promotion. Keep Fandom separate.
 
-**Current code head:** `4e3d0ccb397bf3bea0cb0f642dab5d2c309f1b72`; final CI/deployment verification pending as of this note.
+**Final verified Test head:** `92ea4607c744aeba79460cd682de237809edf95e`. Arcana Test Railway deployment `7e771992-717c-4d87-8808-5bbea239df51` reports SUCCESS. Public `/health` returned `{ok:true}` at the exact commit, and `/api/handbook` revision 0 served the revised intro and class pages. GitHub Actions run `42744574431` completed successfully with **source** and **mobile** jobs both green. PR #99 remains draft and unmerged. Production remains unchanged.
