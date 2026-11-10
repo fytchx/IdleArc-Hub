@@ -52,3 +52,13 @@ These gaps are not permission to invent figures. Keep them in the Hub pending ga
 ### Release and translation protection
 
 No Fandom edit, production deploy, or merge to `main` was authorized. Changed English strings invalidate matching locale hashes; retain safe English fallback until reviewed translations are refreshed. PR #99 remains draft.
+
+
+### Final test verification — 2026-11-09 PT
+
+- Test branch commit: `89b64209a3d1d7fe2c23e6dce871e43cc34acd00`.
+- Arcana Test deployment: `3eec354e-becd-421c-b455-2f7e09446cdf` SUCCESS; public `/health` confirmed the exact commit.
+- Public `/api/handbook` response was accessible at revision 0 and served the edited source pages.
+- GitHub Actions run `42750284644` completed successfully: **source** and **mobile** both PASS.
+- Draft PR #99 remains unmerged; `main` is still `1ccb76626d4d6ea71557b514109d4f0d375bad2b`.
+- No production deploy or Fandom publication.
