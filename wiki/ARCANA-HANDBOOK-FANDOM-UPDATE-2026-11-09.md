@@ -16,7 +16,8 @@
 - The latest Arcana repository source confirms 12 Handbook chapters. The Hub's current localization notes record 59 pages.
 - This export is not a live Fandom pull. Compare all four live revisions and merge newer edits before importing.
 - The prior Halloween transition XML/backup was attached in a different chat and was not retrievable here. The recorded change list was reconstructed against this full export and combined with the Handbook edits.
-- Package: [Fandom-Arcana-Handbook-and-Halloween-Review.zip](https://chatgpt.com/library?file_id=libfile_e6399e38da3c81919b8362af9cf99176&account_id=personal).
+- Review package: [Fandom-Arcana-Handbook-and-Halloween-Review.zip](https://chatgpt.com/library?file_id=libfile_e6399e38da3c81919b8362af9cf99176&account_id=personal).
+- Standalone import file: [Fandom-Arcana-Handbook-and-Halloween-Update.xml](https://chatgpt.com/library?file_id=libfile_86b67b9949c88191a08124af9d66534b&account_id=personal).
 
 ## Editorial framing
 
