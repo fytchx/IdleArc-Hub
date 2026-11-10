@@ -27,7 +27,7 @@
 
 | 2026-10-31 | `Item Codex` XML grouping | [9 XML export files](ITEM-CODEX-XML-EXPORT-2026-10-31.md), review-only in conversation ZIP; full existing-page index on HOLD | Generated from 42-page draft, no source text edits | Not published |\n\n| 2026-10-31 | Item Codex import incident | Owner screenshot confirms one live `Item Codex/Wardplate` page missing image, cramped table and preformatted affixes. XML source audit found 16 image comments instead of File embeds. [Corrected draft and incident report](ITEM-CODEX-IMPORT-INCIDENT-2026-10-31.md) | Repair package generated only | Original XML import reported by owner; corrected import not published |
 
-| 2026-11-09 | `Arcana`, `IdleArc Wiki` | [Arcana Handbook feature draft](ARCANA-HANDBOOK-FANDOM-UPDATE-2026-11-09.md), based on the Nov 7 1,264-page export and Arcana Handbook source | Review-only wikitext package; compare both pages to live revisions before applying | **Not published** |
+| 2026-11-09 | `Arcana`, `IdleArc Wiki` | [Arcana Handbook feature draft](ARCANA-HANDBOOK-FANDOM-UPDATE-2026-11-09.md), based on the Nov 7 1,264-page export and current Arcana Handbook source | Two-page XML with one revision per page, source backups, diffs and manifest; review against live revisions before import | **Not published** |
 
 ## Known image details
 
