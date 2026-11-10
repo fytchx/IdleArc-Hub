@@ -36,4 +36,4 @@ The latest homepage revision in the submitted export predates some later homepag
 [Golden Standard 2.0](GOLDEN-STANDARD-2.md) and [post-export change ledger](POST-EXPORT-CHANGELOG.md).
 
 
-**Revision correction (2026-11-09):** The actual latest `Events` revision in `idlearc_pages_full(4).xml` is **3103** at `2026-09-27T01:57:51Z** (the earlier line above incorrectly said 3102 at 02:00:00Z). The combined Arcana Handbook package reconstructs the recorded homepage/event transition and includes this revision baseline.
+**Revision note (2026-11-09):** The initial draft note listed Events revision 3102 at 02:00:00Z. The actual latest revision in `idlearc_pages_full(4).xml` is **3103** at `2026-09-27T01:57:51Z`. The corrected value is used above and in the combined Arcana Handbook package.
