@@ -1,6 +1,6 @@
 # Hallowed Harvest 2026: seasonal homepage retirement and legacy archive
 
-**Prepared:** 2026-11-07 (America/Los_Angeles). **State:** draft XML generated and validated in ChatGPT; **NOT published to Fandom**.
+**Prepared:** 2026-11-07 (America/Los_Angeles). **Updated:** 2026-11-09. **State:** owner reports the XML was uploaded/imported to Fandom; live revision/rendering not independently verified.
 
 ## Owner decision
 Retire the prominent Hallowed Harvest 2026 promotion from the Fandom homepage and retain the event's historical documentation. Keep a small permanent archive route through the `Events` article and the homepage Activities navigation. Preserve authentic uploaded art and established nonseasonal layout. Do not alter Arcana or other wiki pages.
@@ -29,7 +29,7 @@ Retire the prominent Hallowed Harvest 2026 promotion from the Fandom homepage an
 - In the chat of November 7, produced `IdleArc_Wiki_Halloween_Legacy_2026-11-07_IMPORT.xml` plus `IdleArc_Halloween_2026_Transition_Review_Backup.zip` with before/after wikitext, diffs, and manifest. These files are attached in the chat, **not stored here**.
 - The backup text is for manual history/edit rollback. Re-importing older source timestamps is not a safe rollback mechanism.
 
-## Blocking review gate
+## Owner-reported publication update (2026-11-09)\n\nThe owner confirms that the XML carrying the Halloween legacy transition was uploaded/imported. This is user-reported publication evidence; no fresh Fandom export or live rendering check was performed here. The new Arcana Handbook update package therefore leaves `Hallowed Harvest` and `Events` out of scope and uses the post-transition homepage text as its baseline.\n\n## Blocking review gate
 The latest homepage revision in the submitted export predates some later homepage imagery work described in project history. Before any import, compare the live `IdleArc Wiki` page source with the exported revision and merge the removals into any newer design. The same rule applies to `Hallowed Harvest` and `Events`. Live Fandom rendering was not verified. The owner handles publishing via Fandom; GitHub commits do not publish the wiki.
 
 ## Reference standard
