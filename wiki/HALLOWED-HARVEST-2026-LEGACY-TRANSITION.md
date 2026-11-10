@@ -9,7 +9,7 @@ Retire the prominent Hallowed Harvest 2026 promotion from the Fandom homepage an
 - Owner's full Fandom export, filename `idlearc_pages_full.xml` uploaded November 7 (not a current live API pull).
 - Export contains 1,264 pages: 261 main namespace, 824 File-description, 118 Template and other namespaces.
 - Latest timestamp anywhere in export: `2026-10-31T08:42:34Z`.
-- Source revision IDs: `IdleArc Wiki` 4000 at `2026-10-30T01:37:41Z`; `Hallowed Harvest` 3995 at `2026-10-30T01:34:50Z`; `Events` 3102 at `2026-09-27T02:00:00Z`.
+- Source revision IDs: `IdleArc Wiki` 4000 at `2026-10-30T01:37:41Z`; `Hallowed Harvest` 3995 at `2026-10-30T01:34:50Z`; `Events` 3103 at `2026-09-27T01:57:51Z`.
 - Existing `Template:Legacy content` was already present in export; no new template required.
 - 17 Halloween-themed File-description titles occur in export. Ten unique file titles are retained or linked by the archive page; title matches do NOT establish binary presence or successful display.
 - Cross-checked original event rules against screenshot-backed `fytchx/Arcana/docs/IDLEARC-1.3.9-HALLOWED-HARVEST.md`; historical values are not presented as evidence of present gameplay.
@@ -34,3 +34,6 @@ The latest homepage revision in the submitted export predates some later homepag
 
 ## Reference standard
 [Golden Standard 2.0](GOLDEN-STANDARD-2.md) and [post-export change ledger](POST-EXPORT-CHANGELOG.md).
+
+
+**Revision correction (2026-11-09):** The actual latest `Events` revision in `idlearc_pages_full(4).xml` is **3103** at `2026-09-27T01:57:51Z** (the earlier line above incorrectly said 3102 at 02:00:00Z). The combined Arcana Handbook package reconstructs the recorded homepage/event transition and includes this revision baseline.
