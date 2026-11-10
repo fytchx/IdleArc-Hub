@@ -1,6 +1,6 @@
 # Arcana Handbook feature on the Fandom wiki — review draft
 
-**Prepared:** 2026-11-09 (America/Los_Angeles). **State:** review-only wikitext; not published to Fandom.
+**Updated:** 2026-11-09 (America/Los_Angeles). **State:** two-page XML review package prepared; not imported or published.
 
 ## Requested changes
 
@@ -9,11 +9,11 @@
 
 ## Current source examined
 
-- Latest available user-provided export: `idlearc_pages_full(4).xml`, uploaded to Library 2026-11-08 (the export corresponds to the November 7 review).
-- Export has 1,264 pages. Latest `Arcana` revision in it is **3604** (2026-10-20 04:28:17Z); latest `IdleArc Wiki` revision is **4000** (2026-10-30 01:37:41Z).
-- The latest Arcana repository source confirms the Handbook is organized into **12 chapters**. Hub notes from localization work record **59 Handbook pages**. The landing chapter route is `#/handbook/chapter/start`.
-- The Fandom export is not a live pull. Live Fandom source/rendering could not be verified in this session. Compare both pages to live revisions before applying.
-- Draft package: [Fandom-Arcana-Handbook-Review.zip](https://chatgpt.com/library?file_id=libfile_23e70e79e6408191a5b46efe16622565&account_id=personal). It contains updated and baseline wikitext, per-page diffs, a manifest, and review instructions.
+- Latest available user-provided export: `idlearc_pages_full(4).xml`, uploaded to Library 2026-11-08; 1,264 pages.
+- Latest `Arcana` revision in that export: **3604** (2026-10-20 04:28:17Z). Latest `IdleArc Wiki` revision: **4000** (2026-10-30 01:37:41Z). Both are attributed to the real wiki account `Fytchx`.
+- The latest Arcana repository source confirms **12 Handbook chapters**. The Hub's current localization notes record **59 Handbook pages**. The chapter route was checked in the source.
+- The export is not a live Fandom pull. Compare both live pages and merge any newer edits before importing.
+- Package: [Fandom-Arcana-Handbook-Update-Review.zip](https://chatgpt.com/library?file_id=libfile_72c38e4895a08191938439bcea77a224&account_id=personal).
 
 ## Editorial framing
 
@@ -23,6 +23,12 @@
 - State clearly that the separately maintained resources do not automatically sync.
 - Keep the existing gameplay `Last verified` marker unchanged; this edit does not re-verify game mechanics.
 
+## Package and validation
+
+The package contains one XML with only the two requested main-namespace pages and one proposed revision for each, plus the exact exported wikitext backups, updated wikitext, diffs, manifest, and import notes. New page/revision IDs are omitted; the existing Fytchx username and user ID are copied from each page's latest revision. No new images are required.
+
+The XML was parsed and checked for the two expected pages, one revision each, namespace 0, no reused IDs, author metadata, timestamp, preserved text spacing, and the Handbook route. Existing homepage event content and media refs are left unchanged. Live Fandom rendering was not verified.
+
 ## Publication status
 
-**Not published.** This package contains wikitext rather than an import XML so it does not assign a new edit to an editor or overwrite newer live revisions. Apply manually only after checking the current pages. No Arcana source, deployment, or Fandom page was changed.
+**Not imported or published.** Compare against the live pages before importing. No Arcana source, deployment, or Fandom page was changed.
