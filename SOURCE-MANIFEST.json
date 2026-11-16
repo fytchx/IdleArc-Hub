@@ -1,0 +1,184 @@
+{
+  "title": "IdleArc AI Reference Pack",
+  "prepared": "2026-11-15",
+  "hub_origin": {
+    "repo": "fytchx/IdleArc-Hub",
+    "commit": "bbe52410f6547c3fe5154161747ddf7a3af9b7f7"
+  },
+  "arcana_origin": {
+    "repo": "fytchx/Arcana",
+    "commit": "2343c8a5cf8e5abe48d444c7bccb7a42d9c0db64"
+  },
+  "latest_archived_full_server_config": "2026-10-30-007",
+  "note": "Portable dated snapshot; historical verified snapshots are not claims of current-patch behavior. Models under data/estimated are estimates.",
+  "files": [
+    {
+      "path": "sources/hub/START-HERE.md",
+      "original_path": "START-HERE.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "fe34328e71ed0ff30396c13104cafd3f8fb40c85",
+      "bytes": 6272
+    },
+    {
+      "path": "sources/hub/CATALOG.md",
+      "original_path": "CATALOG.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "dbbed6be712a4012653549049efde76e3345792c",
+      "bytes": 5802
+    },
+    {
+      "path": "sources/hub/context/PROJECT-STATE.md",
+      "original_path": "context/PROJECT-STATE.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "6f3b30791281d1f6a5b364780a7ac7022170ad8c",
+      "bytes": 14057
+    },
+    {
+      "path": "sources/hub/context/DECISIONS.md",
+      "original_path": "context/DECISIONS.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "1b91d2919426537431509a891733e961937abebb",
+      "bytes": 5153
+    },
+    {
+      "path": "sources/hub/docs/RESEARCH-INDEX.md",
+      "original_path": "docs/RESEARCH-INDEX.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "92b5936a57111caae2875cb61f6b809cd3d9424e",
+      "bytes": 5758
+    },
+    {
+      "path": "sources/hub/docs/LIVE-CONFIG-DIGEST.md",
+      "original_path": "docs/LIVE-CONFIG-DIGEST.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "696366b1ed5736cb26a64398791be443a0884aac",
+      "bytes": 190510
+    },
+    {
+      "path": "sources/hub/docs/PET-MANAGEMENT-UPDATE-1.3.15.md",
+      "original_path": "docs/PET-MANAGEMENT-UPDATE-1.3.15.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "8ce33ec4f8cd2f13b19d1bd948247a028a7ef962",
+      "bytes": 4569
+    },
+    {
+      "path": "sources/hub/docs/PET-MANAGEMENT-TRAFFIC-CAPTURE-OBSERVATIONS-2026-11-03.md",
+      "original_path": "docs/PET-MANAGEMENT-TRAFFIC-CAPTURE-OBSERVATIONS-2026-11-03.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "ce2c21146bef59e3d092f1c9de5ae83a0fde31ff",
+      "bytes": 3317
+    },
+    {
+      "path": "sources/hub/data/verified/README.md",
+      "original_path": "data/verified/README.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "57529bec23b216c03e2b8574585cc25c655439be",
+      "bytes": 805
+    },
+    {
+      "path": "sources/hub/data/estimated/README.md",
+      "original_path": "data/estimated/README.md",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "f2bae4d8f4248025c8ed10f8120cdae5effa468a",
+      "bytes": 682
+    },
+    {
+      "path": "sources/hub/data/manifests/datasets.json",
+      "original_path": "data/manifests/datasets.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "1e4a6867640085e4154f22200cc390bf2bc9f90a",
+      "bytes": 7703
+    },
+    {
+      "path": "sources/hub/data/verified/config/game-config-2026-10-30-007.json",
+      "original_path": "data/verified/config/game-config-2026-10-30-007.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "aba321f2644a2c364ec9b070a5d05ebb4dd171b3",
+      "bytes": 642674
+    },
+    {
+      "path": "sources/hub/data/verified/skills/class-skill-trees-2026-10-09.json",
+      "original_path": "data/verified/skills/class-skill-trees-2026-10-09.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "a0b52937ac58da672fb81aea7274a54eebd836e0",
+      "bytes": 35915
+    },
+    {
+      "path": "sources/hub/data/verified/skills/passive-tree-2026-10-09.json",
+      "original_path": "data/verified/skills/passive-tree-2026-10-09.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "da9692227a69b5dca54136e553959892f54dabb2",
+      "bytes": 64696
+    },
+    {
+      "path": "sources/hub/data/verified/items/implicit-t6-ranges-2026-10-21.json",
+      "original_path": "data/verified/items/implicit-t6-ranges-2026-10-21.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "7d5d744eb9b2eb49aec1b584c70ea7a7e475b25c",
+      "bytes": 9274
+    },
+    {
+      "path": "sources/hub/data/verified/items/ordinary-affix-rolls-2026-09-30.json",
+      "original_path": "data/verified/items/ordinary-affix-rolls-2026-09-30.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "61250120a532afbea7bcd300719a1ab5c5aeb766",
+      "bytes": 5712
+    },
+    {
+      "path": "sources/hub/data/verified/pets/pet-rules-2026-10-09.json",
+      "original_path": "data/verified/pets/pet-rules-2026-10-09.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "4ef1751ba635384c0342991897f3587134ffaac5",
+      "bytes": 13414
+    },
+    {
+      "path": "sources/hub/data/verified/runes/families-2026-10-09.json",
+      "original_path": "data/verified/runes/families-2026-10-09.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "0e91decb9316afc91f2153872f01ef42b2c74e2d",
+      "bytes": 2681
+    },
+    {
+      "path": "sources/hub/data/verified/runes/runewords-2026-10-09.json",
+      "original_path": "data/verified/runes/runewords-2026-10-09.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "b15232e4d6942dd018ec7917e8c037f7c1eb9c99",
+      "bytes": 11193
+    },
+    {
+      "path": "sources/hub/data/verified/mastery/biome-unlocks-2026-10-28.json",
+      "original_path": "data/verified/mastery/biome-unlocks-2026-10-28.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "eac347b42cae563e30933d49e0985b112f6b27bd",
+      "bytes": 2046
+    },
+    {
+      "path": "sources/hub/data/estimated/combat/manual-damage-model-2026-10-23.json",
+      "original_path": "data/estimated/combat/manual-damage-model-2026-10-23.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "7aeae132a3443f8f1debdd294f3756f42b9217d2",
+      "bytes": 1037
+    },
+    {
+      "path": "sources/hub/data/estimated/mastery/ml-xp-journey-2026-10-30.json",
+      "original_path": "data/estimated/mastery/ml-xp-journey-2026-10-30.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "df31d6fde5ef8d1873697528a2b41c907d7a98d1",
+      "bytes": 4243
+    },
+    {
+      "path": "sources/hub/data/estimated/upgrades/pity-planning-model-2026-10-17.json",
+      "original_path": "data/estimated/upgrades/pity-planning-model-2026-10-17.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "19343239938f853be1b848820b72586156b23831",
+      "bytes": 1460
+    },
+    {
+      "path": "sources/hub/intake/source-registry.json",
+      "original_path": "intake/source-registry.json",
+      "origin_repo": "fytchx/IdleArc-Hub",
+      "blob_sha": "0bd6561919fe28de54a1bba42d2795330d84d8c2",
+      "bytes": 7421
+    }
+  ]
+}

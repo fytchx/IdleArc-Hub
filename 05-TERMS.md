@@ -1,0 +1,13 @@
+# IdleArc glossary for shorthand
+- **AD / PD / Retaliation:** Attack Damage / Pet Damage / retaliation-based damage approaches. Stances Aggressive, Beastmaster, Bulwark, Harmony interact differently with them.
+- **ML:** Monster Level, not the same as Character Level. **One-shot:** reliably killing a farming enemy in one hit/attack cycle, depending on actual combat mechanics.
+- **CL:** Character Level. **A1/A6:** Awakening progression. **T1–T6:** Equipment rarity Normal, Uncommon, Rare, Epic, Legendary, Infernal. These are separate dimensions.
+- **Implicit:** innate property of the item family. **Affix:** regular rolled modifier. **Drop bonus:** an extra bonus type, with separate pools and behavior.
+- **Fierce, Companion's, Thorned, Lucky, Scavenger's etc.:** Named item drop bonuses/affixes, not arbitrary adjectives; verify actual roll tables.
+- **Gilded / Radiant / Mythic:** special rolled loot enhancements; do not treat as ordinary item rarity tiers.
+- **Pity:** protection against bad luck on some systems. Use recorded rules and clearly labeled models, not a guaranteed calculation from guesswork.
+- **Equalization:** pet level balancing; realm-specific details need confirmation.
+- **Convergence vs Conflux:** distinct mechanics with different uses in farming/upgrade discussion. Check relevant config/Handbook passages.
+- **Raeik:** named pet with special protection/decision significance in management tools.
+- **Permanent vs Seasonal:** separate progression realm contexts; season changes can alter what carries over.
+- **Arcana Companion:** third-party companion site and Handbook; it is NOT the official IdleArc game.
