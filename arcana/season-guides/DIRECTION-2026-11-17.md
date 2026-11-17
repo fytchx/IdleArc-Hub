@@ -92,3 +92,12 @@ Recommended working collection title: **The Season 3 Playbook**. Alternative: **
 **Confirmed owner decisions**: new entry overview/CTA; exact sequence; two principles; unified AD Rogue/Mage/Warrior guide under Player Guides; separate bylined Retaliation, Harmony Rogue, Archer and Druid guides; factual reference boundaries; explicit “can change” Season 3 disclaimer.
 
 **Not yet confirmed**: final public titles, exact intro wording, exact page breaks, full S3 reset/carryover numbers, incoming contributor copy, individual mechanical disagreements, public launch date.
+
+
+## Owner refinement — class-choice and guide boundaries (2026-11-17)
+
+- Keep **Choosing a Class** as the short bridge from the walkthrough into deeper builds. Remove class-by-class setup instructions from that page. It should explain why a player might choose a direction, reassure them that their first choice is not a permanent commitment, and link naturally to Player Guides. Verify exact respec/switching details from current Hub sources before stating costs or steps.
+- Add a separate **Harmony in General** strategy page to the main Guidebook. Keep it distinct from the contributor-authored **Harmony Rogue** build guide.
+- Player Guides remain separate and individually credited: the combined Zane-authored **Attack Damage — Rogue, Mage and Warrior** guide (Rogue is the suggested starter route), a revamped standalone Zane-authored **Retaliation Warrior** guide, and distinct contributor-authored **Druid**, **Archer**, and **Harmony Rogue** pages. Preserve the existing drafts; do not invent missing contributor text.
+- Treat the existing Rogue, Retaliation, and gear/skill pages as visual-design pilots. Favor durable class/build emblems, item-slot and skill icons, compact summary cards, and editable text/tables. Do not bake patch-sensitive numbers, rankings, cooldowns, or setup values into images. Use original/in-game visual language, not generic decorative art.
+- Recommended next work: clean **Choosing a Class** first, then separate the Player Guides pages and add the Harmony overview. Choose one finished page as the visual template after its content is stable.
