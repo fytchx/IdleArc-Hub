@@ -1,0 +1,86 @@
+TITLE: Class guide template: [Class name]
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Class guide template: [Class name]
+By [your name] · Written from Season [number]
+
+         Read this first, then delete every note like it before you send the guide in. Aim for 600 to
+         1,000 words, about a few minutes of reading. Write from your own play and say so when
+         something is your opinion. Don't state numbers or mechanics you haven't checked in the
+         game, and don't cite client files or data mining. If you're unsure about something, say so
+         in the last section.
+
+[Start with the one thing you'd tell a friend who is about to play this class. A real insight, not a welcome
+or a definition. One or two sentences.]
+
+Written from Season [number]. Rules can change between seasons, so say which ones this guide
+reflects. If something major changes, update the guide or note what changed.
+
+
+At a glance
+
+
+Plays like                     [One line: fast, tanky, ranged, pet-focused, and so on]
+
+Skill branches                 [The three branch names]
+
+Builds that work               [Attack Damage, Pet Damage, Retaliation, Harmony: list the ones that
+                               suit this class]
+
+Good if you                    [Who will enjoy it]
+
+Be aware                       [The biggest drawback, stated plainly]
+
+
+Why play it
+[Two to four sentences. What does this class do better than the others? Farming, damage, survival, pets,
+something else? Include an honest downside, because newer players trust a guide that has one.]
+
+
+Builds
+[Cover each build that works for this class. Skip any that doesn't. Keep each one short.]
+
+
+[Build name, for example Attack Damage]
+    •    Stance: [Which stance and why]
+    •    What to stack: [Main stats and secondaries]
+    •    Notes: [Anything that surprised you, or a common mistake]
+
+Skills
+[Which branches matter and why. Name the key skills and what you'd take first. You don't need to list
+every skill.]
+
+
+Pets, runes and gear
+[What this class wants from each. Link to the matching guide in the series where it helps instead of
+repeating it.]
+
+
+Early game
+[What to focus on in the first stretch of a season, and what to ignore for now.]
+
+
+Late game
+[What changes at endgame, such as a stance switch or a different stat priority, and what to aim for.]
+
+
+Mistakes to avoid
+    •    [Mistake 1]
+    •    [Mistake 2]
+    •    [Mistake 3]
+
+
+What I'm not sure about
+[List anything you haven't tested or can't confirm. This section is required, even if it's short. It keeps the
+rest of the guide honest.]
+
+
+Before you send it
+    •    The first two sentences say something useful.
+    •    Every number and mechanic is something you've checked in the game.
+    •    Opinions are labelled as opinions.
+    •    The season is stated at the top.
+    •    All the notes in this template are deleted.
+    •    [Where to send it: add your submission details here.]

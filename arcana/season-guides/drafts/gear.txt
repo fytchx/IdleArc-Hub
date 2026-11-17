@@ -1,0 +1,93 @@
+TITLE: Gear for a fresh season
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Gear for a fresh season
+By Zane · Draft for review
+
+Forge progress belongs to the equipment slot, not the item you have equipped. You can swap base
+items without resetting a slot's upgrades, so don't be afraid to try different bases while you find your
+build.
+
+Written from Seasons 1 and 2. Nothing is known about the next season until shortly before it starts, so
+this guide covers what has held true so far. If something major changes, it will be updated, and a
+separate guide will cover the new season's changes.
+
+        Zane: Built from your Season 2 guide and the Season 2 config. I have no Season 1 data,
+        so add or check anything from then. I have no verified slot-by-slot upgrade order for a
+        first week, so I haven't invented one. Add yours. Notes like this never get copied into the
+        published guide.
+
+
+Three upgrade tracks
+Your Forge progression has three tracks: Tier, Enhance and Awaken. Higher ranks take a lot of materials,
+often from several monsters or biomes, so plan before you farm.
+
+
+Rarity and bases
+Gear comes in six main rarities, Normal through Infernal, and each rarity adds more potential normal
+affix positions. Gilded, Radiant and Mythic drops can bring especially interesting special bonuses. Don't
+get tunnel vision about rarity, though. The actual item and its bonuses are what matter.
+
+Different bases in the same slot have different stats and built-in bonuses. Boots are a good example:
+Grounded Treads give more Defense and built-in Block Chance, while Swiftstride Boots give Double Hit.
+Which is better depends on your build, not the biggest Defense number.
+
+Helmets are a special case. Sage Diadem is hard to replace for most builds because of its All Class Skills.
+A Retaliation Warrior is one possible exception, if a defensive helmet with a valuable Drop Bonus gains
+more than the ACS is worth. Compare the whole build before you trade.
+
+
+Affixes and Drop Bonuses
+    •   Some bonuses favour Attack, Pet Damage or Retaliation. Others support farming through effects
+        like Frenzy, Lucky or resource bonuses.
+    •   A Rare item with an excellent bonus can beat a higher-rarity item with an irrelevant one.
+    •   Astral Catalysts improve special Drop Bonuses, so the quality of the original roll matters. Be
+        picky about what gets expensive investment.
+    •   Once you have enough gear, keep separate pieces for everyday farming and for hard
+        encounters.
+
+Materials
+The materials are what matter, not gold. Know which monsters drop them, how many you need, and
+how failures and pity change the real cost. Where it's supported, compare the minimum, average and
+maximum cost.
+
+The Monster Material Exchange lets you trade five lower-biome materials for one selected higher-biome
+material. Compare that with farming the higher one directly.
+
+Pathfinder lists materials in monster and biome order, which makes planning much easier.
+
+
+Reforging and salvaging
+Reforging combines three matching items into a new one, and can raise rarity. Anchor Stones can
+preserve selected properties through supported options.
+
+Salvaging is permanent, and it's easy to throw away something useful. Early on, hold off on reforging
+and salvaging too, since you can't yet know which drop will define your build (see Choosing a class). Look
+beyond rarity: an item with a strong special Drop Bonus may earn a place in a farming preset. Review
+your Auto-Salvage rules (a Premium feature) as you progress, because settings that suited Rare drops
+can be wrong once you're hunting special Infernal ones.
+
+
+Presets
+Gear presets start with two slots and can reach four. Once you have the pieces, keep separate presets
+for farming, pushing ML, boss fights and Tower. Auto-Presets cost 1,500 Arcstone and can equip a preset
+for dungeons, boss fights, the Tower and Rift Raids without disturbing the one you have equipped. Some
+people skip it because it's extra micromanagement, but it's worth it for the gold find preset below.
+
+
+A gold find preset for dungeons
+A gold find preset makes a real difference. The extra gold lets you invest more in time boosts and gem
+levels. The setup:
+
+    •   Pets: level pets that match your main four favourites but have gold find. It's easy to do.
+    •   Gear: set auto-salvage (a Premium feature) to keep items with the gold find Drop Bonus, and
+        add the gold find affix, on your pet too. I only keep Radiant drops or higher.
+    •   Runes: a gold find rune preset with Fortune runes.
+
+You can do this without Auto-Presets, but I would never bother. If you can't spend the Arcstone on
+Auto-Presets, switching manually is still worth it for keeping a high-level time boost going.
+
+        Zane: A short list of what to upgrade first at each stage would be the most useful
+        addition here.

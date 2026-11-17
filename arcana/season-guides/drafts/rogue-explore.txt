@@ -1,0 +1,195 @@
+TITLE: Start with Rogue, then explore
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Start with Rogue, then explore
+By Zane · Draft for review
+
+Rogue is a good place to start. It's easy to farm with, it carries your gear and pets into other builds, and it
+leaves you room to try the rest of the game. This guide covers how to set up Rogue, and then how to
+move into the other classes when you're ready.
+
+Written from Seasons 1 and 2. Nothing is known about the next season until shortly before it starts, so
+this guide covers what has held true so far. If something major changes, it will be updated.
+
+             Zane: Opinions are labelled. Notes like this never get copied into the published guide.
+             This combines the Attack Damage and Rogue drafts, so delete the old ones once this is
+             checked.
+
+
+Why start with Rogue
+Zane's view: Rogue gives you a lot of options early. Thief skills help you farm while you level, and the
+same Attack Damage setup works on Mage and Warrior, so you're not starting from scratch when you
+change class.
+
+             Zane: Add the one or two reasons you'd give a friend.
+
+
+Setting up Rogue
+
+Skills first
+Take these as a fresh character:
+
+        •    Swift Blades, 5/5. Double hit chance, 3% per rank.
+        •    Phantom Strike, 5/5. Double hit attacks deal 3% more damage per rank. It opens at 5 points in
+             the Shadowwalker branch, which Swift Blades gives you.
+
+
+The ACS route
+        1.   Get the Torch at ML 50.
+        2.   Use pet shards from Goblin invasions to add the ACS affix to your pets. Don't convert rubies.
+        3.   Once four Legendary pets carry ACS, you have about 7 ACS.
+        4.   Respec into this build:
+
+Skill                                                                            Rank
+
+Swift Blades                                                                     4/5
+
+Umbral Blades                                                                    1/5
+
+Phantom Strike                                                                   4/5
+
+Skill                                                                         Rank
+
+
+Shadow Echo                                                                   1/5
+
+Echo Mastery                                                                  1/5
+
+Umbral Cascade                                                                1/5
+
+            Zane: Confirm the ACS count and pet steps before publishing. They depend on this
+            season's pet rules, and I haven't checked the goblin shard drops.
+
+
+Pets
+Aim for these legendary Hatch Bonuses:
+
+        •   Ideal: 2 Attack Damage, 1% STR, 1% INT.
+        •   Decent: 3 Attack Damage, 1% STR.
+        •   Not horrible: 4 Attack Damage.
+
+            Zane: These are your thresholds. Confirm the exact %STR and %INT values before
+            publishing.
+
+
+Runes
+See the runes guide for the rune setup you need before you can one-shot consistently.
+
+            Zane: Name the runes you keep for Rogue.
+
+
+Gear
+        •   Berserker Grips for Attack Damage.
+        •   Harmonic Cuirass for the body.
+        •   Sage Diadem for ACS.
+        •   Weapons: one Claw and one Dagger until you have a good amount of double hit, then two
+            Claws.
+        •   Drop bonus: Fierce is the only one you want.
+
+            Zane: The Rusty Dagger has built-in +50% double hit, -25% pet damage and -25% life on
+            hit. Confirm you're happy with that trade-off. The gear guide has the rest.
+
+
+Push ML first
+Pushing ML is the priority. Frenzy kills don't count towards ML XP, and Frenzy isn't worth a drop bonus
+slot if you aren't one-shotting. If you can't one-shot because you're stacking Frenzy, something else is
+usually wrong, and it's usually fixable. The ML grinding guide covers the details.
+
+Passives and Thief skills
+    •   Passive milestone: if you're one-shotting consistently, take utility. If you aren't doing enough
+        damage, take offense. Healing is there if you need it, but you shouldn't need it often.
+    •   Thief branch: once you're one-shotting, add Scavenger, Lucky Hands, Treasure Hunter, Black
+        Market and Master Thief.
+    •   Not one-shotting: put extra points into damage nodes first.
+
+
+Exploring the other classes
+Rogue is the starting point. From here you can move into any class. Here's what each one offers. More
+detail is in the Choosing a class guide.
+
+
+Warrior: Retaliation
+Warrior is where Retaliation lives. Blocked hits and Defense feed your damage, so your gear and runes
+do double duty.
+
+What to hold on to from Rogue: Vitality and Fortitude runes, plus Fury, Precision and Wisdom. Keep the
+secondaries you want: Strength, Defense and Retaliation.
+
+Gear: base chest, base helm, gloves and boots with Block Chance. A base helm can sometimes beat the
+ACS from Sage Diadem, because base items carry much more Defense than special pieces.
+
+Pets: Retaliation pets, plus one or two with %Strength.
+
+Ready when: your talisman stats are in line with the build, you have plenty of Fortitude and Vitality
+runes, you have one or two %Strength bonuses, and your gear is fully awakened. Use the Retaliation
+planner to check your numbers before you switch.
+
+        Zane: The Retaliation planner link needs its final address.
+
+
+Mage: Attack Damage
+Mage has the Arcane branch, with Magic blast (50% chance per attack for an extra 4% damage per rank
+in the Oct 30 config), and Destruction, with Fire infusion (5% attack damage per rank).
+
+What to hold on to from Rogue: your Attack Damage runes and the gear you've upgraded for Attack
+Damage.
+
+        Zane: Add the Mage switch checklist.
+
+
+Warrior: Attack Damage
+Warrior's Strength branch has Mighty strikes (5% attack damage per rank) and Titan's Grip, with Titanic
+Blow for triple damage on a chance.
+
+        Zane: Add the Attack Damage Warrior switch checklist, if it's different from Retaliation.
+
+Archer: Pet Damage
+Archer's Beastmaster branch has Beast Bond (12% pet damage bonus per rank), and Marksmanship has
+Archery for direct attack damage.
+
+       Zane: Archer guide from the contributor is coming. Add the switch checklist here when
+       it's ready.
+
+
+Druid: Pet Damage
+Druid's pet skills include Gnaw, Dam Builder and One Soul, and Symbiosis turns some of your attack
+damage into pet damage.
+
+       Zane: Druid guide from the contributor is coming. Add the switch checklist here when it's
+       ready.
+
+
+Endgame
+       Zane: Cover what fills up, how ACS is spent, and the balance between Attack Damage
+       and Harmony.
+
+
+What I'm not sure about
+   •   Goblin invasion shard drops and the ACS affix path.
+   •   Whether class skill refunds cost Arcstone. I haven't confirmed it.
+   •   The exact Hatch Bonus thresholds for this season.
+   •   The Magic blast and Arcane Surge values, which come from the Oct 30 config and may have
+       changed since.
+
+
+Mage, Archer and Druid: notes so far
+Same as Rogue, with a few exceptions. If you started as an AD Rogue and want to play AD Mage,
+there's practically nothing to change except class skills.
+
+Harmony Mage is viable. The Mage toolkit has little that boosts Harmony, so the switch works best
+when you have:
+
+   •   Runes stocked up.
+   •   The right talisman stats.
+   •   A flat INT pet past compound level 50.
+
+Stats and where to add them (all three classes):
+
+   •   STR, DEX and INT go on the weapon, rings and belt.
+   •   Pet Damage affix on every piece of equipment.
+   •   Runeword: Swift Companion.
+
+Zane: Still to fill in: the Mage, Archer and Druid switch checklists, and what the pet
+compound note means in plain terms. Confirm the Harmony claim before publishing.

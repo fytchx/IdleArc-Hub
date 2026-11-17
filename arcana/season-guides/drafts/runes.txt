@@ -1,0 +1,137 @@
+TITLE: Runes for a fresh season
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Runes for a fresh season
+By Zane · Draft for review
+
+Choose a rune whose primary bonus helps your damage type first, then compare its secondary stats. A
+big secondary on the wrong family is a trap.
+
+Written from Seasons 1 and 2. Nothing is known about the next season until shortly before it starts, so
+this guide covers what has held true so far. If something major changes, it will be updated, and a
+separate guide will cover the new season's changes.
+
+           Zane: Built from your Season 2 guide and the in-app Runes screen. I have no Season 1
+           data, so add or check anything from then. I have no verified rune setups by class or build,
+           so the only setup here is your own example. Add your own recommendations. Notes like
+           this never get copied into the published guide.
+
+
+On a fresh character
+Set up auto-salvage straight away (a Premium feature). Keep all 1x1, 1x2 and 2x1 runes, and salvage the
+bigger sizes. Level your runes early, because it's a huge damage boost.
+
+Then apply the same rule as everywhere else: hold on to your small runes before you start reforging,
+and let your drops decide your build. Choosing a class explains why. Bigger runes give bigger bonuses
+but are harder to fit. Grabbing a few is fine, but I don't worry about it, because the rune dust from
+salvaging them is worth more to me than using them.
+
+
+What a rune is
+Every rune has a family, a primary bonus, a secondary stat, a shape and a level. You fit them into the
+Rune Grid, which expands automatically as your Monster Level rises.
+
+Family                                         Primary bonus
+
+Fury                                           Attack
+
+Vitality                                       Health
+
+Precision                                      Crit Chance
+
+Fortitude                                      Defense
+
+Wisdom                                         EXP
+
+Fortune                                        Gold
+
+Bond                                           Pet Damage
+
+Example: a Bond rune's Pet Damage doesn't belong in a pure Attack Damage build just because it rolled
+a good secondary.
+
+The grid and rune dust
+The grid grows by itself as your Monster Level rises: 2x2 at the start, then 3x3 at Lv 10, 4x3 at 30, 5x3 at
+45, 6x3 at 65, 6x4 at 90, 6x5 at 150, 6x6 at 220 and 6x7 at 300. Only runes on the grid count, and runes
+never rotate.
+
+Rune Dust drops on every kill and comes from salvaging runes. You spend it to level the runes on your
+grid. Dust is a budget and not a cost: drain a rune and all of its dust comes back. Upgrade All spreads
+your dust over the whole grid, cheapest levels first.
+
+
+Rune Words
+A Rune Word forms when you place the right rune types edge to edge. Diagonals don't count. There are
+24 of them, and a word grows with its weakest rune, so keep the runes in a word at similar levels.
+
+    •   The same Rune Word can form several times on separate runes, and every complete copy gives
+        its full bonus.
+    •   That means the best layout isn't always one copy of everything. Repeating a strong formation
+        can beat spreading across several weaker effects.
+    •   Completing a word can justify a filler rune, as long as the rune still contributes something useful.
+        Critical Damage or Double Hit help Attack builds, and EXP Gain suits a farming layout.
+    •   If completing a word weakens your build more than the word helps, skip it.
+
+
+Runic Cores and awakening
+Runic Cores unlock at ML 60. Every 25 levels a rune can be awakened with Runic Cores and gold, and
+each rank multiplies the rune's whole bonus by 1.25. Reforging gives you ways to work toward the types
+and shapes you want.
+
+
+Think in layouts, not single runes
+The question isn't which rune has the biggest number. It is how your runes fit together. Use Rune Forge
+to compare the total bonuses before you commit.
+
+
+How many runes to keep
+Only runes on the grid count, so your grid sets the limit. A 6x7 grid has 42 cells, which is at most 42 small
+runes or about 21 wide or tall ones, and a mixed layout lands in between.
+
+Until you know your build, keep every small rune. Once you do, keep about one grid's worth of runes
+from your families with the secondaries you want, plus a few spares as upgrade candidates, and salvage
+the rest for dust. On a 6x7 grid that is roughly 25 to 40 runes.
+
+Extra copies beyond that don't do anything. A few specific runes complete your Rune Words, and the
+rest of the grid is simply your best primary with a good secondary. For example, my Retaliation Warrior
+setup uses Fortitude, Vitality, Wisdom and Fury, looking for Retaliation, Defense and STR secondaries.
+
+Rune setups by build
+
+Attack Damage
+Rogue, Warrior and Mage can run practically the same setup.
+
+    •   Trinity of Blood for damage.
+    •   Enlightenment for Intelligence and EXP.
+    •   Battle Scholar for both.
+    •   War Machine is sometimes a good filler. The secondary you want most while leveling is %AD, so
+        if few of your runes have it yet, War Machine can give you a damage boost.
+
+STR and INT are the other secondaries to look for. These words use Fury, Vitality, Wisdom and Precision
+runes, and War Machine adds Fortitude.
+
+
+Pet Damage
+Every class and build that uses Pet Damage wants to hold on to just about every rune except Fortitude.
+The Rune Words Pet Damage builds use are Grand Menagerie, Beastheart, Enlightenment, Packmaster's
+Call, Wild Hunt and Swift Companion. Secondaries can be any of the three primary attributes, Pet
+Damage and Attack Damage.
+
+
+Don't skip Attack Damage
+There shouldn't be a reason to avoid all AD-related stats on any class. Druids use Beastmaster stance but
+still use STR and flat AD, and Archer, Rogue and Mage all eventually want Harmony. Choosing a class
+covers the stances.
+
+
+Presets
+Keep a separate rune preset for farming and for pushing or boss content. Auto-Presets can swap them
+for you, and Rift Raids can use your rune presets without touching your normal loadout. Each preset
+keeps its own rune levels and can use your whole Rune Dust and Runic Core budget. One rune can sit in
+every preset, so extra presets don't mean you need more runes. A gold find preset built around Fortune
+runes is covered in the Gear guide.
+
+        Zane: Attack Damage and Pet Damage setups are covered, plus your Retaliation
+        example. The Hub's rune word recipes are from the October config, so check them.

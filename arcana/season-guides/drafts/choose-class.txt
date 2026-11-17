@@ -1,0 +1,134 @@
+TITLE: Choosing a class: what each one does and why you'd play it
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Choosing a class: what each one does and why you'd play it
+By Zane · Draft for review
+
+A class is a starting point and not a fixed build. Your class decides which skills you get, and your stance
+decides what kind of damage you lean on.
+
+It's a lot easier to pick what damage type you want, that way you aren't investing in things you won't use
+and you have the option to switch up your class if you want.
+
+Written from Seasons 1 and 2. Nothing is known about the next season until shortly before it starts, so
+this guide covers what has held true so far. If something major changes, it will be updated, and a
+separate guide will cover the new season's changes.
+
+        Zane: Built from your Season 2 guide and the Handbook class pages. I have no Season 1
+        data, so add or check anything from then. I haven't ranked the classes or called any of
+        them best for beginners, because that's your opinion to give. Notes like this never get
+        copied into the published guide.
+
+
+How classes and builds fit together
+There are five classes. Each has three skill branches of six skills. In a branch, tier 2 unlocks after 5 points
+and tier 3 after 10, and class points come from levels, up to 100. The Passive Tree is shared by every
+class.
+
+Passive points refund for free, so test combinations. Class Skill refunds follow different rules and can
+cost Arcstone.
+
+Your stance then sets the kind of damage you favour, and any class can use any of them:
+
+Build type              Stance               What it does
+
+Attack Damage           Aggressive           +25% attack damage
+
+Pet Damage              Beastmaster          +25% pet damage
+
+Retaliation             Bulwark              +25% Retaliation and 15% base reflect, but turns off dodge
+
+Harmony                 Harmony              The default. Boosts attack and pet damage together,
+                                             growing with Monster Level
+
+While leveling, Beastmaster can sometimes serve you better. At endgame, Harmony is the strongest
+stance for Archer, Rogue and Mage. Druids use Beastmaster stance but still use STR and flat attack
+damage. There's never a reason to avoid all attack damage stats on any class.
+
+        Zane: I replaced the Harmony guidance with what you said. Your Season 2 guide still
+        says Harmony is mainly for Rogue and Archer, so update it if you want the two to match.
+
+The five classes
+Class      Plays like                         Branches                           Builds people run
+
+Warrior    Heavy melee with a shield          Might, Strength, Finesse           Retaliation, Attack
+
+Rogue      Fast dual-wielding dagger          Assassin, Shadowwalker, Thief      Attack, Harmony
+           fighter
+
+Archer     Ranged attacks, traps and a        Marksmanship, Hunting,             Attack, Harmony, Pet
+           pet                                Beastmaster
+
+Mage       Spellcaster with big               Arcane, Destruction, Chaos         Attack, Harmony
+           multipliers
+
+Druid      Pet-focused fighter                Lodge, Tunnels, Symbiosis          Pet Damage
+                                                                                 (Beastmaster stance)
+
+
+Warrior
+A shield-focused melee fighter. Might covers execution and recovery, Strength builds heavier attacks,
+and Finesse offers critical strikes and defensive options.
+
+Why play it: it is the natural home of Retaliation. Retaliation triggers when an enemy attacks you and
+scales with Defense, and blocked attacks hit 50% harder. That makes Defense and Block part of your
+damage, not only your survival. Setting up this build takes time, but becomes very easy once you get it
+going.
+
+
+Rogue
+Fast attacks, critical damage, Double Hit and dual-wielding. Assassin has opening-hit and critical skills,
+Shadowwalker uses blades and echoes, and Thief leans toward loot and farming.
+
+Why play it: Rogue is by far the best class for farming. It's class tree offers item and material find, a
+chance to duplicate materials when looted, and it's the only class that comes with lucky chance, which
+increases your chance of finding an item a tier above what you can loot, and increased chances of an
+item being gilded, radient, or mythic.
+
+
+Archer
+Ranged attacks, traps and marks. Marksmanship strengthens your own shots, Hunting uses traps and
+Hunter's Mark, and Beastmaster supports pets.
+
+Why play it: Archer specializes in pets. The class skill tree offers good farming utility and a chance to find
+pet eggs.
+
+Mage
+Spell-based attacks and strong offensive multipliers. Arcane uses spells, Destruction leans on fire, and
+Chaos has Wild Magic and other unusual effects.
+
+Why play it: Mage is known for doing lots of damage, but it's not ideal for early to mid game. Not the
+best choice if you're new to the game.
+
+
+Druid
+A pet-focused class. Lodge, Tunnels and Symbiosis each include skills that work with your pet, so there
+are several ways to mix offence, defence and pet bonuses. Most of their damage comes from pets
+converted from flat attack damage.
+
+Why play it: Druids are fun and unique compared to other classes. Early into progression you can deal
+lots of damage if you build things correctly.
+
+
+How to choose
+    1. Look at where your damage will come from: you, your pet or Retaliation. Choose a stance that
+       supports it.
+    2. Pick a damage type early and let your RNG influence the direction you go. It's wise to set
+       yourself up to play any type of build early game.
+    3. Don't fixate on one thing too much. It's pretty easy to waste resources so always plan ahead for
+       multiple things.
+
+
+Stay flexible, and don't throw things away
+Even after you've stuck with a build for a while, be ready to switch it up. A build-defining drop can arrive
+at any time, so hold off on salvaging, reforging and selling early on.
+
+My biggest regrets in this game come from impulsively getting rid of something to help my current build.
+It's usually a gamble, and a choice you made and forgot about can come back way later, when you find
+yourself wishing you'd kept the item, rune, or pet.
+
+        Zane: This is where your own recommendations belong: which class you'd suggest to a
+        brand-new player and why, the builds you'd steer people toward, and anything about
+        each class that surprised you.

@@ -1,0 +1,168 @@
+TITLE: Pets for a fresh season
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Pets for a fresh season
+By Zane · Draft for review
+
+Don't spend heavily on any pet until you know which four Legendaries you are keeping. Pet Shards spent
+on a pet are gone when you sacrifice it, and that is the most expensive mistake newer players make.
+
+Written from Seasons 1 and 2. Nothing is known about the next season until shortly before it starts, so
+this guide covers what has held true so far. If something major changes, it will be updated, and a
+separate guide will cover the new season's changes.
+
+         Zane: Built from your Season 2 guide and the Season 2 config. I have no Season 1 data,
+         so add or check anything from then. Batch hatching and the newer Bulk Reforge options
+         are only seen in the 1.3.15 client comparison and aren't confirmed live, so I left them out.
+         The repo has no finished how-to for them, so send your draft if you want it worked in.
+         Add anything you have tested. Notes like this never get copied into the published guide.
+
+
+The basics
+    •    You equip four pets. One is your attacking pet, and the others provide their bonuses.
+    •    With Premium, each egg gives you two pets to choose from. Without it, you only get the left pet.
+    •    Species, rarity and Hatch Bonus are separate things. A rarer pet isn't always better than one with
+         the bonus your build needs.
+
+Rarity                                             Hatch chance
+
+Common                                             50%
+
+Uncommon                                           25%
+
+Rare                                               15%
+
+Epic                                               8%
+
+Legendary                                          2%
+
+Epic enters the pool after 10 hatches and Legendary after 20. Pity guarantees an Epic within 20 and a
+Legendary within 60.
+
+
+Three systems that don't overlap
+    •    Pet Mastery
+    •    Evolved affixes, which cost Pet Shards
+    •    Compounding, which raises the main Hatch Bonus only
+
+Improving one does not improve the others. Compounding does not touch evolved affixes.
+
+Compounding and the equalisation rule
+On a Seasonal character, an equipped pet's effective Compound level can be at most 10 levels above
+your weakest equipped pet. An empty slot counts as +0. Permanent characters get 25 levels of
+allowance instead.
+
+Example: with equipped pets at +30, +5, +5 and +5, your strongest pet scales as +15. The extra levels
+aren't lost. They start counting as the others catch up.
+
+Ordinary caps are +10 for Uncommon, +20 for Rare and +30 for Epic. Legendary doesn't have the same
+ordinary cap.
+
+The practical lesson: build a balanced four. Pouring everything into one pet wastes most of it.
+
+
+ACS pets: two different things
+    •   ACS evolved affix: a separate affix you can roll and upgrade. Put this on Legendaries you plan to
+        keep.
+    •   ACS Hatch Bonus: the pet's main bonus from hatching. A Legendary with this bonus can be
+        sacrificed into any other Legendary for two Compound levels, whatever its species or bonus.
+
+Until you have your four, it's fine to run an ACS Hatch Bonus Legendary temporarily. Just don't spend Pet
+Shards on its evolved affixes if you expect to sacrifice it. Unlocking slots, rerolling and levelling those
+affixes are all lost when it is consumed.
+
+Premium has a pet affix auto-reroll: pick a target affix and a Pet Shard spending limit. It saves tapping,
+but watch the cost.
+
+
+Raeik
+Raeik is very rare and cannot be equipped. Sell him for 25 to 150 Arcstone depending on rarity, or use
+him as Compound fodder for any pet. Only eggs obtained after the Raeik update can hatch him, and on a
+seasonal hero he is lost at season end unless you carry that hero over to Permanent.
+
+
+Hold on to your pets, and bank the compound
+Early on, keep every pet with a useful Hatch Bonus until you've hatched a Legendary. Compounding any
+pet holds on to its value, so a stash of spare pets is compound you can move onto your Legendaries
+later.
+
+You can stat swap within each of these groups:
+
+    •   Attack Damage, Pet Damage or Retaliation
+    •   Flat Strength, Intelligence or Dexterity
+    •   % bonus Strength, Intelligence or Dexterity
+
+If you need inventory space, compound pets of the same type. For example, change one pet to the same
+stat as another of its type and compound them. The total value stays the same, and you can use the
+resulting pet to compound again later, so a full inventory doesn't force you to throw value away.
+
+The smart move, which impulse usually overpowers, is to hold off on reforging your extra pets until you
+have your four desired Legendaries. Never sell pets except Commons. Reforge the rest into the stat and
+type you need and use them as fodder for your Legendaries.
+
+This takes a lot of micromanaging, and hopefully pets get quality-of-life updates.
+
+           Zane: I couldn't verify the compound values, so the example has no numbers. A real
+           example with levels would make it clearer. Reword anything that doesn't sound like you.
+
+
+Which stats to keep
+Priority                       Pet stats
+
+Always keep                    Attack Damage, Pet Damage, Retaliation; flat STR, INT, DEX; % bonus STR,
+                               INT, DEX
+
+Could have use                 Crit Chance, Crit Damage, Double Hit
+
+Worth keeping                  Gold Find, Item Find, EXP
+
+For Retaliation                Defense, Block Chance
+
+Reforge away                   Dodge, Max Health, Life on Kill, Life on Hit (most builds don't use these,
+                               so don't spend resources on them)
+
+For quick early progress, run four Attack Damage or Pet Damage pets, or a mix if you're playing
+Harmony. Retaliation can use the same setup early and tends to scale better later, as your character and
+guild develop.
+
+
+Favourites
+Favourite pet points raise the odds of hatching a certain type of pet. They don't affect rarity or Hatch
+Bonus. When you hatch your first Epic Attack or Pet Damage pet, set it as your favourite. Once you have
+a Legendary one, put your favourite pet points into that instead.
+
+
+Late season: mass-hatching a backlog
+This is optional, and it's for players whose eggs have piled up late in the season. It only makes sense
+once your pets are above the equalisation limit. If one of your pets is leveled well past the cap, there's
+no rush to raise compound levels, so you can hold on to one pet of each stat instead of stat swapping
+and compounding everything. If you still need to level your pets, skip this, because holding spares isn't
+worth it.
+
+When you hatch hundreds or thousands of eggs, a full inventory is the problem. Keep one pet of each
+stat for each of your four pet types, and two things happen:
+
+    •    Your higher rarities stay at the top of your inventory.
+    •    New pets with the same stat and type compound into them quickly. Compounding needs the
+         same stat and type, and it raises compound level.
+
+The routine is to hatch in large batches (a Premium feature), compound the lower rarities into your
+keepers, and turn on Favourite Species protection before using Bulk Reforge. Reforging sacrifices three
+pets of the same rarity for one random pet, so protect what you want to keep first.
+
+I opened over 2,000 eggs in about 15 minutes on an alt this way. That's my own result, not a promise.
+
+         Zane: The Premium gate on batch hatching comes from the Hub's client comparison, not
+         from live testing. Confirm it before publishing.
+
+
+A simple early plan
+    1.   Hatch and equip whatever helps your build right now.
+    2.   Keep every pet with a useful Hatch Bonus, and only sell Commons.
+    3.   Decide your four long-term Legendaries, then start reforging and compounding the extras.
+    4.   Put affix work into those four only, and Compound them evenly.
+
+         Zane: A line on which Hatch Bonuses suit Attack, Pet and Retaliation builds would help
+         newcomers. I haven't assumed any.

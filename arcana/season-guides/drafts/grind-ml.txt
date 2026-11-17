@@ -1,0 +1,125 @@
+TITLE: Grinding Monster Level efficiently
+STATUS: UNPUBLISHED WORKING DRAFT. NOT GAMEPLAY VERIFIED.
+SOURCE: User-uploaded DOCX, November 16, 2026.
+FORMAT NOTE: This is a text extraction for continuity; source DOCX controls formatting.
+
+Grinding Monster Level efficiently
+By Zane · Draft for review
+
+If you're still one-shotting your target, keep pushing. Upgrades are for when the one-shots stop, not for
+when a forge slot looks neglected.
+
+Written from Seasons 1 and 2. I've played three characters, tried every class, and compared notes with
+friends and guildmates. This isn't a perfect progression formula, just what I've picked up along the way.
+Nothing is known about the next season until shortly before it starts, so if something major changes, this
+guide will be updated.
+
+        Zane: Polished from the published Grinding Monster Level Efficiently guide, with the four
+        small additions that were approved on October 30 kept in. I have no Season 1 data, so
+        check anything from then. Notes like this never get copied into the published guide.
+
+
+My approach
+Reach the next useful Monster Level milestone, upgrade the gear that actually improves my damage,
+then get back to pushing. I don't try to keep every forge slot equally upgraded.
+
+
+When to push and when to upgrade
+If I'm reliably one-shotting my target, I keep pushing ML. Unfinished upgrades can wait, even if I'm ML
+290 and half my gear is behind.
+
+I also watch the tougher blue and yellow monsters. One-shotting the normal ones isn't much of a buffer
+if the stronger variants are already slowing me down.
+
+If my one-shots start failing, I switch to my stronger damage setup. Still struggling? Then I farm materials
+for the upgrades that make the biggest difference. Sometimes lowering my fighting level briefly is the
+fastest way to get them.
+
+The aim is to spend as little time as possible backtracking for upgrades that don't change my kill speed.
+Before spending materials, I check [[tool:upgrade|Pathfinder's upgrade costs]] to see whether the
+upgrade is worth the detour.
+
+
+What the Material Exchange changes
+The Monster Material Exchange lets you trade five lower-biome monster materials for one selected
+higher-biome material. That makes materials you collected earlier useful later, so you don't always have
+to backtrack.
+
+I was already past ML 260 when it arrived. If it had been around from the start, I'd have saved more
+early materials instead of upgrading just because I could. That's a hypothetical, not something I tested
+on a fresh character.
+
+I still wouldn't convert or hoard everything blindly. Keep what you need to maintain one-shots, save the
+rest, and check the exchange cost before using it.
+
+
+Upgrade priorities
+These are where I'd normally start. Just try to become familiar with what base stat and affix pools
+certain items have. A common noob trap is thinking added damage on jewelry is weak. Added damage is
+a part of your base damage which is applied before the additive and multiplicative layers in the damage
+formula.
+
+
+Attack Damage, Harmony and Pet Damage
+    1.   Weapons
+    2.   Rings, amulet and belt
+    3.   Gloves and chest
+    4.   Torch and Sage Diadem
+    5.   Boots
+
+For gloves and chest, that's Berserker Grips for Attack Damage, Symbiotic Handgrips for Harmony, and
+Harmonic Cuirass for both. Pet Damage follows the same order. As you get further in, RNG matters more
+and more, and one excellent drop can change the whole setup.
+
+
+Retaliation Warrior
+    1.   Chest
+    2.   Base helm
+    3.   Gloves and boots
+    4.   Rings, belt and amulet
+    5.   Weapon and shield
+    6.   Torch
+
+The helm comes second for a reason. Eventually you can find a base helm with a good Drop Bonus, and
+for my setup the extra Defense and Retaliation damage can be worth more than the extra All Class Skills
+from Sage Diadem. That doesn't mean every base helm beats Sage, so compare what you actually gain
+before committing materials.
+
+
+Farming ML
+
+Pick the monster that keeps dying in one hit
+From Murky Depths onward, the weakest monster gives 10% less ML XP and the strongest gives 10%
+more than the normal monster.
+
+If I can consistently one-shot the +10% monster, that's my pick for pushing ML. If it takes two hits, the
+easier monster can give more XP per hour. I prioritise reliable one-shots over a bigger XP number on
+paper.
+
+For an unattended ML push, I want some damage to spare. If I'm barely one-shotting when I go to sleep,
+that pace probably won't hold as ML rises. For a rough plan, [[tool:mlxp|Pathfinder's ML XP calculator]]
+estimates how many kills my next milestone will take. It's a model, not exact server math.
+
+
+Frenzy isn't ML XP
+Frenzy's extra kills don't give Monster Level XP, even though they're useful for farming loot. Character
+EXP Gain is separate from ML XP too, so EXP bonuses aren't a shortcut for pushing ML.
+
+I keep a damage setup for pushing and a farming setup for drops. If the farming gear can't one-shot my
+target, I switch to the stronger setup. Still too slow? I farm materials for the upgrades that actually help.
+There's no reason to force a slower ML grind just to keep drop bonuses equipped.
+
+
+ML 290 to 300: the decision
+If I'm ML 290 and still one-shotting, I push toward ML 300 instead of stopping to upgrade every
+neglected piece. When I unlock the next biome, I test my damage again and upgrade what actually
+needs attention.
+
+That's the whole strategy: keep one-shotting, spend with a purpose, and don't let unfinished gear
+distract you from the next milestone.
+
+
+More in this series
+Starting a new season, Choosing a class, Pets, Runes and Gear.
+
+        Zane: Link those names to the other guides once they're in Arcana Next.
