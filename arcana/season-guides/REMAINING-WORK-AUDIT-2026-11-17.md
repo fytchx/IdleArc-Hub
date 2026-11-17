@@ -68,3 +68,17 @@
 ## Progress update — 2026-11-17
 
 On Arcana preview branch `preview/season-guidebook-2026-11-16`, latest checked commit `f491d6d972b7bdd9210966676058d4e07895b6ba`, the approved overview/structure and mobile editor changes are deployed to Test. The public overview was opened in a browser; source and mobile CI both pass. The public reader exposes only explicitly ready pages, while imported seed entries remain editor-only drafts. The Guidebook Admin manager, autosave/recovery, ordering/status/related controls, and export are implemented. The Google sign-in handoff was opened, but successful authentication and the user's actual Admin capability were not confirmed; authenticated mobile editing/save/reload/restore remains the next verification. PR #102 is still draft and unmerged. No live deployment or Fandom publication occurred.
+
+
+## Progress update — visual and class-page pilot (2026-11-17)
+
+On Arcana preview branch `preview/season-guidebook-2026-11-16`, commits `442d21a` and `57b7238` are on draft PR #102. The latest Test deployment for `57b7238` reports SUCCESS. The branch remains 19 commits ahead of main, 0 behind; no merge or Live release occurred.
+
+- Choosing a Class now has a short recommendation/compass, a direct route to the combined AD Rogue/Mage/Warrior guide, a general Harmony link, and a separate Player Guides link. Its revised copy removes cross-class setup instructions and describes a pivot without promising exact respec costs.
+- Added a separate main-Guidebook Harmony overview; it links to the current Handbook stance reference and stays distinct from the pending contributor-authored Harmony Rogue page.
+- Existing class and build emblems are used as guide markers on the class choice, AD guide, player-guide directory, and Retaliation guide. Text, tables, and build values remain editable and outside artwork.
+- The AD page remains one guide for Rogue, Mage and Warrior. The external Retaliation guide remains a separate credited page with a visual header. Archer, Druid, and Harmony Rogue remain their own pending contributor entries; no contributor copy was fabricated.
+- Seed refresh is conservative: only the exact untouched starter copies can take the revised title/answer/body. Those originals remain in source/history. Any user-edited copy is left as saved; user-selected ordering and related links are not migrated.
+- Source check passed on commit `442d21a`; the mobile smoke test could not launch Chromium in this local sandbox (socket permission denied). GitHub source CI passed for the branch; the GitHub mobile job is still running. No signed-in phone editor roundtrip has been observed in this session because this browser has no authenticated Arcana session.
+
+Next review: confirm the Test preview from the owner's signed-in session; check the revised class choice, Harmony overview, and guide icons; then continue with actual authored Retaliation revision and preserve contributor drafts as they arrive. PR #102 remains unmerged and Test-only.
