@@ -36,3 +36,9 @@ Collected -> structural edit -> evidence verification -> author approval -> site
 ## Gear expansion follow-up (November 16)
 
 See [author's detailed Gear notes](GEAR-AUTHOR-NOTES-2026-11-16.md). Pending verification: Torch offhand prerequisites; reforge Infernal eligibility and lowest-input-tier rule; Frenzy 15–20 target versus Oct 30 config base range; A6 100% Block threshold as an example, not a guarantee; 2H offhand vs set-bonus eligibility; app+browser session policy. Specific owner guidance is now preserved, but original imported draft was not overwritten.
+
+## Owner's approved structure revision — 2026-11-17 (supersedes earlier draft order)
+
+Read [DIRECTION-2026-11-17.md](DIRECTION-2026-11-17.md) before touching Arcana code. The main Guidebook needs a landing overview + Season 3 CTA, season transition and change caveat, distinct strategy vs Handbook/Fandom references, classes/builds incl. AD Rogue highlight, short items/pets/runes overview, ML vs Character XP & mistakes, deep Pets→Runes→Gear, **separate** Player Guides and a conclusion. Retaliation Warrior remains in Player Guides. New contributor: **Harmony Rogue**; Archer and Druid contributor pieces still pending. Author's AD Rogue/Mage/Warrior must become **one dedicated Player Guide**, not the old stand-alone `rogue-explore` Guidebook page.
+
+Editorial and UI fixes from [remaining work audit](REMAINING-WORK-AUDIT-2026-11-17.md) remain outstanding, especially Test-seed visibility, autosave, chapter manager and bylines. Do not erase or assume the preview has been migrated; it still runs the older five-chapter content. Verify S3 facts and conflicting reforge/Torch/pet/rune mechanics before publication.

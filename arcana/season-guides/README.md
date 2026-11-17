@@ -1,5 +1,7 @@
 # IdleArc seasonal guide collection (unpublished working material)
 
+> **CURRENT OWNER DIRECTION (2026-11-17):** Start with [Season 3 Player Guidebook approved structure](DIRECTION-2026-11-17.md) and [Work chat handoff](WORK-HANDOFF-2026-11-17.md). The historical reader journey below records the original import and is **superseded**: AD Rogue/Mage/Warrior is now **one separate Player Guide**; Retaliation stays Player Guides; Harmony Rogue, Archer and Druid are separate credited contributors. Main Guidebook begins with an overview + Season 3 entry CTA, follows the agreed reading sequence, and ends with a conclusion. Preserve drafts and historical records rather than rewriting their provenance.
+
 **Imported:** 2026-11-16. **Status:** 8 drafts received, all require editorial work and fresh-season verification. Nothing here is publication-ready, nor does a Hub edit deploy the Arcana site or edit Fandom.
 
 ## Reader journey
