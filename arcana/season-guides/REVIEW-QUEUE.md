@@ -32,3 +32,7 @@ None of these items is confirmed for the upcoming season merely by appearing in 
 ## Workflow
 
 Collected -> structural edit -> evidence verification -> author approval -> site integration in isolated preview -> published after explicit authorization. Preserve each original author’s voice and attribution; private reviewer notes stay private. No new-season specifics should be asserted until game data or firsthand testing confirms them.
+
+## Gear expansion follow-up (November 16)
+
+See [author's detailed Gear notes](GEAR-AUTHOR-NOTES-2026-11-16.md). Pending verification: Torch offhand prerequisites; reforge Infernal eligibility and lowest-input-tier rule; Frenzy 15–20 target versus Oct 30 config base range; A6 100% Block threshold as an example, not a guarantee; 2H offhand vs set-bonus eligibility; app+browser session policy. Specific owner guidance is now preserved, but original imported draft was not overwritten.

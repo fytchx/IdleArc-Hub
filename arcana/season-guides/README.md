@@ -26,3 +26,7 @@ Each page should answer one question well. Use just a few **contextual** links t
 All 8 files under `drafts/` are text extractions of uploaded Word drafts, not replacements for the original DOCX files. They include private author/editor notes and unconfirmed claims, which must be removed or resolved before publishing. Preserve original files in the November 16 guide archive attached to the ChatGPT conversation. Verify against current game behavior, config, source records and the author's testimony before promoting mechanics to facts. No automatic deployment, Fandom edit or public publication is authorized.
 
 See [editorial navigation](EDITORIAL-MAP.md) and [unfinished work](REVIEW-QUEUE.md).
+
+## Gear contributor update, November 16
+
+[Author's firsthand Gear review and mechanical cross-checks](GEAR-AUTHOR-NOTES-2026-11-16.md) include the retaliation base-Defense trap, selective slot upgrades, 2H offhand caveats, reforge and rare-material economy, Frenzy/Catalyst concentration, and Session Stats. Original imported Gear text remains unchanged.
