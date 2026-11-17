@@ -63,3 +63,8 @@
 5. **Mobile review and owner approval**: read it all on the phone, verify editing and version history, then decide exactly what to publish and when.
 
 **Open blockers:** Test-only Admin rule deployed but user's actual authenticated session not observed; Archer/Druid missing; unresolved conflicting mechanics; previews currently served publicly; hands-on authenticated editing not tested.
+
+
+## Progress update — 2026-11-17
+
+On Arcana preview branch `preview/season-guidebook-2026-11-16`, commit `ffdf7b16e3651fc016ff5ca5c55f188ec980fb94`, the approved chapter order and landing overview are present in the reader/seed. The server initializes imported seed entries as drafts and returns `editorDrafts` only to accounts with Handbook edit permission; public readers receive only explicitly ready pages. Added a **Guidebook** tab to Arcana Admin for accounts with Handbook edit access, routing to the existing manager with per-chapter Add page and editor controls. This source change has not been runtime/mobile tested here; preview deployment and the user's actual signed-in editor access remain unverified. PR #102 remains draft and unmerged.
