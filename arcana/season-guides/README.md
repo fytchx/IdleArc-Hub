@@ -30,3 +30,16 @@ See [editorial navigation](EDITORIAL-MAP.md) and [unfinished work](REVIEW-QUEUE.
 ## Gear contributor update, November 16
 
 [Author's firsthand Gear review and mechanical cross-checks](GEAR-AUTHOR-NOTES-2026-11-16.md) include the retaliation base-Defense trap, selective slot upgrades, 2H offhand caveats, reforge and rare-material economy, Frenzy/Catalyst concentration, and Session Stats. Original imported Gear text remains unchanged.
+
+## Arcana Test Guidebook preview, 2026-11-16
+
+**Owner approved first step:** Assemble a five-chapter, Handbook-style Player Guidebook for private editorial review on the isolated Arcana Test service. No production merge, Fandom publication or live deployment was authorized.
+
+- **Source branch:** `fytchx/Arcana` `preview/season-guidebook-2026-11-16`, created from most recent `main` `2343c8a5cf8e5abe48d444c7bccb7a42d9c0db64` (includes PR #101 player guide editor toolbar). Git compare confirmed 0 behind main, 5 ahead at deployment.
+- **Draft PR:** https://github.com/fytchx/Arcana/pull/102 — **DO NOT MERGE** pending author review.
+- **Preview:** https://arcana-preview-app-preview.up.railway.app/next#/guidebook — separate Railway `Arcana Preview / Arcana-Test` project and isolated /data volume.
+- **Deployment:** Railway `67d6d71d-2213-4547-9a7a-3a2a43841fdf` succeeded for commit `270cbff6ccf1b5db1595c17d0befa161d2ae9d37`. GitHub Actions source and mobile checks passed. Individual Guidebook browser/mobile editing roundtrip has not been independently visually verified.
+- **Content:** Seven imported/rewritten working pages (Getting Started, Choosing Class, ML Progression, Gear, Runes, Pets, Rogue), contributor placeholders for Archer/Druid and link out to the existing published Retaliation guide; five chapter groupings. Original word docs and imported texts preserved.
+- **Editorial principles:** (1) *Prepare and think ahead from day one:* pick a direction but let RNG and valuable drops influence the eventual path; avoid impulsive salvage or reforging, protect potentially valuable items, runes and pets until their usefulness is understood. (2) *Never stop pushing Monster Level:* backtrack, upgrade or spend only when the expected gain merits the delay; maintain efficient one-shotting. Reinforce through distinct concrete decisions in each chapter, not repeated paragraphs.
+- **Workflow:** The Guidebook has its own `/api/guidebook` and `/api/admin/guidebook` backend and isolated `/data/guidebook/pages.json` on Arcana Test. It reuses the existing Handbook editor permissions and Markdown renderer. Do not place strategy drafts in the canonical Handbook or community guide feed. Editorial work happens on Arcana Test only.
+- **Next review:** verify unconfirmed new-season mechanics, old vs proposed content overlap, Handbook/Fandom canonical links, contributor bylines, guidebook reader and editor persistence on mobile, then owner approval before any production publication.
