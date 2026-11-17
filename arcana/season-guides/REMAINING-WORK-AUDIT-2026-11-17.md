@@ -8,11 +8,11 @@
 
 ## P0: Fix before serious writing on phone
 - [ ] **Verify account capabilities on a real login.** Preview-only Google Admin mapping was deployed, but user's actual refreshed `/api/account/me` capability has not been observed.
-- [ ] **Fix draft visibility and publication semantics.** All nine `SEED` pages are loaded into `published` entries by default, and `/api/guidebook` publicly serves them on Arcana Test. Seven say Working draft; two are contributor placeholders. The copy calls this a private editorial project but Test public pages are not access-restricted. Separate editor-only drafts and reader-approved pages; do not treat a preview button as production publication authorization.
-- [ ] **Autosave / unsaved edits.** `next/guidebook-editor.js` has explicit save actions but no local autosave, unsaved-changes guard, or recovery. Add mobile-safe persistence, leave confirmation, reliable save error feedback, and a backup/export option.
-- [ ] **Finish the editor manager.** `adminGuidebookTab()` exists but is not imported into `next/admin.js` / `next/app.js`. No visible Add page action in chapter reader, even though a manual `#/guidebook/new/<chapter>` route exists. Add list of drafts/review/ready/hidden, new page, and edit links.
-- [ ] **Expose editable structure.** There are no editor controls to change `order`, `related`, `status` after import. Add chapter/page ordering, related reading, editorial state, and hide empty sections on reader view.
-- [ ] **Actual editor roundtrip tests.** Prior phone-sized Playwright verified Guidebook home/Gear deep links and mocked logout. Test authenticated editor open → type → autosave → reload → publish-to-Test → linked reading → discard/restore, including mobile tables and concurrency conflicts.
+- [x] **Draft visibility and publication semantics implemented.** Seed pages initialize as drafts; the reader API exposes only `ready` pages, and editor-only drafts are returned only to accounts with Handbook edit permission. The public Test overview hides empty draft chapters. Keep publication separate from editor preview.
+- [x] **Autosave / unsaved-edit protections implemented.** The editor autosaves valid drafts, keeps local recovery for incomplete/failed saves, warns before leaving unsaved edits, and has an export/backup action. [ ] Verify the end-to-end save/reload/recovery flow on a signed-in phone-sized session.
+- [x] **Admin manager implemented.** A Guidebook tab is available in Admin for accounts with Handbook edit permission, with chapter grouping and Add page/edit actions. [ ] Confirm the owner's signed-in Test account sees the tab.
+- [x] **Editable structure implemented.** The editor exposes page order, chapter, status, and related-page controls; empty draft chapters stay hidden from readers.
+- [ ] **Actual authenticated editor roundtrip remains.** Latest source and mobile CI pass, and the public overview has been browser-verified. Test signed-in editor open → type → autosave → reload → Test preview → linked reading → discard/restore, including mobile tables and concurrency conflicts.
 
 ## P1: Content architecture and author reviews
 - [ ] Keep Handbook as mechanics, Fandom as reference, Guidebook as bylined player strategy, and Arcana tools as calculators/planners.
@@ -49,7 +49,7 @@
 - [ ] Make Guidebook discoverable from appropriate Search/Directory/Handbook/Journal references and contextual cards, without making it dominate navigation.
 
 ## P2: Quality and release
-- [ ] Fix `loadGuidebook()` API-failure loop: current catch resets `loadState='idle'` and synchronously rerenders, prompting another request on the next render.
+- [x] Fixed the `loadGuidebook()` API-failure loop; failures now render a stable error state instead of retrying on each render.
 - [ ] Evaluate mobile reading density, table folding, toolbar usability, accessibility, long-content scroll, draft conflicts and update handling on modest Android.
 - [ ] Add editor review/approval tracking, revision history controls, contributor credit and backup/export of isolated `/data/guidebook/pages.json`; protect seeded defaults against inadvertent overwritten editorial changes.
 - [ ] Decide translation strategy *after* English is approved; Guidebook currently uses English-only reader copy even though the main site has localized interface/Handbook.
@@ -67,4 +67,4 @@
 
 ## Progress update — 2026-11-17
 
-On Arcana preview branch `preview/season-guidebook-2026-11-16`, commit `ffdf7b16e3651fc016ff5ca5c55f188ec980fb94`, the approved chapter order and landing overview are present in the reader/seed. The server initializes imported seed entries as drafts and returns `editorDrafts` only to accounts with Handbook edit permission; public readers receive only explicitly ready pages. Added a **Guidebook** tab to Arcana Admin for accounts with Handbook edit access, routing to the existing manager with per-chapter Add page and editor controls. This source change has not been runtime/mobile tested here; preview deployment and the user's actual signed-in editor access remain unverified. PR #102 remains draft and unmerged.
+On Arcana preview branch `preview/season-guidebook-2026-11-16`, latest checked commit `f491d6d972b7bdd9210966676058d4e07895b6ba`, the approved overview/structure and mobile editor changes are deployed to Test. The public overview was opened in a browser; source and mobile CI both pass. The public reader exposes only explicitly ready pages, while imported seed entries remain editor-only drafts. The Guidebook Admin manager, autosave/recovery, ordering/status/related controls, and export are implemented. The Google sign-in handoff was opened, but successful authentication and the user's actual Admin capability were not confirmed; authenticated mobile editing/save/reload/restore remains the next verification. PR #102 is still draft and unmerged. No live deployment or Fandom publication occurred.
