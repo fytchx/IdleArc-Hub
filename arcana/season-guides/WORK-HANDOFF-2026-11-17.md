@@ -1,8 +1,12 @@
 # Work chat handoff — Season 3 Player Guidebook
-**Date: 2026-11-17.** [Full owner-approved direction](DIRECTION-2026-11-17.md) and [remaining-work audit](REMAINING-WORK-AUDIT-2026-11-17.md).
+**Updated: 2026-11-17.** [Full owner-approved direction](DIRECTION-2026-11-17.md) and [remaining-work audit](REMAINING-WORK-AUDIT-2026-11-17.md).
 
-## Immediate instruction
-The current Arcana implementation is on `preview/season-guidebook-2026-11-16`, draft PR #102. The approved structure and reader overview are implemented; the mobile workspace changes and Admin Guidebook manager are on the branch. Latest checked commit: `f491d6d972b7bdd9210966676058d4e07895b6ba`. The preview deployment succeeded and source/mobile CI pass. The public overview was verified in a browser. The authenticated editor session and save/reload roundtrip remain unverified because the Google sign-in handoff was not confirmed. Continue from this state; do not reintroduce the old five-chapter structure.
+## Current release status
+The Season 3 Playbook is **LIVE** on Arcana Next. PR [#103](https://github.com/fytchx/Arcana/pull/103) was merged from `feature/season-3-playbook-live-2026-11-17`; production commit `9441fc33fe96ac12f08a6c209cad48124e1d26a8` deployed successfully as Railway deployment `c2ceaea8-77cd-4cb9-8b07-659bc6e444da`. Source and mobile checks passed, and `scripts/verify-release.mjs` verified `/health`, assets, and public Wiki at the exact production SHA. Owner asked to make the Playbook available so contributors can be sent to Arcana and plans to finish writing there.
+
+Test and Live `/data` volumes are isolated. Test-only editor changes are preserved on Test and were not copied; Live starts from the committed Playbook seed. The Test service and its saved drafts remain intact as a backup. Never read or write Railway `/data` directly.
+
+The previous Test work remains on `preview/season-guidebook-2026-11-16` (PR #102). For future code changes, start a fresh branch from current `main`; do not merge the preview branch wholesale. Continue from the live Playbook structure and do not reintroduce the old five-chapter design.
 
 ## Locked decisions
 - First view: short Guidebook **overview + directions**, then prominent “If you're interested in learning how you can start Season 3 like a pro would, start here:” link.
