@@ -82,3 +82,29 @@ On Arcana preview branch `preview/season-guidebook-2026-11-16`, commits `442d21a
 - GitHub source CI passed on the latest branch commit `57b7238`; the Guidebook/mobile smoke step passed on retry. The separate `next_mobile_locales.py` account-signout check failed twice waiting for the profile logout control, before it reached its Guidebook checks. It covers the existing profile route rather than Guidebook pages; treat it as an unresolved separate regression/check failure. Local Chromium could not launch in this sandbox (socket permission denied). No signed-in phone editor roundtrip has been observed in this session because this browser has no authenticated Arcana session.
 
 Next review: confirm the Test preview from the owner's signed-in session; check the revised class choice, Harmony overview, and guide icons; then continue with actual authored Retaliation revision and preserve contributor drafts as they arrive. PR #102 remains unmerged and Test-only.
+
+
+## Owner backup audit — 2026-11-17
+
+Audited the owner-supplied `arcana-guidebook-backup.json` (revision 137, 13 page records) against Arcana Test branch `preview/season-guidebook-2026-11-16` at `d09e392` and current `main` `2343c8a`. PR #102 remains draft/open; the preview branch is 27 commits ahead, 0 behind. No Guidebook data volume or article content was changed during the audit.
+
+### Confirmed structure and navigation defects
+- The saved set has 10 pages in review and three contributor placeholders (Archer, Druid, Harmony Rogue); it has no Endgame article. The Endgame chapter exists in the source but has no page, so the overview does not expose it.
+- The landing-page helper filters out both `systems-overview` and `grind-ml`; `grind-ml` is tagged `progression`, but no Progression chapter exists. As written, Systems & Progression is missing from the overview/normal chapter route despite being requested in the reading order.
+- The Player Guides landing group can link Guidebook page records, but the dedicated Player Guides chapter renders the curated community-post list plus the static Retaliation link and Harmony overview; it omits local Guidebook guide records such as the combined AD draft and contributor placeholders. The current AD entry also uses a custom `hbText` article view rather than the same community guide renderer the owner requested.
+- Harmony overview links to `#/handbook/stances`, but the current Handbook source has no `stances` page or chapter ID. Verify the intended actual target (the build-types/classes reference) before restoring that link.
+
+### Content review notes
+- `rogue-explore` is in the Player Guides chapter, but remains titled “Consider Rogue” and includes a mixed Rogue-only setup, partial Mage/Archer/Druid notes, a Retaliation duplicate, empty “Setting up Rogue” / “Endgame” headings and orphan link text. Reframe as one AD Rogue/Mage/Warrior article; preserve displaced prose in source/history and keep Retaliation in its separate bylined article.
+- The transition, systems and conclusion bodies explicitly narrate the strategy/reference distinction; later owner direction requests that distinction through the page design and contextual links, without reader-facing repetition. Deep-dive drafts repeat “written from Seasons 1 and 2 / nothing known about next season” wording. Use one compact season update cue and remove internal review labels from reader-facing copy.
+- The transition draft contains many S2-specific carryover, Arc Pass, unlock, Premium, pet-sale and Raeik claims. Retain only after current S3 verification. The Pets draft needs a scoped 1.3.15 batch-hatching/Bulk Reforge update; the Hub's APK comparison is client evidence only and does not confirm server-side rules.
+- Gear claims still have the recorded unresolved Torch prerequisite, Infernal reforge rule, Frenzy-roll range, 2H offhand/set threshold, and A6 block caveats. Rune drafts need a single consistent keep-small-rune rule and more usable build-specific examples without implying every Pet Damage build should hoard nearly every rune.
+- The linked Retaliation article remains the main-branch guide last marked 2026-11-02 / game 1.3.13, about 2,473 words, with a dated personal stat snapshot, a public “Still unconfirmed” section and “Coming next: Convergence.” It needs its requested revamp and current-season review; the Guidebook backup does not include that separate community guide record.
+
+### Recommended next work
+1. Fix the two route/collection gaps and add an Endgame page entry so the overview lists every approved path.
+2. Put systems and ML progression on the one compact page the owner requested; keep the core playbook focused on the short class chooser and high-level route.
+3. Decide the AD guide's storage/rendering path so it is a true credited Player Guide using the community guide format and can be curated through Admin's Player Guides feature manager.
+4. Draft the AD guide from existing owner text and verified class skills. Defer S3-specific assertions until current sources are checked; do not fabricate contributor pages.
+
+The owner confirmed the Test editor is useful and supplied revision 137 as the current content reference. This audit is advisory; no site, live, or Fandom changes were made.
