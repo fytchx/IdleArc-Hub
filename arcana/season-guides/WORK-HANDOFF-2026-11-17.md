@@ -35,3 +35,10 @@ The **Choosing a Class** page stays, but should be concise: no setup tutorials f
 ## Progress update — class symbols and owner edits (2026-11-17)
 
 Arcana Test branch `preview/season-guidebook-2026-11-16` now uses the owner-supplied class symbol SVGs for Playbook class markers instead of the older `idlearc-refined` emblems. Test deployment `d09e392` succeeded. This changes only icon references and adds the five class SVGs; Guidebook page data was not overwritten. The owner supplied a Guidebook backup at revision 137 with 13 page entries; keep it as a reference/restore point, and do not import over the live Test data unless requested. No main merge or live deploy.
+
+
+## Retaliation guide expansion — 2026-11-17
+
+The owner approved a full refresh of the existing Retaliation Warrior Player Guide, covering an early-season start, when and how to transition, the endgame build and a practical endgame loop. Arcana Test branch `preview/season-guidebook-2026-11-16` now contains the rewritten article at `next/guides-content.js`; the complete previous copy, metadata and build share code are preserved in `docs/RETALIATION-WARRIOR-ORIGINAL-2026-11-17.md`. The article labels the ML 314 / Level 404 character example as historical and avoids presenting old formula/roll values as current Season 3 mechanics. A current Test deploy is in progress for commit `0c258520a254260f7db45954428ee598065efd1a`; no merge or Live deploy was made.
+
+Owner review still needed before treating the guide as current: verify the transition threshold/decision method, current Retaliation and pet behavior, skill caps, item/Forge requirements, and any current character snapshot the owner wants shown. Keep unresolved claims aligned with `REVIEW-QUEUE.md` and the gear author notes.
