@@ -68,3 +68,12 @@ The owner requested the Playbook code on Live after the current Test updates so 
 The exact Test page was visually checked after the code deployment. The source CI job passes. Mobile CI is being rerun after repairing two stale assertions (the removed overview callout card and the old Retaliation opening). Local browser smoke could not launch Chromium due the sandbox socket restriction. Current branch comparison: 42 commits ahead of `main`, 0 behind; do not merge while the mobile workflow is still running.
 
 **Data continuity:** Railway Test has an isolated volume and Live has a separate volume. A code merge does not copy page edits saved only in Test's `/data`; they remain safely on Test, and Live will initialize from the committed Guidebook seed. The owner plans to finish writing on Live after this release. Do not manipulate either Railway volume directly.
+
+
+## 2026-11-18 follow-up: editable Player Guides
+
+Zane clarified that the Attack Damage guide is one player-written Rogue/Mage/Warrior article, and the Retaliation Warrior article should be a separate account-owned guide. Both should be independent of the Season 3 Playbook. The former repo-seeded guides were not manageable through Player Guides because they were hard-coded in Arcana Next.
+
+Arcana PR #108 (branch `fix/editable-guides-and-handbook-2026-11-18`, commit `88fec12d05f50f6a79768eff861ec2dd615bc564`) proposes to remove those hard-coded cards from guide listings/home features, preserve the drafts as owner-only import material, update the AD article to the owner's supplied copy, and add import, author edit, reversible remove/restore, and a “My Player Guides” view. PR is open; it has not been merged or deployed. Once approved and deployed, the owner must sign in and use “Import my two guides” to create account-owned copies, then feature whichever guides should appear on Home.
+
+The Handbook editor remains separate. Its server routes require the `handbook:edit` capability; owner Creator identity should have it. The available browser session was signed out, so the owner's live Handbook permission state was not verified in this session. Do not change roles or publish anything without checking account access.
