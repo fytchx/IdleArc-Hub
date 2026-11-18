@@ -30,3 +30,8 @@ The current Arcana implementation is on `preview/season-guidebook-2026-11-16`, d
 ## Owner refinement — next editorial pass (2026-11-17)
 
 The **Choosing a Class** page stays, but should be concise: no setup tutorials for other classes. Use it to lead naturally to the separate Player Guides, recommend Rogue as the starting route within the combined Attack Damage guide, and say a first choice is not a permanent commitment. Confirm current switching/respec details from Hub sources before writing exact claims. Add a distinct **Harmony in General** page to the main Guidebook, separate from the Harmony Rogue contributor guide. Player Guides: combined AD Rogue/Mage/Warrior (Zane), revamped Retaliation Warrior (Zane), plus individual contributor pages for Druid, Archer and Harmony Rogue. Do not fabricate missing contributors' drafts. Graphics should be durable and support scanning: class/build emblems, stable item-slot/skill icons and summary cards; keep changeable numbers in text/tables. Next: clean Choosing a Class, separate guides, add Harmony overview, then establish one visual template.
+
+
+## Progress update — class symbols and owner edits (2026-11-17)
+
+Arcana Test branch `preview/season-guidebook-2026-11-16` now uses the owner-supplied class symbol SVGs for Playbook class markers instead of the older `idlearc-refined` emblems. Test deployment `d09e392` succeeded. This changes only icon references and adds the five class SVGs; Guidebook page data was not overwritten. The owner supplied a Guidebook backup at revision 137 with 13 page entries; keep it as a reference/restore point, and do not import over the live Test data unless requested. No main merge or live deploy.
