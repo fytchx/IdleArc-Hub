@@ -1,19 +1,23 @@
 # IdleArc Live Config Digest
-Server config `2026-10-30-007`, pulled from `idlearc.com/api/config/game` on 2026-11-02. This is **live server config**, the best source we have. It gives values, not the full combat code, so how some numbers combine is still open. Where a field's meaning is a guess, it says so.
+Server config `2026-11-13-009`, pulled from `idlearc.com/api/config/game` on 2026-11-20. This is **live server config**, the best source we have. It gives values, not the full combat code, so how some numbers combine is still open. Where a field's meaning is a guess, it says so.
 
-Feature flags: chat, realms, tower, offsum, awaken, runewords, forge, affixcap, gems, gempresets, gembulk, charslots, review, retaliation, raids, raidchat, raidquick, raidform, chestbuff, chestrunes, chestrework, convergence, season_pass, spgift, pass-arc_pass_s2, posprog, dkinds, imghints, cardpet, rfb-aaf258d1, hatchcmp, petautoreroll, raeik, halloween, evtheme-546d1c6a, petcostumes
+Feature flags: chat, realms, tower, offsum, awaken, runewords, forge, affixcap, gems, gempresets, gembulk, charslots, review, retaliation, raids, raidchat, raidquick, raidform, chestbuff, chestrunes, chestrework, convergence, season_pass, spgift, pass-arc_pass_s2, posprog, dkinds, imghints, cardpet, rfb-aaf258d1, hatchcmp, petautoreroll, raeik, halloween, evtheme-546d1c6a, petcostumes, petbulkreforge, petbatchhatch-100-10
 
 ## Changed since the Hub snapshots (Sept 30 to Oct 28)
 - Affix **of Fortification**: 3-10 → 3-11
 - Affix **of the Bulwark**: 10-30 → 8-23
 - Affix **of the Fortress**: 3-8 → 2-6
+- Archer **Archery** description: "Increased attack damage (5% per skill level)" → "Increased attack damage (8% per skill level)"
 - Archer **Hunter's Mark** description: "Deal bonus damage to enemies below 50% HP (3% per skill level) and increased boss damage (5% per skill level)" → "Deal bonus damage to enemies below 50% HP (3% per skill level) and increased boss damage (5% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus damage applies for the whole fight (up to 30%)"
 - Mage **Magic blast** description: "Each attack has a 50% chance to deal an extra 3% damage per skill level" → "Each attack has a 50% chance to deal an extra 4% damage per skill level"
 - Mage **Arcane Surge** description: "Increased double damage chance (2% per skill level)" → "Increased double damage chance (2% per skill level). You also kill non-boss enemies instantly once they reach a certain health percentage (1% Max HP per skill level, up to 10%)"
-- Rogue **First Strike** description: "Deal bonus damage to enemies above 50% HP (4% per skill level)" → "Deal bonus damage to enemies above 50% HP (4% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus applies for the whole fight (up to 50%)"
+- Mage **Unstable Energy** description: "Increases Magic Blast's trigger chance (5% per skill level)" → "Increases Magic Blast's trigger chance (5% per skill level) and Magic Blast's damage (2% per skill level)"
+- Rogue **First Strike** description: "Deal bonus damage to enemies above 50% HP (4% per skill level)" → "Deal bonus damage to enemies above 50% HP (4% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus applies for the whole fight. Up to 30% in boss fights, up to 75% elsewhere"
 - Druid **Thick Pelt** description: "Increased max health (5% per skill level) and life on kill (8 HP per skill level)" → "Increased max health (7% per skill level) and life on kill (8 HP per skill level)"
+- Druid **One Soul** description: "Increased pet damage (5% per skill level)" → "Increased pet damage (6% per skill level)"
 - pet_compound.class_pet_wildcard_points: null → 16
 - pet_compound.hatch_compound: null → {"enabled":true}
+- Passive tree rows changed
 - Unchanged: pet hatch bonuses, pet affixes, pet evolve, all 24 runewords, passive tree, other affixes, all T6 item ranges.
 
 ## Combat core
@@ -42,17 +46,20 @@ Reading (interpretation, not confirmed): ratio starts 1.5 and drops 0.02 per ste
 - perfect_shot_chance: cap 80 percent (skill 30×5)
 - trap_damage: cap 35 percent (skill 2×1.5, skill 32×1)
 - hunters_instinct_chance: cap 15 percent (skill 33×1)
-- alpha_strike_chance: cap 60 percent (skill 36×3, skill 75×3)
+- alpha_strike_chance: cap 75 percent (skill 36×3)
 - magic_blast_chance: cap 100 percent, base 50 (skill 38×5)
 - arcane_cascade_chance: cap 100 percent (skill 39×8)
 - pyroclasm_damage: cap 100 percent (skill 42×5)
 - arcane_surge_execute_threshold: cap 10 percent (skill 16×1)
+- first_strike_damage: cap 75 percent (skill 57×4)
+- first_strike_boss_damage: cap 30 percent (skill 57×4)
 - shadow_echo_chance: cap 100 percent (skill 63×5, skill 65×2)
 - shadow_echo_damage: cap 80 percent, base 40 (skill 65×2)
 - umbral_cascade_chance: cap 75 percent (skill 66×4)
 - lucky_hands_duplicate: cap 15 percent (skill 69×2)
 - lucky_tier: cap 20 percent (skill 71×2)
 - attack_pet_conversion: cap 75 percent (skill 85×3, skill 87×4)
+- tail_slap_chance: cap 60 percent (skill 75×3)
 - wild_attunement_amp: cap 25 percent (skill 89×3)
 - pet_egg_drop: cap 15 percent (skill 80×1, skill 34×1)
 - deep_roots_pet_xp: cap 15 percent (skill 84×1)
@@ -90,7 +97,7 @@ Reading (interpretation, not confirmed): ratio starts 1.5 and drops 0.02 per ste
 - **tier_upgrade_failure**: `{"1":0,"2":0.1,"3":0.2,"4":0.35,"5":0.5}`
 - **affix_tier_multipliers**: `{"1":1,"2":1.2,"3":1.4,"4":1.7,"5":2,"6":2.5}`
 - **affix_enhancement_scaling**: `0.03`
-- **awaken**: `{"multiplier_per_level":0.12,"max_level":null,"affix_boost_per_awaken":0.1,"cap_base_expansion":0.2,"cap_level_expansion":0.2,"frozen_cap_stats":["damage_reduction"],"flat_cap_growth_stats":{"bloodthirst_percent":1},"enhancement_softcap_start":90,"enhancement_softcap_rate":0.5,"level_upgrade":{"gold_base_factor":10,"gold_multiplier_per_awaken":2.5,"fragment_multiplier_per_awaken":1.5,"fragment_multiplier_reduced_per_awaken":1.25,"fragment_multiplier_reduced_from_awaken":5,"extra_material_per_level":{"1":[{"slug":"abyssal-ember","quantity":1}],"3":[{"slug":"abyssal-ember","quantity":2}],"5":[{"slug":"abyssal-ember","quantity":2},{"slug":"eternal-sigil","quantity":1}],"10":[{"slug":"abyssal-ember","quantity":3},{"slug":"eternal-sigil","quantity":2}]}},"randomize_cost":[{"slug":"shifting-stone","quantity":25},{"slug":"chaos-stone","quantity":25},{"slug":"anchor-stone","quantity":25},{"slug":"prism-stone","quantity":25},{"slug":"abyssal-ember","quantity":5},{"slug":"eternal-sigil","quantity":5},{"slug":"primeval-core","quantity":5}],"awaken_transition":{"gold_cost_base":50000000,"gold_growth":2,"material_costs_per_level":{"1":[{"slug":"eternal-sigil","quantity":3},{"slug":"primeval-core","quantity":1},{"slug":"warlord-totem","quantity":8}],"2":[{"slug":"eternal-sigil","quantity":4},{"slug":"primeval-core","quantity":1},{"slug":"stormglass-shard","quantity":8}],"3":[{"slug":"eternal-sigil","quantity":5},{"slug":"primeval-core","quantity":2},{"slug":"hydra-heart","quantity":10}],"4":[{"slug":"eternal-sigil","quantity":5},{"slug":"primeval-core","quantity":2},{"slug":"elder-dragon-fang","quantity":10}],"5":[{"slug":"primeval-core","quantity":4},{"slug":"behemoth-eye","quantity":12}],"7":[{"slug":"primeval-core","quantity":6},{"slug":"tyrants-crown","quantity":12}],"10":[{"slug":"primeval-core","quantity":8},{"slug":"tyrants-crown","quantity":20}]},"failure_chance":0}}`
+- **awaken**: `{"multiplier_per_level":0.12,"max_level":null,"affix_boost_per_awaken":0.1,"cap_base_expansion":0.2,"cap_level_expansion":0.2,"frozen_cap_stats":["damage_reduction"],"flat_cap_growth_stats":{"bloodthirst_percent":2},"stat_growth_per_level":{"affixes":{"life_on_hit":0.25,"life_on_kill":0.75},"implicits":{"life_on_hit":0.25,"life_on_kill":2.5,"vest_life_on_hit":0.25}},"enhancement_softcap_start":90,"enhancement_softcap_rate":0.5,"level_upgrade":{"gold_base_factor":10,"gold_multiplier_per_awaken":2.5,"fragment_multiplier_per_awaken":1.5,"fragment_multiplier_reduced_per_awaken":1.25,"fragment_multiplier_reduced_from_awaken":5,"extra_material_per_level":{"1":[{"slug":"abyssal-ember","quantity":1}],"3":[{"slug":"abyssal-ember","quantity":2}],"5":[{"slug":"abyssal-ember","quantity":2},{"slug":"eternal-sigil","quantity":1}],"10":[{"slug":"abyssal-ember","quantity":3},{"slug":"eternal-sigil","quantity":2}]}},"randomize_cost":[{"slug":"shifting-stone","quantity":25},{"slug":"chaos-stone","quantity":25},{"slug":"anchor-stone","quantity":25},{"slug":"prism-stone","quantity":25},{"slug":"abyssal-ember","quantity":5},{"slug":"eternal-sigil","quantity":5},{"slug":"primeval-core","quantity":5}],"awaken_transition":{"gold_cost_base":50000000,"gold_growth":2,"material_costs_per_level":{"1":[{"slug":"eternal-sigil","quantity":3},{"slug":"primeval-core","quantity":1},{"slug":"warlord-totem","quantity":8}],"2":[{"slug":"eternal-sigil","quantity":4},{"slug":"primeval-core","quantity":1},{"slug":"stormglass-shard","quantity":8}],"3":[{"slug":"eternal-sigil","quantity":5},{"slug":"primeval-core","quantity":2},{"slug":"hydra-heart","quantity":10}],"4":[{"slug":"eternal-sigil","quantity":5},{"slug":"primeval-core","quantity":2},{"slug":"elder-dragon-fang","quantity":10}],"5":[{"slug":"primeval-core","quantity":4},{"slug":"behemoth-eye","quantity":12}],"7":[{"slug":"primeval-core","quantity":6},{"slug":"tyrants-crown","quantity":12}],"10":[{"slug":"primeval-core","quantity":8},{"slug":"tyrants-crown","quantity":20}]},"failure_chance":0}}`
 - **implicit_growth**: `{"helm_all_skills":{"phases":[{"from_awaken":1,"bonus":1,"every":2},{"from_awaken":7,"bonus":4,"every":10}]}}`
 - **pet_mastery_post_100**: `{"ruby_formula":{"base_rate":3,"hundreds_growth":0.75},"material_costs":{"100":[{"slug":"abyssal-ember","quantity":1}],"130":[{"slug":"abyssal-ember","quantity":2},{"slug":"eternal-sigil","quantity":1}],"160":[{"slug":"eternal-sigil","quantity":2},{"slug":"primeval-core","quantity":1}],"200":[{"slug":"eternal-sigil","quantity":3},{"slug":"primeval-core","quantity":2}]},"max_level":null}`
 - **gilded_drops**: `{"enabled":true,"chance":3,"lucky_scale":50,"lucky_min_level":260,"min_item_tier":1,"max_bonus_tier":9,"boost_weights":{"1":82,"2":15,"3":3},"overflow_high_roll":{"1":0.6,"2":0.8,"3":0.95},"labels":{"1":"Gilded","2":"Radiant","3":"Mythic"}}`
@@ -139,8 +146,8 @@ Reading (interpretation, not confirmed): ratio starts 1.5 and drops 0.02 per ste
 - Armored (defense_percent, defensive, from tier 2): t2 2-4, t3 4-7, t4 7-12, t5 12-18, t6 18-26, t7 26-35, t8 35-45, t9 45-60
 - Resilient (damage_reduction, defensive, from tier 3): t3 0.5-1, t4 1-2, t5 2-4, t6 4-6, t7 6-8, t8 8-11, t9 11-15
 - Evasive (dodge_chance, defensive, from tier 4): t4 1-2, t5 2-4, t6 4-6, t7 6-8, t8 8-11, t9 11-15
-- Vampiric (life_on_hit, sustain, from tier 2): t2 1-1, t3 2-2, t4 3-4, t5 5-7, t6 8-11, t7 11-15, t8 15-21, t9 22-30
-- Draining (life_on_kill, sustain, from tier 2): t2 3-6, t3 7-14, t4 15-25, t5 26-40, t6 40-60, t7 60-90, t8 90-134, t9 134-200
+- Vampiric (life_on_hit, sustain, from tier 2): t2 1-1, t3 2-2, t4 3-4, t5 5-7, t6 8-20, t7 20-40, t8 40-70, t9 70-110
+- Draining (life_on_kill, sustain, from tier 2): t2 3-6, t3 7-14, t4 15-25, t5 26-40, t6 60-180, t7 180-480, t8 480-1050, t9 1050-2100
 - Bloodthirsty (bloodthirst_percent, sustain, from tier 5): t5 5-10, t6 11-15, t7 16-18, t8 19-21, t9 22-25
 - Prosperous (gold_gain, farming, from tier 2): t2 2-5, t3 5-10, t4 10-16, t5 16-25, t6 25-38, t7 38-53, t8 53-73, t9 73-100
 - Scholarly (exp_gain, farming, from tier 2): t2 2-4, t3 4-7, t4 7-12, t5 12-18, t6 18-26, t7 26-37, t8 37-53, t9 53-75
@@ -178,7 +185,7 @@ Implicit range per tier T1→T6. Classes: 1 Warrior, 2 Archer, 3 Mage, 4 Rogue, 
 | Scholar's Belt | belt | all |  | all_attributes | 5-13 | 14-30 | 31-52 | 53-76 | 77-101 | 102-126 |  |
 | Scholar's Ring | ring | all |  | intelligence | 3-11 | 12-28 | 29-50 | 51-74 | 75-99 | 100-124 |  |
 | Scholar's Amulet | amulet | all |  | intelligence | 4-12 | 13-29 | 30-51 | 52-75 | 76-100 | 101-125 |  |
-| Greatsword (2H) | main_hand | 1 | 25 | greatsword_physical_damage | 22-80 | 89-214 | 238-550 | 614-1176 | 1209-1975 | 2074-3705 | strength 1-3 / 3-7 / 7-13 / 13-18 / 18-24 / 24-30 |
+| Greatsword (2H) | main_hand | 1 | 25 | greatsword_physical_damage | 22-80 | 89-214 | 238-550 | 614-1176 | 1209-1975 | 2074-3705 | strength 2-6 / 6-14 / 14-25 / 25-36 / 36-48 / 48-60 |
 | Crossbow (2H) | main_hand | 2 | 25 | crossbow_physical_damage | 8-39 | 44-111 | 127-308 | 353-702 | 807-1472 | 1694-2965 | crit_chance 25-25 / 30-30 / 35-35 / 40-40 / 45-45 / 50-50 |
 | Grand Staff (2H) | main_hand | 3 | 25 | grand_staff_magic_damage | 15-71 | 77-198 | 206-480 | 528-1026 | 1036-1708 | 1771-3136 | staff_intelligence 2-6 / 6-14 / 14-25 / 25-36 / 36-48 / 48-60 |
 | Claws | main_hand | 4 | 25 | claw_physical_damage | 3-13 | 15-36 | 44-108 | 123-243 | 288-531 | 565-1009 | claw_crit_chance 50-50 / 60-60 / 70-70 / 80-80 / 90-90 / 100-100 |
@@ -374,7 +381,7 @@ Awaken overrides by band: `{"1":{"1":{"glass-carapace":86,"crystal-stinger":81,"
 - [54] Relentless Assault (max 5, pts 10): When you double hit (or more), you have a 10% chance per skill level to strike one extra time
 ### Archer
 **Marksmanship**
-- [3] Archery (max 10, pts 0): Increased attack damage (5% per skill level)
+- [3] Archery (max 10, pts 0): Increased attack damage (8% per skill level)
 - [28] Steady Aim (max 10, pts 0): Increased double damage chance (2% per skill level)
 - [10] Precision (max 5, pts 5): Increased critical strike chance (4% per skill level)
 - [29] Double Nock (max 5, pts 5): Increased double hit chance (2% per skill level)
@@ -399,7 +406,7 @@ Awaken overrides by band: `{"1":{"1":{"glass-carapace":86,"crystal-stinger":81,"
 - [4] Magic blast (max 10, pts 0): Each attack has a 50% chance to deal an extra 4% damage per skill level
 - [37] Arcane Siphon (max 5, pts 0): Increased life on hit (2 HP per skill level) and double damage chance (1% per skill level)
 - [16] Arcane Surge (max 5, pts 5): Increased double damage chance (2% per skill level). You also kill non-boss enemies instantly once they reach a certain health percentage (1% Max HP per skill level, up to 10%)
-- [38] Unstable Energy (max 5, pts 5): Increases Magic Blast's trigger chance (5% per skill level)
+- [38] Unstable Energy (max 5, pts 5): Increases Magic Blast's trigger chance (5% per skill level) and Magic Blast's damage (2% per skill level)
 - [17] Spell Mastery (max 5, pts 10): Increased attack damage (3% per skill level)
 - [39] Arcane Cascade (max 5, pts 10): Your double damage strikes have an 8% chance per skill level to deal triple damage instead
 **Destruction**
@@ -420,7 +427,7 @@ Awaken overrides by band: `{"1":{"1":{"glass-carapace":86,"crystal-stinger":81,"
 **Assassin**
 - [55] Precision Strikes (max 5, pts 0): Increased critical strike chance (3% per skill level)
 - [56] Sharpened Blades (max 5, pts 0): Increased critical damage (5% per skill level)
-- [57] First Strike (max 5, pts 5): Deal bonus damage to enemies above 50% HP (4% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus applies for the whole fight (up to 50%)
+- [57] First Strike (max 5, pts 5): Deal bonus damage to enemies above 50% HP (4% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus applies for the whole fight. Up to 30% in boss fights, up to 75% elsewhere
 - [58] Contract Killer (max 5, pts 5): Increased boss damage (5% per skill level)
 - [59] Deadly Ambush (max 5, pts 10): Increased double damage chance (4% per skill level)
 - [60] Coup de Grace (max 10, pts 10): You kill the enemy instantly once they reach a certain health percentage (1% Max HP per skill level)
@@ -459,7 +466,7 @@ Awaken overrides by band: `{"1":{"1":{"glass-carapace":86,"crystal-stinger":81,"
 - [87] Feral Bond (max 5, pts 5): Converts 4% of your flat attack damage into pet damage per skill level
 - [88] Twin Heart (max 5, pts 5): Increased life on hit (3 HP per skill level) and damage reduction (0.5% per skill level, up to 2.5%)
 - [89] Wild Attunement (max 5, pts 10): Amplifies your pet's elemental weakness bonus (3% per skill level)
-- [90] One Soul (max 5, pts 10): Increased pet damage (5% per skill level)
+- [90] One Soul (max 5, pts 10): Increased pet damage (6% per skill level)
 
 ## Passive tree
 Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_row":19,"unlock_threshold":20}] ... each later tier needs 20 points in the previous. ★ = milestone row.
@@ -497,8 +504,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 25: gold_gain +2.8x2; exp_gain +3x3
 - 26: crit_damage +2.8x2; double_hit_chance +0.5x1; double_damage_chance +0.4x2
 - 27: item_drop_chance +0.9x2; material_drop_chance +0.9x2
-- 28: life_on_hit +2x2; life_on_kill +6x3; max_hp_percent +1.9x1
-- 29 ★: crit_chance +4x1; life_on_kill +30x1; item_drop_chance +6.3x1
+- 28: life_on_hit +2x2; life_on_kill +8x3; max_hp_percent +1.9x1
+- 29 ★: crit_chance +4x1; life_on_kill +40x1; item_drop_chance +6.3x1
 
 **Tier 4**
 - 30: strength +3x3; dexterity +3x3; intelligence +3x3
@@ -509,7 +516,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 35: gold_gain +3x2; exp_gain +3x2
 - 36: crit_damage +2.9x2; double_hit_chance +0.5x1; double_damage_chance +0.4x1
 - 37: item_drop_chance +0.9x1; material_drop_chance +0.9x1
-- 38: life_on_hit +2x3; life_on_kill +6x3; max_hp_percent +2x2
+- 38: life_on_hit +2x3; life_on_kill +10x3; max_hp_percent +2x2
 - 39 ★: attack_damage_percent +9.8x1; dexterity +14x1; exp_gain +13.6x1
 
 **Tier 5**
@@ -521,7 +528,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 45: gold_gain +3x3; exp_gain +3x3
 - 46: crit_damage +3x3; double_hit_chance +0.5x2; double_damage_chance +0.5x2
 - 47: item_drop_chance +1x2; material_drop_chance +0.9x1
-- 48: life_on_hit +2x2; life_on_kill +6x2; max_hp_percent +2x2
+- 48: life_on_hit +3x2; life_on_kill +18x2; max_hp_percent +2x2
 - 49 ★: strength +14x1; max_hp_percent +6.3x1; item_drop_chance +6.4x1
 
 **Tier 6**
@@ -533,7 +540,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 55: gold_gain +3.3x3; exp_gain +3.2x4
 - 56: crit_damage +3.1x3; double_hit_chance +0.6x3; double_damage_chance +0.6x3
 - 57: item_drop_chance +1x3; material_drop_chance +1.2x2
-- 58: life_on_hit +2x4; life_on_kill +6x3; max_hp_percent +2x2
+- 58: life_on_hit +3x4; life_on_kill +21x3; max_hp_percent +2x2
 - 59 ★: double_hit_chance +3.9x1; dodge_chance +3.7x1; gold_gain +13.5x1
 
 **Tier 7**
@@ -545,8 +552,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 65: gold_gain +3.9x4; exp_gain +3.9x4
 - 66: crit_damage +4.6x3; double_hit_chance +0.7x3; double_damage_chance +0.6x2
 - 67: item_drop_chance +1.1x3; material_drop_chance +1.5x3
-- 68: life_on_hit +2x4; life_on_kill +6x4; max_hp_percent +2x2
-- 69 ★: pet_damage_percent +10.3x1; life_on_kill +30x1; exp_gain +14x1
+- 68: life_on_hit +4x4; life_on_kill +32x4; max_hp_percent +2x2
+- 69 ★: pet_damage_percent +10.3x1; life_on_kill +160x1; exp_gain +14x1
 
 **Tier 8**
 - 70: strength +4x4; dexterity +4x4; intelligence +4x4
@@ -557,8 +564,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 75: gold_gain +4x4; exp_gain +4x3
 - 76: crit_damage +4.9x3; double_hit_chance +0.7x2; double_damage_chance +0.7x2
 - 77: item_drop_chance +1.3x2; material_drop_chance +1.5x3
-- 78: life_on_hit +3x4; life_on_kill +9x4; max_hp_percent +2x3
-- 79 ★: double_hit_chance +6.1x1; life_on_hit +10x1; exp_gain +19.1x1
+- 78: life_on_hit +5x4; life_on_kill +45x4; max_hp_percent +2x3
+- 79 ★: double_hit_chance +6.1x1; life_on_hit +17x1; exp_gain +19.1x1
 
 **Tier 9**
 - 80: strength +4x4; dexterity +4x4; intelligence +4x4
@@ -569,8 +576,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 85: gold_gain +4x4; exp_gain +4x3
 - 86: crit_damage +5x3; double_hit_chance +0.7x2; double_damage_chance +0.7x3
 - 87: item_drop_chance +1.5x3; material_drop_chance +1.5x3
-- 88: life_on_hit +3x3; life_on_kill +9x4; max_hp_percent +2x2
-- 89 ★: double_hit_chance +6.4x1; life_on_hit +10x1; material_drop_chance +7x1
+- 88: life_on_hit +6x3; life_on_kill +60x4; max_hp_percent +2x2
+- 89 ★: double_hit_chance +6.4x1; life_on_hit +20x1; material_drop_chance +7x1
 
 **Tier 10**
 - 90: strength +4x4; dexterity +4x4; intelligence +4x4
@@ -581,7 +588,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 95: gold_gain +4x3; exp_gain +4x4
 - 96: crit_damage +5x3; double_hit_chance +0.7x2; double_damage_chance +0.7x2
 - 97: item_drop_chance +1.5x3; material_drop_chance +1.5x3
-- 98: life_on_hit +3x4; life_on_kill +9x3; max_hp_percent +2x3
+- 98: life_on_hit +7x4; life_on_kill +77x3; max_hp_percent +2x3
 - 99 ★: attack_damage_percent +12x1; max_hp_percent +6.3x1; exp_gain +19.2x1
 
 **Tier 11**
@@ -593,7 +600,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 105: gold_gain +4.7x3; exp_gain +4.7x3
 - 106: crit_damage +5.6x3; double_hit_chance +0.8x2; double_damage_chance +0.8x3
 - 107: item_drop_chance +1.8x2; material_drop_chance +1.8x2
-- 108: life_on_hit +3x3; life_on_kill +9x4; max_hp_percent +2.4x2
+- 108: life_on_hit +8x3; life_on_kill +96x4; max_hp_percent +2.4x2
 - 109 ★: pet_damage_flat +170x1; defense_percent +9x1; gold_gain +24.8x1
 
 **Tier 12**
@@ -605,7 +612,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 115: gold_gain +4.9x3; exp_gain +4.7x4
 - 116: crit_damage +5.7x4; double_hit_chance +0.8x3; double_damage_chance +0.8x3
 - 117: item_drop_chance +1.9x3; material_drop_chance +2x3
-- 118: life_on_hit +4x4; life_on_kill +12x3; max_hp_percent +2.8x2
+- 118: life_on_hit +10x4; life_on_kill +130x3; max_hp_percent +2.8x2
 - 119 ★: crit_chance +7.4x1; defense +200x1; gold_gain +24.8x1
 
 **Tier 13**
@@ -617,8 +624,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 125: gold_gain +5x4; exp_gain +4.9x3
 - 126: crit_damage +6.7x3; double_hit_chance +0.8x3; double_damage_chance +0.8x2
 - 127: item_drop_chance +2x3; material_drop_chance +2x2
-- 128: life_on_hit +4x3; life_on_kill +12x4; max_hp_percent +2.9x2
-- 129 ★: crit_chance +7.4x1; life_on_kill +30x1; item_drop_chance +8.8x1
+- 128: life_on_hit +12x3; life_on_kill +168x4; max_hp_percent +2.9x2
+- 129 ★: crit_chance +7.4x1; life_on_kill +420x1; item_drop_chance +8.8x1
 
 **Tier 14**
 - 130: strength +5x3; dexterity +5x3; intelligence +5x3
@@ -629,8 +636,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 135: gold_gain +5x4; exp_gain +4.9x3
 - 136: crit_damage +6.8x4; double_hit_chance +0.8x3; double_damage_chance +0.8x2
 - 137: item_drop_chance +2x2; material_drop_chance +2x3
-- 138: life_on_hit +4x3; life_on_kill +12x3; max_hp_percent +2.9x3
-- 139 ★: pet_damage_percent +11x1; life_on_hit +19x1; exp_gain +28.3x1
+- 138: life_on_hit +14x3; life_on_kill +210x3; max_hp_percent +2.9x3
+- 139 ★: pet_damage_percent +11x1; life_on_hit +67x1; exp_gain +28.3x1
 
 **Tier 15**
 - 140: strength +5x4; dexterity +5x4; intelligence +5x4
@@ -641,8 +648,8 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 145: gold_gain +5x3; exp_gain +5x3
 - 146: crit_damage +7x4; double_hit_chance +0.8x3; double_damage_chance +0.8x2
 - 147: item_drop_chance +2x3; material_drop_chance +2x2
-- 148: life_on_hit +4x4; life_on_kill +12x3; max_hp_percent +2.9x3
-- 149 ★: attack_damage_percent +12x1; life_on_kill +57x1; material_drop_chance +8.9x1
+- 148: life_on_hit +17x4; life_on_kill +272x3; max_hp_percent +2.9x3
+- 149 ★: attack_damage_percent +12x1; life_on_kill +1292x1; material_drop_chance +8.9x1
 
 **Tier 16**
 - 150: strength +5x4; dexterity +5x4; intelligence +5x4
@@ -653,7 +660,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 155: gold_gain +5x4; exp_gain +5x3
 - 156: crit_damage +7x3; double_hit_chance +0.8x2; double_damage_chance +0.8x2
 - 157: item_drop_chance +2x2; material_drop_chance +2x2
-- 158: life_on_hit +4x4; life_on_kill +12x3; max_hp_percent +3x2
+- 158: life_on_hit +20x4; life_on_kill +340x3; max_hp_percent +3x2
 - 159 ★: pet_damage_percent +12.8x1; dexterity +27x1; item_drop_chance +8.8x1
 
 **Tier 17**
@@ -665,7 +672,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 165: gold_gain +5x4; exp_gain +5x3
 - 166: crit_damage +7x3; double_hit_chance +0.8x2; double_damage_chance +0.8x3
 - 167: item_drop_chance +2x3; material_drop_chance +2x2
-- 168: life_on_hit +4x3; life_on_kill +12x4; max_hp_percent +3x3
+- 168: life_on_hit +24x3; life_on_kill +432x4; max_hp_percent +3x3
 - 169 ★: double_damage_chance +6.3x1; defense +530x1; item_drop_chance +8.8x1
 
 **Tier 18**
@@ -677,7 +684,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 175: gold_gain +5x3; exp_gain +5x3
 - 176: crit_damage +7x3; double_hit_chance +0.8x3; double_damage_chance +0.8x2
 - 177: item_drop_chance +2x3; material_drop_chance +2x3
-- 178: life_on_hit +4x3; life_on_kill +12x3; max_hp_percent +3x3
+- 178: life_on_hit +28x3; life_on_kill +532x3; max_hp_percent +3x3
 - 179 ★: crit_damage +36.4x1; defense_percent +19x1; exp_gain +28.3x1
 
 **Tier 19**
@@ -689,7 +696,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 185: gold_gain +5x3; exp_gain +5x3
 - 186: crit_damage +7x3; double_hit_chance +0.8x3; double_damage_chance +0.8x3
 - 187: item_drop_chance +2x2; material_drop_chance +2x2
-- 188: life_on_hit +4x4; life_on_kill +12x3; max_hp_percent +3x2
+- 188: life_on_hit +34x4; life_on_kill +680x3; max_hp_percent +3x2
 - 189 ★: attack_damage_percent +12.8x1; defense +790x1; exp_gain +29.2x1
 
 **Tier 20**
@@ -701,7 +708,7 @@ Tiers: [{"start_row":0,"end_row":9,"unlock_threshold":0},{"start_row":10,"end_ro
 - 195: gold_gain +5x4; exp_gain +5x4
 - 196: crit_damage +7x4; double_hit_chance +0.8x3; double_damage_chance +0.8x2
 - 197: item_drop_chance +2x3; material_drop_chance +2x3
-- 198: life_on_hit +4x3; life_on_kill +12x4; max_hp_percent +3x2
+- 198: life_on_hit +40x3; life_on_kill +840x4; max_hp_percent +3x2
 - 199 ★: double_damage_chance +9.3x1; defense_percent +23x1; exp_gain +30.4x1
 
 ## Pets

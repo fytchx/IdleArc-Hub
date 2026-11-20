@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "appName": "IdleArc",
+  "packageName": "com.mikhaelstudio.idlearc",
+  "versionName": "1.3.16",
+  "versionCode": 177,
+  "exportedAt": "2026-11-20T21:54:37.796127Z",
+  "apks": [
+    {
+      "file": "base.apk",
+      "splitName": null,
+      "bytes": 111753484,
+      "sha256": "5b8fc4963d161cd645293de985ef7256af210eadd44564a7ace1789972763ae1"
+    },
+    {
+      "file": "split_config.arm64_v8a.apk",
+      "splitName": "config.arm64_v8a",
+      "bytes": 47686436,
+      "sha256": "02cee0c5f31403b58454306492d14bd4d88d4ae6c4fe65f3406b87e992d6fe88"
+    },
+    {
+      "file": "split_config.en.apk",
+      "splitName": "config.en",
+      "bytes": 37273,
+      "sha256": "b532eafa96dc8cc42bb6f50ec1949202f0cab1467604def8b6b06d309cfff7be"
+    },
+    {
+      "file": "split_config.es.apk",
+      "splitName": "config.es",
+      "bytes": 29081,
+      "sha256": "eebb949f11069f5111a5f54d78750958b9df728e121902477edf136f01601db4"
+    },
+    {
+      "file": "split_config.xxhdpi.apk",
+      "splitName": "config.xxhdpi",
+      "bytes": 34757,
+      "sha256": "c4ca05f384477bde5e7623e59fe108bb7711be8c69655a8b7acccec1231e5624"
+    }
+  ]
+}

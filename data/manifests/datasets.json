@@ -2,6 +2,20 @@
   "schema_version": 1,
   "datasets": [
     {
+      "id": "config.game-2026-11-13-009",
+      "title": "Full live server game config 2026-11-13-009",
+      "category": "other",
+      "game_version": "config-2026-11-13-009",
+      "status": "verified",
+      "path": "data/verified/config/game-config-2026-11-13-009.json",
+      "source": {
+        "type": "observation",
+        "reference": "Both November 20 PCAPdroid captures returned identical game-config response bodies from idlearc.com."
+      },
+      "updated_utc": "2026-11-20T21:54:37Z",
+      "sha256": "b67a7160fd68d33b93b71a6208c46daeb575d602af7ff577c986f1bd35286e5c"
+    },
+    {
       "id": "config.game-2026-10-30-007",
       "title": "Full live server game config 2026-10-30-007",
       "category": "other",

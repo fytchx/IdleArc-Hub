@@ -1,0 +1,1536 @@
+[
+  {
+    "path": "/class_skill_caps",
+    "op": "replace",
+    "old": [
+      {
+        "key": "boss_damage_bonus",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelBossDamage",
+        "display_skill_ids": [
+          21,
+          25,
+          13,
+          58,
+          78
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 21,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 25,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 13,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 58,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 78,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "execute_threshold",
+        "cap": 35,
+        "unit": "percent",
+        "label_key": "skillCapLabelExecuteThreshold",
+        "display_skill_ids": [
+          7,
+          23,
+          60,
+          83
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 7,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 23,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 60,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 83,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "counterstrike_block_bonus",
+        "cap": 25,
+        "unit": "percent",
+        "label_key": "skillCapLabelCounterstrike",
+        "display_skill_ids": [
+          48
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 48,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "titanic_blow_chance",
+        "cap": 80,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          51
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 51,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "relentless_assault_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          54
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 54,
+            "per_rank": 10
+          }
+        ]
+      },
+      {
+        "key": "bloodthirst_extra_kill",
+        "cap": 10,
+        "unit": "percent",
+        "label_key": "skillCapLabelExtraKillChance",
+        "display_skill_ids": [
+          47
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 47,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "deflection_block",
+        "cap": 25,
+        "unit": "percent",
+        "label_key": "skillCapLabelBlockChance",
+        "display_skill_ids": [
+          53
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 53,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "deflection_retaliation",
+        "cap": 40,
+        "unit": "percent",
+        "label_key": "skillCapLabelRetaliation",
+        "display_skill_ids": [
+          53
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 53,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "perfect_shot_chance",
+        "cap": 80,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          30
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 30,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "trap_damage",
+        "cap": 35,
+        "unit": "percent",
+        "label_key": "skillCapLabelTrapDamage",
+        "display_skill_ids": [
+          2,
+          32
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 2,
+            "per_rank": 1.5
+          },
+          {
+            "skill_id": 32,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "hunters_instinct_chance",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          33
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 33,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "alpha_strike_chance",
+        "cap": 60,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          36,
+          75
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 36,
+            "per_rank": 3
+          },
+          {
+            "skill_id": 75,
+            "per_rank": 3
+          }
+        ]
+      },
+      {
+        "key": "magic_blast_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          4,
+          38
+        ],
+        "base": 50,
+        "gate_skill_id": 4,
+        "contributions": [
+          {
+            "skill_id": 38,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "arcane_cascade_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          39
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 39,
+            "per_rank": 8
+          }
+        ]
+      },
+      {
+        "key": "pyroclasm_damage",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelBonusDamage",
+        "display_skill_ids": [
+          42
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 42,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "arcane_surge_execute_threshold",
+        "cap": 10,
+        "unit": "percent",
+        "label_key": "skillCapLabelExecuteThreshold",
+        "display_skill_ids": [
+          16
+        ],
+        "base": 0,
+        "gate_skill_id": 16,
+        "contributions": [
+          {
+            "skill_id": 16,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "shadow_echo_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          63,
+          65
+        ],
+        "base": 0,
+        "gate_skill_id": 63,
+        "contributions": [
+          {
+            "skill_id": 63,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 65,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "shadow_echo_damage",
+        "cap": 80,
+        "unit": "percent",
+        "label_key": "skillCapLabelEchoDamage",
+        "display_skill_ids": [
+          63,
+          65
+        ],
+        "base": 40,
+        "gate_skill_id": 63,
+        "contributions": [
+          {
+            "skill_id": 65,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "umbral_cascade_chance",
+        "cap": 75,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          66
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 66,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "lucky_hands_duplicate",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelDuplicateChance",
+        "display_skill_ids": [
+          69
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 69,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "lucky_tier",
+        "cap": 20,
+        "unit": "percent",
+        "label_key": "skillCapLabelLuckyTierChance",
+        "display_skill_ids": [
+          71
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 71,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "attack_pet_conversion",
+        "cap": 75,
+        "unit": "percent",
+        "label_key": "skillCapLabelAttackConversion",
+        "display_skill_ids": [
+          85,
+          87
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 85,
+            "per_rank": 3
+          },
+          {
+            "skill_id": 87,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "wild_attunement_amp",
+        "cap": 25,
+        "unit": "percent",
+        "label_key": "skillCapLabelWeaknessAmp",
+        "display_skill_ids": [
+          89
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 89,
+            "per_rank": 3
+          }
+        ]
+      },
+      {
+        "key": "pet_egg_drop",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelPetEggChance",
+        "display_skill_ids": [
+          80,
+          34
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 80,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 34,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "deep_roots_pet_xp",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelPetXpGain",
+        "display_skill_ids": [
+          84
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 84,
+            "per_rank": 1
+          }
+        ]
+      }
+    ],
+    "new": [
+      {
+        "key": "boss_damage_bonus",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelBossDamage",
+        "display_skill_ids": [
+          21,
+          25,
+          13,
+          58,
+          78
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 21,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 25,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 13,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 58,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 78,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "execute_threshold",
+        "cap": 35,
+        "unit": "percent",
+        "label_key": "skillCapLabelExecuteThreshold",
+        "display_skill_ids": [
+          7,
+          23,
+          60,
+          83
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 7,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 23,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 60,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 83,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "counterstrike_block_bonus",
+        "cap": 25,
+        "unit": "percent",
+        "label_key": "skillCapLabelCounterstrike",
+        "display_skill_ids": [
+          48
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 48,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "titanic_blow_chance",
+        "cap": 80,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          51
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 51,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "relentless_assault_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          54
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 54,
+            "per_rank": 10
+          }
+        ]
+      },
+      {
+        "key": "bloodthirst_extra_kill",
+        "cap": 10,
+        "unit": "percent",
+        "label_key": "skillCapLabelExtraKillChance",
+        "display_skill_ids": [
+          47
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 47,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "deflection_block",
+        "cap": 25,
+        "unit": "percent",
+        "label_key": "skillCapLabelBlockChance",
+        "display_skill_ids": [
+          53
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 53,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "deflection_retaliation",
+        "cap": 40,
+        "unit": "percent",
+        "label_key": "skillCapLabelRetaliation",
+        "display_skill_ids": [
+          53
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 53,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "perfect_shot_chance",
+        "cap": 80,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          30
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 30,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "trap_damage",
+        "cap": 35,
+        "unit": "percent",
+        "label_key": "skillCapLabelTrapDamage",
+        "display_skill_ids": [
+          2,
+          32
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 2,
+            "per_rank": 1.5
+          },
+          {
+            "skill_id": 32,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "hunters_instinct_chance",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          33
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 33,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "alpha_strike_chance",
+        "cap": 75,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          36
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 36,
+            "per_rank": 3
+          }
+        ]
+      },
+      {
+        "key": "magic_blast_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          4,
+          38
+        ],
+        "base": 50,
+        "gate_skill_id": 4,
+        "contributions": [
+          {
+            "skill_id": 38,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "arcane_cascade_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          39
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 39,
+            "per_rank": 8
+          }
+        ]
+      },
+      {
+        "key": "pyroclasm_damage",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelBonusDamage",
+        "display_skill_ids": [
+          42
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 42,
+            "per_rank": 5
+          }
+        ]
+      },
+      {
+        "key": "arcane_surge_execute_threshold",
+        "cap": 10,
+        "unit": "percent",
+        "label_key": "skillCapLabelExecuteThreshold",
+        "display_skill_ids": [
+          16
+        ],
+        "base": 0,
+        "gate_skill_id": 16,
+        "contributions": [
+          {
+            "skill_id": 16,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "first_strike_damage",
+        "cap": 75,
+        "unit": "percent",
+        "label_key": "skillCapLabelBonusDamage",
+        "display_skill_ids": [
+          57
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 57,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "first_strike_boss_damage",
+        "cap": 30,
+        "unit": "percent",
+        "label_key": "skillCapLabelBossDamage",
+        "display_skill_ids": [
+          57
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 57,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "shadow_echo_chance",
+        "cap": 100,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          63,
+          65
+        ],
+        "base": 0,
+        "gate_skill_id": 63,
+        "contributions": [
+          {
+            "skill_id": 63,
+            "per_rank": 5
+          },
+          {
+            "skill_id": 65,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "shadow_echo_damage",
+        "cap": 80,
+        "unit": "percent",
+        "label_key": "skillCapLabelEchoDamage",
+        "display_skill_ids": [
+          63,
+          65
+        ],
+        "base": 40,
+        "gate_skill_id": 63,
+        "contributions": [
+          {
+            "skill_id": 65,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "umbral_cascade_chance",
+        "cap": 75,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          66
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 66,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "lucky_hands_duplicate",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelDuplicateChance",
+        "display_skill_ids": [
+          69
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 69,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "lucky_tier",
+        "cap": 20,
+        "unit": "percent",
+        "label_key": "skillCapLabelLuckyTierChance",
+        "display_skill_ids": [
+          71
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 71,
+            "per_rank": 2
+          }
+        ]
+      },
+      {
+        "key": "attack_pet_conversion",
+        "cap": 75,
+        "unit": "percent",
+        "label_key": "skillCapLabelAttackConversion",
+        "display_skill_ids": [
+          85,
+          87
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 85,
+            "per_rank": 3
+          },
+          {
+            "skill_id": 87,
+            "per_rank": 4
+          }
+        ]
+      },
+      {
+        "key": "tail_slap_chance",
+        "cap": 60,
+        "unit": "percent",
+        "label_key": "skillCapLabelTriggerChance",
+        "display_skill_ids": [
+          75
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 75,
+            "per_rank": 3
+          }
+        ]
+      },
+      {
+        "key": "wild_attunement_amp",
+        "cap": 25,
+        "unit": "percent",
+        "label_key": "skillCapLabelWeaknessAmp",
+        "display_skill_ids": [
+          89
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 89,
+            "per_rank": 3
+          }
+        ]
+      },
+      {
+        "key": "pet_egg_drop",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelPetEggChance",
+        "display_skill_ids": [
+          80,
+          34
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 80,
+            "per_rank": 1
+          },
+          {
+            "skill_id": 34,
+            "per_rank": 1
+          }
+        ]
+      },
+      {
+        "key": "deep_roots_pet_xp",
+        "cap": 15,
+        "unit": "percent",
+        "label_key": "skillCapLabelPetXpGain",
+        "display_skill_ids": [
+          84
+        ],
+        "base": 0,
+        "gate_skill_id": null,
+        "contributions": [
+          {
+            "skill_id": 84,
+            "per_rank": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/class_skill_trees/2/0/skills/0/description",
+    "op": "replace",
+    "old": "Increased attack damage (5% per skill level)",
+    "new": "Increased attack damage (8% per skill level)"
+  },
+  {
+    "path": "/class_skill_trees/3/0/skills/4/description",
+    "op": "replace",
+    "old": "Increases Magic Blast's trigger chance (5% per skill level)",
+    "new": "Increases Magic Blast's trigger chance (5% per skill level) and Magic Blast's damage (2% per skill level)"
+  },
+  {
+    "path": "/class_skill_trees/4/0/skills/2/description",
+    "op": "replace",
+    "old": "Deal bonus damage to enemies above 50% HP (4% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus applies for the whole fight (up to 50%)",
+    "new": "Deal bonus damage to enemies above 50% HP (4% per skill level). In boss fights (solo boss, guild boss and Rift Raids) the bonus applies for the whole fight. Up to 30% in boss fights, up to 75% elsewhere"
+  },
+  {
+    "path": "/class_skill_trees/5/2/skills/5/description",
+    "op": "replace",
+    "old": "Increased pet damage (5% per skill level)",
+    "new": "Increased pet damage (6% per skill level)"
+  },
+  {
+    "path": "/convergence/seasonal/tier/hp/ramp",
+    "op": "add",
+    "new": {
+      "from_tier": 30,
+      "rate": 0.00038359,
+      "until_tier": 100,
+      "growth_per_tier_after": 0.07
+    }
+  },
+  {
+    "path": "/itemization/awaken/flat_cap_growth_stats/bloodthirst_percent",
+    "op": "replace",
+    "old": 1,
+    "new": 2
+  },
+  {
+    "path": "/itemization/awaken/stat_growth_per_level",
+    "op": "add",
+    "new": {
+      "affixes": {
+        "life_on_hit": 0.25,
+        "life_on_kill": 0.75
+      },
+      "implicits": {
+        "life_on_hit": 0.25,
+        "life_on_kill": 2.5,
+        "vest_life_on_hit": 0.25
+      }
+    }
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/range_version",
+    "op": "add",
+    "new": 1
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/6/0",
+    "op": "replace",
+    "old": 40,
+    "new": 60
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/6/1",
+    "op": "replace",
+    "old": 60,
+    "new": 180
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/7/0",
+    "op": "replace",
+    "old": 60,
+    "new": 180
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/7/1",
+    "op": "replace",
+    "old": 90,
+    "new": 480
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/8/0",
+    "op": "replace",
+    "old": 90,
+    "new": 480
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/8/1",
+    "op": "replace",
+    "old": 134,
+    "new": 1050
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/9/0",
+    "op": "replace",
+    "old": 134,
+    "new": 1050
+  },
+  {
+    "path": "/itemization/drop_bonuses/draining/values/9/1",
+    "op": "replace",
+    "old": 200,
+    "new": 2100
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/range_version",
+    "op": "add",
+    "new": 1
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/6/1",
+    "op": "replace",
+    "old": 11,
+    "new": 20
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/7/0",
+    "op": "replace",
+    "old": 11,
+    "new": 20
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/7/1",
+    "op": "replace",
+    "old": 15,
+    "new": 40
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/8/0",
+    "op": "replace",
+    "old": 15,
+    "new": 40
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/8/1",
+    "op": "replace",
+    "old": 21,
+    "new": 70
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/9/0",
+    "op": "replace",
+    "old": 22,
+    "new": 70
+  },
+  {
+    "path": "/itemization/drop_bonuses/vampiric/values/9/1",
+    "op": "replace",
+    "old": 30,
+    "new": 110
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/1/max",
+    "op": "replace",
+    "old": 3,
+    "new": 6
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/1/min",
+    "op": "replace",
+    "old": 1,
+    "new": 2
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/2/max",
+    "op": "replace",
+    "old": 7,
+    "new": 14
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/2/min",
+    "op": "replace",
+    "old": 3,
+    "new": 6
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/3/max",
+    "op": "replace",
+    "old": 13,
+    "new": 25
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/3/min",
+    "op": "replace",
+    "old": 7,
+    "new": 14
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/4/max",
+    "op": "replace",
+    "old": 18,
+    "new": 36
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/4/min",
+    "op": "replace",
+    "old": 13,
+    "new": 25
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/5/max",
+    "op": "replace",
+    "old": 24,
+    "new": 48
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/5/min",
+    "op": "replace",
+    "old": 18,
+    "new": 36
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/6/max",
+    "op": "replace",
+    "old": 30,
+    "new": 60
+  },
+  {
+    "path": "/items/23/secondary_implicit_by_tier/6/min",
+    "op": "replace",
+    "old": 24,
+    "new": 48
+  },
+  {
+    "path": "/mail",
+    "op": "add",
+    "new": {
+      "claim_all": true,
+      "read_all": true,
+      "delete_read": true
+    }
+  },
+  {
+    "path": "/pet_batch_hatch",
+    "op": "add",
+    "new": {
+      "enabled": true,
+      "max_count": 100,
+      "auto_run_min_eggs": 10
+    }
+  },
+  {
+    "path": "/pet_bulk_reforge",
+    "op": "add",
+    "new": {
+      "enabled": true,
+      "max_inputs": 198,
+      "premium_rules": true
+    }
+  },
+  {
+    "path": "/skillTree/rows/28/nodes/1/per_point",
+    "op": "replace",
+    "old": 6,
+    "new": 8
+  },
+  {
+    "path": "/skillTree/rows/29/nodes/1/per_point",
+    "op": "replace",
+    "old": 30,
+    "new": 40
+  },
+  {
+    "path": "/skillTree/rows/38/nodes/1/per_point",
+    "op": "replace",
+    "old": 6,
+    "new": 10
+  },
+  {
+    "path": "/skillTree/rows/48/nodes/0/per_point",
+    "op": "replace",
+    "old": 2,
+    "new": 3
+  },
+  {
+    "path": "/skillTree/rows/48/nodes/1/per_point",
+    "op": "replace",
+    "old": 6,
+    "new": 18
+  },
+  {
+    "path": "/skillTree/rows/58/nodes/0/per_point",
+    "op": "replace",
+    "old": 2,
+    "new": 3
+  },
+  {
+    "path": "/skillTree/rows/58/nodes/1/per_point",
+    "op": "replace",
+    "old": 6,
+    "new": 21
+  },
+  {
+    "path": "/skillTree/rows/68/nodes/0/per_point",
+    "op": "replace",
+    "old": 2,
+    "new": 4
+  },
+  {
+    "path": "/skillTree/rows/68/nodes/1/per_point",
+    "op": "replace",
+    "old": 6,
+    "new": 32
+  },
+  {
+    "path": "/skillTree/rows/69/nodes/1/per_point",
+    "op": "replace",
+    "old": 30,
+    "new": 160
+  },
+  {
+    "path": "/skillTree/rows/78/nodes/0/per_point",
+    "op": "replace",
+    "old": 3,
+    "new": 5
+  },
+  {
+    "path": "/skillTree/rows/78/nodes/1/per_point",
+    "op": "replace",
+    "old": 9,
+    "new": 45
+  },
+  {
+    "path": "/skillTree/rows/79/nodes/1/per_point",
+    "op": "replace",
+    "old": 10,
+    "new": 17
+  },
+  {
+    "path": "/skillTree/rows/88/nodes/0/per_point",
+    "op": "replace",
+    "old": 3,
+    "new": 6
+  },
+  {
+    "path": "/skillTree/rows/88/nodes/1/per_point",
+    "op": "replace",
+    "old": 9,
+    "new": 60
+  },
+  {
+    "path": "/skillTree/rows/89/nodes/1/per_point",
+    "op": "replace",
+    "old": 10,
+    "new": 20
+  },
+  {
+    "path": "/skillTree/rows/98/nodes/0/per_point",
+    "op": "replace",
+    "old": 3,
+    "new": 7
+  },
+  {
+    "path": "/skillTree/rows/98/nodes/1/per_point",
+    "op": "replace",
+    "old": 9,
+    "new": 77
+  },
+  {
+    "path": "/skillTree/rows/108/nodes/0/per_point",
+    "op": "replace",
+    "old": 3,
+    "new": 8
+  },
+  {
+    "path": "/skillTree/rows/108/nodes/1/per_point",
+    "op": "replace",
+    "old": 9,
+    "new": 96
+  },
+  {
+    "path": "/skillTree/rows/118/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 10
+  },
+  {
+    "path": "/skillTree/rows/118/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 130
+  },
+  {
+    "path": "/skillTree/rows/128/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 12
+  },
+  {
+    "path": "/skillTree/rows/128/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 168
+  },
+  {
+    "path": "/skillTree/rows/129/nodes/1/per_point",
+    "op": "replace",
+    "old": 30,
+    "new": 420
+  },
+  {
+    "path": "/skillTree/rows/138/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 14
+  },
+  {
+    "path": "/skillTree/rows/138/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 210
+  },
+  {
+    "path": "/skillTree/rows/139/nodes/1/per_point",
+    "op": "replace",
+    "old": 19,
+    "new": 67
+  },
+  {
+    "path": "/skillTree/rows/148/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 17
+  },
+  {
+    "path": "/skillTree/rows/148/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 272
+  },
+  {
+    "path": "/skillTree/rows/149/nodes/1/per_point",
+    "op": "replace",
+    "old": 57,
+    "new": 1292
+  },
+  {
+    "path": "/skillTree/rows/158/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 20
+  },
+  {
+    "path": "/skillTree/rows/158/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 340
+  },
+  {
+    "path": "/skillTree/rows/168/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 24
+  },
+  {
+    "path": "/skillTree/rows/168/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 432
+  },
+  {
+    "path": "/skillTree/rows/178/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 28
+  },
+  {
+    "path": "/skillTree/rows/178/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 532
+  },
+  {
+    "path": "/skillTree/rows/188/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 34
+  },
+  {
+    "path": "/skillTree/rows/188/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 680
+  },
+  {
+    "path": "/skillTree/rows/198/nodes/0/per_point",
+    "op": "replace",
+    "old": 4,
+    "new": 40
+  },
+  {
+    "path": "/skillTree/rows/198/nodes/1/per_point",
+    "op": "replace",
+    "old": 12,
+    "new": 840
+  },
+  {
+    "path": "/version",
+    "op": "replace",
+    "old": "2026-10-30-007+chat+realms+tower+offsum+awaken+runewords+forge+affixcap+gems+gempresets+gembulk+charslots+review+retaliation+raids+raidchat+raidquick+raidform+chestbuff+chestrunes+chestrework+convergence+season_pass+spgift+pass-arc_pass_s2+posprog+dkinds+imghints+cardpet+rfb-aaf258d1+hatchcmp+petautoreroll+raeik+halloween+evtheme-546d1c6a+petcostumes",
+    "new": "2026-11-13-009+chat+realms+tower+offsum+awaken+runewords+forge+affixcap+gems+gempresets+gembulk+charslots+review+retaliation+raids+raidchat+raidquick+raidform+chestbuff+chestrunes+chestrework+convergence+season_pass+spgift+pass-arc_pass_s2+posprog+dkinds+imghints+cardpet+rfb-aaf258d1+hatchcmp+petautoreroll+raeik+halloween+evtheme-546d1c6a+petcostumes+petbulkreforge+petbatchhatch-100-10"
+  }
+]

@@ -24,7 +24,7 @@ If you're starting another IdleArc chat, the connected GitHub app can retrieve t
 - **Need an old ZIP, screenshot collection, wiki export or unprocessed file?** Find its original location through the searchable **Intake** registry. Originals are preserved outside the clean library.
 - **Need to find something fast?** Search the repo for a version, filename, tag or record ID. On a computer, `npm run search -- "term"` searches both curated and raw-source metadata.
 
-Current state: the IdleArc 1.3.13 Drive package is indexed as a **pending raw source**, not yet extracted or verified. No consumer automatically imports Hub updates.
+Latest indexed Android client **1.3.16 (177)** and latest verified server config **2026-11-13-009**, captured twice on November 20. [Extraction and changes](docs/CLIENT-1.3.16-AND-CONFIG-2026-11-20.md) · [Exact server config](data/verified/config/game-config-2026-11-13-009.json) · [Field diff](data/verified/config/changes-2026-10-30-to-2026-11-13.json).
 
 ## Why this exists
 
