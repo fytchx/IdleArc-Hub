@@ -62,13 +62,22 @@ Static string inspection of `libapp.so` exposes a broad client feature surface. 
 
 The binary includes client-side models and labels for several automation and safety systems (pet keep/protection rules, saved presets, bulk operations, pause/decision states and upgrade summaries). These strings can guide targeted tests, but do not substitute for server configuration or observed request/response evidence.
 
-## 5. Version context and cross-source links
+## 5. Noteworthy embedded mechanic descriptions
+
+These are literal client descriptions worth preserving for later config/traffic checks. They are not independently verified formulas or universal live rules.
+
+- **Astral Catalyst wording conflict:** one client description says the +5%-of-base-roll drop-bonus enhancement is bound to the item and follows it through transmutation, retyping, upgrades and Awakening; another says the enhancement belongs to the equipment slot and remains when the item is swapped. The two descriptions conflict on binding behavior. Do not turn either into guide advice until the applicable rule is verified against the current server config or controlled gameplay.
+- **Drop guarantee wording:** a client string references a guaranteed drop after 16,000 kills. The exact target, scope, counter behavior and realm applicability are not established by this string alone.
+- **Extra-kill wording:** a skill description says an extra kill grants full gold, experience, item drops and materials; cannot chain; does not advance monster progression; and stacks with the pet Extra Kill affix and Warrior Bloodthirst. Treat this as client-described behavior pending server/config confirmation.
+- **Damage multiplier wording:** a client explanation describes every full 100% as a guaranteed multiplier step, with the remainder rolled for another step; its example says 150% means double damage with a 50% chance of triple. It states that this applies to player, pet and elemental damage. Preserve as a client description, not a newly verified server formula.
+
+## 6. Version context and cross-source links
 
 The Hub already records the 1.3.16 release comparison against the 1.3.15 client and the two November 20 traffic captures in [CLIENT-1.3.16-AND-CONFIG-2026-11-20.md](CLIENT-1.3.16-AND-CONFIG-2026-11-20.md). That report records 1,260 identical files, 25 modified, three added and two removed when comparing build 177 with build 176; packaged game art/audio was byte-identical. It also records the separately retrieved server config `2026-11-13-009` and its field-level changes. Consult that report for the exact config deltas; this inventory does not duplicate or replace the config evidence.
 
 The 1.3.15 pet-management report remains the detailed client comparison for the batch-hatch and expanded Bulk Reforge workflows: [PET-MANAGEMENT-UPDATE-1.3.15.md](PET-MANAGEMENT-UPDATE-1.3.15.md).
 
-## 6. Evidence boundaries and next research
+## 7. Evidence boundaries and next research
 
 **Verified directly from this archive**
 - Package identity, build number, export timestamp, ZIP integrity, split entry counts and all five APK hashes.
