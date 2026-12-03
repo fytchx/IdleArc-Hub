@@ -12,6 +12,8 @@
 
 ## Reviewed data by topic
 
+- **[IdleArc 1.3.16 static client inventory](docs/CLIENT-1.3.16-STATIC-INVENTORY-2026-12-02.md)** · client 1.3.16 build 177 · reviewed static inventory · `client.static-inventory-1.3.16`
+
 ### Items and equipment
 
 - **[26 base affix roll definitions (unscaled)](data/verified/items/ordinary-affix-rolls-2026-09-30.json)** · config-2026-09-30-001 · verified · `items.ordinary-affix-rolls-2026-09-30`
