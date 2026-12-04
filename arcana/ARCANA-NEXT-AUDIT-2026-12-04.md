@@ -117,6 +117,8 @@ Several Next tools still embed dated data/mechanics directly in modules:
 
 These are candidates for extraction/reuse only after their provenance and current-season compatibility are checked. The UI and pure calculation logic are more reusable than the embedded snapshots or API assumptions.
 
+A branch sweep found the two relevant unmerged workstreams: PR #102's older Guidebook Test branch and PR #111's compact-tool prototype. Other matching Next/Playbook/tool branches correspond to the merged mainline releases or historical backups. A repository search did not find `fytchx/Arcana-lite`; it remains an intended destination, not an existing repo.
+
 ## Arcana Lite implications
 
 The target remains a separate public `fytchx/Arcana-lite` repository for static GitHub Pages hosting, with no Railway/backend dependency. PR #111 is a reference implementation only; it is not the destination and must not be merged as a substitute.
