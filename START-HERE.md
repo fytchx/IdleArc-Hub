@@ -1,6 +1,6 @@
 # IdleArc: Start Here
 
-**Updated 2026-11-20.** This is the shared context entrypoint for future IdleArc conversations.
+**Updated 2026-12-04.** This is the shared context entrypoint for future IdleArc conversations.
 
 ## Repositories and boundaries
 - Private knowledge hub: `fytchx/IdleArc-Hub`. Organizes reviewed data, pending sources, decisions, and current work.
