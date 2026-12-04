@@ -206,3 +206,14 @@ The Classic app is not a clean current-data fallback. Several of its shared modu
 - **Static Lite boundary:** local calculation modules can be extracted without Arcana's account/community backend, but the current Arcana app is not itself a self-contained static bundle. `README.md` documents remaining proxies to Guild Directory, LFG, and external artwork services; account builds, guides, community, guild hub, Wiki publishing, and admin functions depend on server endpoints and/or the persistent `/data` volume. A Lite build should copy only selected pure engines and refreshed data, then provide its own small shell and local-only persistence. Do not copy the Classic app wholesale or point GitHub Pages at the existing root app expecting backend features to work.
 
 No Arcana code or deployment was changed during this backward audit. Findings are source comparisons and architecture notes only.
+
+
+## Latest evidence version and optimizer qualification — 2026-12-04
+
+The data baseline used throughout this audit is the latest game config currently indexed in the Hub: Android client 1.3.16 / build 177 and the November 20 traffic captures both returned the same 643,879-byte config, version `2026-11-13-009`, SHA-256 `b67a7160fd68d33b93b71a6208c46daeb575d602af7ff577c986f1bd35286e5c`. This establishes the latest indexed evidence in the Hub, not a guarantee that the live server has not changed since the capture. See `docs/CLIENT-1.3.16-AND-CONFIG-2026-11-20.md` and `docs/CLIENT-1.3.16-STATIC-INVENTORY-2026-12-02.md`.
+
+Additional Upgrade Optimizer checks:
+
+- All 26 ordinary equipment-affix definitions in `src/upgrade-optimizer-projections.js` (ID, name, prefix/suffix type, stat, base min/max and applicable equipment types) match the November 13 config exactly.
+- The optimizer's projected affix/item growth is still explicitly an estimate. Its code hardcodes projection constants and says executable server rounding/capping order is unavailable; it does not claim exact rolled values. The latest config's `affixes` array contains base definitions, not the full projected growth/rounding model.
+- The optimizer reuses `pathfinder-range.js`, `pathfinder-failures.js` and `pathfinder-material-groups.js` for costs. Its cost recommendations therefore inherit the Pathfinder recipe source/provenance and conditional failure/pity assumptions described earlier. The October 17 source spreadsheet remains pending independent review.
