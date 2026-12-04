@@ -95,6 +95,16 @@ Important limitations found in the actual branch:
 
 The PR's GitHub Actions run 47397589414 passed both source and mobile jobs. That is a successful code/test run, not proof of current recipe accuracy, static-host compatibility, or complete mobile coverage.
 
+## Other Next tools and their data dependencies
+
+The current directory also exposes several tools beyond the first Arcana Lite priorities:
+
+- **Pet Compound:** `next/tools.js` calls `src/pet-simple-math.js`, which imports `PET_RULES_2026_10_09`. The displayed compound levels and bonus math therefore depend on an October 9 pet-rule snapshot. The current UI explains the seasonal/permanent equalization cap, but those caps and bonus steps need a new-season check.
+- **Pet Affix Cost:** `src/verified-pet-affixes.js` is an October 9, 2026 snapshot. Its own header says the linear `base_value + scaling_per_level` projection is an interpretation, not a verified server implementation, and it does not calculate reroll probabilities.
+- **ML Farming Comparator:** `src/farm-compare.js` uses relative weakest/normal/strongest multipliers from the official Season 2 v1.3.1 patch notes (0.9/1/1.1 from Murky Depths onward). It uses player-entered kill times and makes no absolute XP or time-to-kill claim. Revalidate the relative mechanic for S3.
+- **Build Studio / Skill Trees:** `src/verified-class-skills.js` identifies its static class-skill snapshot as config `2026-10-30-007` (90 skills, 15 branches, five classes). Treat it as a dated snapshot, not a live feed. The passive-tree data is also embedded as a snapshot and needs its own provenance check before extraction.
+- **Guild Skill Tree and Retaliation Planner:** present in the Next tool directory, but not part of the initial Lite scope. Their calculation/data dependencies should be audited separately before reuse.
+
 ## S2/S3 data risks visible from Arcana Next
 
 Several Next tools still embed dated data/mechanics directly in modules:
