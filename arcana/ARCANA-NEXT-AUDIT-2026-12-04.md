@@ -80,6 +80,19 @@ The 12 standard biome unlock levels hardcoded by the main model from config `202
 
 The min/average/maximum upgrade-cost display depends on a separate **conditional** model in `src/pathfinder-failures.js`, sourced from `2026-10-17-001` plus a limited October 9 attempt observation. It models a 30% failed-attempt refund, a 50% failure-chance acceleration threshold, and a 1.5× pity-progress multiplier above that threshold. The source comments explicitly say pity reset/guarantee semantics are not independently verified and that carry-over between upgrade steps is unverified; the model starts fresh pity on new steps except for the entered count on the first paid step. The displayed expected and pity-ceiling costs are conditional on those assumptions, not guaranteed game outcomes. Preserve the disclosure and do not present them as exact.
 
+### Older Pathfinder progression engine and Classic UI
+
+The mainline Pathfinder is more than the single-item slider:
+
+- `src/pathfinder-engine.js` is a pure calculation layer. It parses recipe stages, quotes a route, aggregates material requirements and can plan several equipped items independently. It uses BigInt-safe totals and emits warnings when a verified recipe row is missing.
+- `src/pathfinder-views.js` contains a Build Studio-linked gear progression planner. Each equipment slot can have its own current level and target stage/level. This is the existing implementation closest to a true independent per-slot route planner.
+- That per-slot planner still applies the same base rarity/awakening recipe schedule to each slot. The source explicitly says slot-specific price multipliers are not available/verified. Its slot selection must not be mistaken for slot-specific prices.
+- `src/pathfinder-timeline-view.js` is the Classic swipe/slider experience. Its slot selector labels the farming checklist; the source does not make the recipe cost depend on the selected slot. Missing steps show “Verified recipe unavailable” rather than inventing a cost.
+- `src/quick-tools-view.js` is a compact range calculator over the same engine. It applies one shared route to a quantity of items, groups materials by verified biome, and keeps unverified/special sources separate. Its own copy says there are no slot-specific prices or invented failure probabilities.
+- The gear planner's material-rate section is a measured-material priority list, not a global ML-plus-material route optimizer. It requires measured monster rates and kill times.
+
+For Arcana Lite, `pathfinder-engine.js` is a stronger calculation candidate than copying the PR #111 UI. Reuse it only after separating the Node/server data loader, validating the snapshot, and deciding whether Lite should ask for Build Studio gear or expose a simpler per-slot route table.
+
 ### PR #111 compact-tool prototype
 
 PR #111 adds a shared Pathfinder page shell/sub-navigation, presets, a numeric quantity input, a selectable minimum/average/maximum estimate, biome-grouped monster/material presentation, and a grand-total material list. It preserves the existing ML XP journey and links to Classic Pathfinder.
