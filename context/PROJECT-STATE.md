@@ -8,7 +8,7 @@
 - Draft PR [#111](https://github.com/fytchx/Arcana/pull/111) is an unmerged reference prototype. Its source and mobile GitHub Actions jobs pass, but its Classic Pathfinder link is misrouted and the new Pathfinder pages lack direct phone-width browser coverage.
 - The target for the compact tools is a **separate public `fytchx/Arcana-lite` repository**, static GitHub Pages, with no Railway/backend dependency. PR #111 is not the destination and must not be merged/deployed as a substitute.
 - Read [Arcana Next audit](../arcana/ARCANA-NEXT-AUDIT-2026-12-04.md) before extracting or rebuilding tools. It records the latest code state, Test-vs-Live editor boundary, current and preview ML XP models, upgrade source age, and static-hosting constraints.
-- ML XP remains estimated. The separate preview research PR #75 contains 33 rounded screenshot observations through ML 571 and a separate fighting-level model, but it is not current main and does not establish the server formula or every intermediate level. Do not silently promote it to verified data.
+- ML XP remains estimated. The separate preview research PR #75 contains 33 rounded screenshot observations through ML 571 and a separate fighting-level model, but it is not current main and does not establish the server formula. ML 450 is not a direct observation; it is interpolated between screenshots at ML 420 and 482. The original `MLxp.zip` was uploaded and reviewed in the 2026-10-29 conversation (36 images, 3 duplicate pairs, 33 unique), but the archive is not in the Hub intake/current Library search. Do not silently promote the preview model to verified data.
 
 ## Golden Standard 2.0 (Fandom)
 
