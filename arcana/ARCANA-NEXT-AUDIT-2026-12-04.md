@@ -58,6 +58,8 @@ There is a **newer but separate experimental research line** that the current Hu
 
 **Interpretation:** the available source trail supports discrete screenshot-observed values across that range, not direct observation of every single ML level. The user's later note about confirmation through 450 was not used as evidence. The current main/Hub model and PR #111 do not incorporate the PR #75 research improvements. Before reusing ML XP in Arcana Lite, reconcile the screenshot batch, preserve both model lineages, and decide which evidence can be promoted after source review. Do not silently replace the main model with preview research.
 
+The 12 standard biome unlock levels hardcoded by the main model from config `2026-10-28-005` were cross-checked against the later Hub config `2026-11-13-009` and still match. That later config also contains The Elemental Conflux and The Convergence as special zones; the main ML model intentionally excludes those two. This cross-check supports the standard unlock gates only. It does not validate the XP-per-kill bases, the floor multiplier, the fitted progression curve, or current Season 3 behavior.
+
 ### Upgrade Costs / recipe freshness
 
 - `src/pathfinder-upgrade-materials.mjs` identifies its recipe source as `2026-10-17-001`, generated from `IdleArc_Upgrade_Materials.xlsx`. Its header claims exhaustive validation against 4,680 spreadsheet rows. The Hub source registry still marks that original spreadsheet **pending independent review**; therefore the validation claim is recorded as a code/source claim, not independently rechecked in the Hub.
@@ -65,6 +67,14 @@ There is a **newer but separate experimental research line** that the current Hu
 - The server recipe cache validates structural completeness and a non-empty `sourceVersion`, preserves a previously validated snapshot, and refuses to synthesize missing costs. These are useful fail-closed safeguards. It does not, by itself, prove that the source is current for Season 3 or enforce a season/config compatibility matrix.
 - The separate verified item snapshot used by upgrade map/rarity/compare is dated 2026-10-21. Treat it as historical until rechecked against the latest source.
 - The current Pathfinder UI fetches `/api/pathfinder/recipes`; material ordering also fetches `/api/search/catalog`. These are backend dependencies, not static files.
+- `src/pathfinder-timeline.js` constructs six normal tiers (`T1`–`T6`) and 30 awakening ranks (`A1`–`A30`). `next/pathfinder.js` in PR #111 separately asserts exactly six normal and 30 awakened stages. The checks fail closed, but the stage schema is hard-coded rather than data-driven.
+- The source explicitly says there is no slot argument in the recipe model; `recipeSlotStatus()` returns `not-verified` when slot-cost metadata is absent. Therefore the current multi-slot view is one shared route multiplied by quantity, not independent slot-specific pricing. Do not infer ring/amulet/weapon multipliers.
+- The recipe cache refreshes hourly and retains a previously validated snapshot if the upstream refresh fails. Its structural validator checks a non-empty `sourceVersion` and minimum row counts; it does not require season, game-version, config-revision or expiry metadata. A stale snapshot can remain usable without a player-facing stale-data warning.
+- Material grouping is comparatively careful: `src/pathfinder-material-groups.js` does not infer biome/tier from a material name. Unresolved sources remain explicitly unverified instead of being assigned to a guessed biome.
+
+### Failure, refund and pity scenarios
+
+The min/average/maximum upgrade-cost display depends on a separate **conditional** model in `src/pathfinder-failures.js`, sourced from `2026-10-17-001` plus a limited October 9 attempt observation. It models a 30% failed-attempt refund, a 50% failure-chance acceleration threshold, and a 1.5× pity-progress multiplier above that threshold. The source comments explicitly say pity reset/guarantee semantics are not independently verified and that carry-over between upgrade steps is unverified; the model starts fresh pity on new steps except for the entered count on the first paid step. The displayed expected and pity-ceiling costs are conditional on those assumptions, not guaranteed game outcomes. Preserve the disclosure and do not present them as exact.
 
 ### PR #111 compact-tool prototype
 
