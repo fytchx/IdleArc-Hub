@@ -217,3 +217,37 @@ Additional Upgrade Optimizer checks:
 - All 26 ordinary equipment-affix definitions in `src/upgrade-optimizer-projections.js` (ID, name, prefix/suffix type, stat, base min/max and applicable equipment types) match the November 13 config exactly.
 - The optimizer's projected affix/item growth is still explicitly an estimate. Its code hardcodes projection constants and says executable server rounding/capping order is unavailable; it does not claim exact rolled values. The latest config's `affixes` array contains base definitions, not the full projected growth/rounding model.
 - The optimizer reuses `pathfinder-range.js`, `pathfinder-failures.js` and `pathfinder-material-groups.js` for costs. Its cost recommendations therefore inherit the Pathfinder recipe source/provenance and conditional failure/pity assumptions described earlier. The October 17 source spreadsheet remains pending independent review.
+
+
+## Static dependency map for the initial Arcana Lite scope — 2026-12-04
+
+The Hub's current Lite decision is limited to three tools: (1) ML XP current-to-target planner, (2) multi-slot Upgrade Costs planner with independent per-slot targets/routes and material totals, and (3) the original slider-based Classic Pathfinder as a separate view. This is not a plan to copy the full Arcana application.
+
+| Lite tool | Reusable browser-side logic | Data/runtime requirement | Assessment |
+|---|---|---|---|
+| ML XP | `src/pathfinder-ml-xp.js` (pure module; includes calculation, view and localStorage helpers) | No API. Preserve the main ML1–500 simplified model's estimated labels and source/confidence notes. | Lowest-risk first extraction. |
+| Classic Pathfinder slider | `src/pathfinder-timeline.js`, `src/pathfinder-timeline-view.js`, `src/pathfinder-range.js`, `src/pathfinder-failures.js`, `src/pathfinder-material-groups.js`, `src/pathfinder-material-view.js`, `src/pathfinder-zones.js`, plus `src/pathfinder-engine.js` | Requires a complete static recipe snapshot and a material/monster catalog for biome grouping. Failure/pity outputs remain conditional estimates. | Reusable after data packaging and a clear estimate label. |
+| Multi-slot Upgrade Costs | `src/pathfinder-engine.js` and `src/pathfinder-views.js` already support independent equipment-slot progression routes; `src/pathfinder-range.js` supplies shared range totals. | Standalone UI must be separated from Build Studio equipment state. Requires the same static recipe/catalog data as Pathfinder. | Use the Classic per-slot engine, not PR #111's single shared route × quantity prototype. |
+
+### Backend and asset dependencies to remove
+
+- Next `next/pathfinder.js` fetches `/api/pathfinder/recipes` and `/api/search/catalog`. Neither endpoint exists on GitHub Pages. The first is served by the Node-only `pathfinder-recipe-cache.mjs` and `pathfinder-upgrade-materials.mjs` pipeline; the latter proxies the external Guild Directory Beta catalog and may add records from the legacy art atlas. Bundle a versioned JSON recipe snapshot and a curated local material/monster catalog instead.
+- `pathfinder-upgrade-materials.mjs` uses Node `zlib` and a compressed spreadsheet-derived overlay. It cannot be imported by a browser-only site. Its data must be exported to ordinary JSON at build time after the original October 17 workbook has been independently reviewed. Do not replace it with the distinct August workbook.
+- `pathfinder-recipe-cache.mjs` writes to the Railway `/data` volume and can retain an older validated response after refresh failure. Lite needs a static, immutable, versioned data file with visible source version/date and a manual refresh process; it cannot inherit the server cache's freshness behavior.
+- `next/codex-data.js` is generated from config `2026-10-30-007` (built 2026-11-01) and contains 403 entries. It is stale against `2026-11-13-009`: its Greatsword Strength range, Pathfinder Treads Gold/EXP ranges, Vampiric and Draining ranges all show the old values. Next uses this module for local Codex artwork/facts while separately fetching the catalog for material-source grouping. Do not copy it into Lite as current; regenerate or build a small curated catalog from the latest verified config.
+- `src/assets.js` requests `/official-art/manifest.json` and legacy `/game-assets/*` paths. Static Lite should use local, reviewed image files and local paths only. Do not depend on the old Arcana art proxy, external Guild Directory catalog, LFG, Guidebook, account endpoints, or Railway `/data`.
+
+### Required data gate before building Upgrade Costs
+
+The October 17 `IdleArc_Upgrade_Materials.xlsx` remains pending independent review; its Google Drive connector is unavailable in this environment. Arcana's compressed module claims validation against 4,680 rows, but that claim is not a substitute for re-opening and reconciling the workbook. Until the original bytes are available, the recipe model is reusable code with unresolved source verification, not a newly certified Lite dataset. The existing August workbook is a different historical source and has explicit inferred rows.
+
+Material grouping must continue to fail closed: if a monster/material source cannot be mapped from the bundled catalog, display it as unverified rather than guessing a biome from the name. Any sourceVersion older than the chosen Lite release baseline must be visible as old data, not silently treated as live.
+
+### Recommended extraction order
+
+1. Build the static shell and extract ML XP first; it has no backend dependency and its estimates can be labeled accurately.
+2. Obtain/review the October 17 workbook and reconcile it against the latest indexed game config before exporting a static recipe JSON.
+3. Extract the Classic per-slot progression engine and slider view from the pure modules, then package the material catalog and only the required local icons.
+4. Add mobile tests for independent per-slot targets, quantity, grand totals, material source grouping, missing catalog entries, and stale/missing recipe snapshots.
+
+No Lite repository was created and no Arcana code, PR, Railway service, or Fandom page was changed by this planning pass.
