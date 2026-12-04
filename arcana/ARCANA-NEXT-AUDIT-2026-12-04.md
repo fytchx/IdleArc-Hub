@@ -1,0 +1,120 @@
+# Arcana Next audit — 2026-12-04
+
+**Scope:** Read-only audit of `fytchx/Arcana` main, current Arcana Next modules, recent merged Playbook work, the compact-tool-suite draft, the older Guidebook Test branch, and the relevant Hub records. No Arcana code, Railway service, mutable `/data` volume, account, Fandom page, or deployment was changed.
+
+## Executive state
+
+- **Current Arcana main:** `540edc1ab6742e2d26d691019831850ad382ff20`, the merge commit for PR #110. The Hub records this exact commit as successfully deployed to Arcana Live. GitHub Actions `Arcana Checks` for this commit reports success.
+- **Arcana Next is the current root experience.** The old `/next` route remains an alias/compatibility surface; Classic Arcana is available under `/classic`. The root route remaps old hash URLs, which matters for the Classic Pathfinder link in PR #111.
+- **Season 3 Playbook and independent Player Guides are implemented on main.** The Playbook is not the Handbook, and player-written builds are not Playbook chapters.
+- **PR #111 is the newest compact-tool work:** draft, open, unmerged, and not deployed. Head `3157d1763ef5e1793dc246be4111f737ccd928fa`; base main `540edc1`. Its GitHub Actions run 47397589414 passed both `source` and `mobile` jobs. The mobile job runs the existing general smoke, Next localization/Guidebook checks, and Classic localization checks; it does not directly exercise the new Upgrade Costs or ML XP pages.
+- **PR #102 is an older Test-only Guidebook branch** (`preview/season-guidebook-2026-11-16`), still open/draft. Its preview deployment is not the Live editing workflow. Do not merge it wholesale or use its old Test publishing model.
+
+## Arcana Next capabilities on main
+
+### App and navigation
+
+Arcana Next is a vanilla ES-module application with hash routing and no frontend build step. The main navigation and tool directory are defined in `next/core.js`; `next/app.js` coordinates the views. Current tool directory includes Pathfinder, Build Studio, pet Compound, pet Affix Cost, ML XP Planner, ML Farming Comparator, Guild Skill Tree, Retaliation Planner, and Skill Trees. Other areas include Codex, Handbook, Season 3 Playbook, Player Guides/Community, News, Builds, Guilds, LFG, Season Records, feedback, farming checklists, profile, theme settings, and admin functions.
+
+The Next UI includes a mobile-first shell, theme tokens and admin design controls, local player display preferences, recent tools, PWA installation affordances, and a 12-locale language selector. The app still depends on same-origin server APIs and persistent server storage; it is not a drop-in static GitHub Pages app.
+
+### Season 3 Playbook and editorial workflow
+
+The current Playbook work is the merged sequence:
+
+- [PR #103](https://github.com/fytchx/Arcana/pull/103): added the Season 3 Playbook to Arcana Next.
+- [PR #104](https://github.com/fytchx/Arcana/pull/104): corrected contributor credits and homepage description.
+- [PR #105](https://github.com/fytchx/Arcana/pull/105): launched the Playbook and separated Player Guides.
+- [PR #106](https://github.com/fytchx/Arcana/pull/106): added theme-aware class/topic marks, trims, custom icons and screenshot controls to Player Guide cards/editor.
+- [PR #108](https://github.com/fytchx/Arcana/pull/108): made community Player Guides account-owned and editable, with author removal/restoration and My Player Guides. The legacy AD and Retaliation drafts require the owner-only import action to become account-owned posts.
+- [PR #109](https://github.com/fytchx/Arcana/pull/109): corrected Live publication labels and ensured public navigation uses actually published pages.
+- [PR #110](https://github.com/fytchx/Arcana/pull/110): restored all published pages to the Playbook directory/next sequence, moved Harmony overview into the class chapter with a targeted migration, and added Handbook next/return fallbacks.
+
+The Guidebook API keeps published content separate from editor drafts. The server enforces `handbook:edit` and `handbook:publish` capabilities, checks request origin for mutations, requires an expected revision to prevent overwriting another editor's changes, serializes writes, and saves atomically. Published versions are retained in per-page history (up to 25). The server uses a versioned seed-structure migration; the current code declares structure version 4 and preserves owner-edited text when moving approved pages. Owner-only contributor management is separate from ordinary editor permissions.
+
+The public reader gets published pages; editors can receive draft/editor data. The actual mutable Live page records are held in Railway's persistent `/data` storage and are not part of this GitHub checkout. A public API fetch was unavailable in this audit, so this report verifies the code and deployment records, not the current text of every live page. No private editor data or Railway volume was accessed.
+
+### Login and the uploaded Guidebook note
+
+The uploaded `Guidebook Fixes and Login.txt` describes a Test-preview handoff for PR #102. It says the Guidebook overview was fixed and that the Test environment exposed Google sign-in. That is not the current Live workflow.
+
+On current main, sign-in buttons are rendered from `/api/account/me` provider availability. The server supports Google and Discord when each provider is configured. Google login uses state and nonce checks plus ID-token signature/claim validation; session cookies are HttpOnly, SameSite=Lax, and Secure on HTTPS. Signing in does not itself grant Guidebook editing rights: the account must also have the relevant editor/publisher capability. The Test-only observation that Google was the sole visible provider must not be generalized to Live.
+
+The old PR #102 editor copy still describes publishing to Test and is stale relative to main. Current main/Live is the intended editing and publishing surface. Keep Test and Live `/data` volumes separate.
+
+## Pathfinder and calculator audit
+
+### Current main model versus older preview research
+
+Current main uses `src/pathfinder-ml-xp.js` and the Hub record `data/estimated/mastery/ml-xp-journey-2026-10-30.json`:
+
+- The model supports ML 1–500 and uses reported early values, interpolation, and a bounded empirical fit for higher levels.
+- ML 43–183 is explicitly very low confidence because observations are sparse.
+- The highest progression-level screenshot value in this main/Hub model is ML 482 (displayed 2.3M).
+- It assumes progression ML and fighting ML are the same in its simple model; its ETA is an idealized one qualifying kill per second, not measured farming time.
+- This is an estimate, not recovered server logic. Tests establish implementation consistency and monotonicity, not game truth.
+
+There is a **newer but separate experimental research line** that the current Hub estimate does not capture: [PR #75](https://github.com/fytchx/Arcana/pull/75), merged only into the old preview base `preview/season2-complete-guide-2026-10-27`, not main. Its research document records 33 unique screenshot observations from ML 184 through ML 571, including ML 482, 559 and 571. The displayed values are rounded (especially at million-scale values). Its degree-six curve is an empirical fit to those observations, not the server formula. It also separates progression ML from fighting ML and restricts the sampled biome-card XP model to fighting ML 180–500; it explicitly avoids asserting a hard cap above 500.
+
+**Interpretation:** the available source trail supports discrete screenshot-observed values across that range, not direct observation of every single ML level. The user's later note about confirmation through 450 was not used as evidence. The current main/Hub model and PR #111 do not incorporate the PR #75 research improvements. Before reusing ML XP in Arcana Lite, reconcile the screenshot batch, preserve both model lineages, and decide which evidence can be promoted after source review. Do not silently replace the main model with preview research.
+
+### Upgrade Costs / recipe freshness
+
+- `src/pathfinder-upgrade-materials.mjs` identifies its recipe source as `2026-10-17-001`, generated from `IdleArc_Upgrade_Materials.xlsx`. Its header claims exhaustive validation against 4,680 spreadsheet rows. The Hub source registry still marks that original spreadsheet **pending independent review**; therefore the validation claim is recorded as a code/source claim, not independently rechecked in the Hub.
+- The module includes four later direct Forge observations from 2026-10-28. Its own comment says these override only those four rare-material steps and must not be extrapolated across A1–A30.
+- The server recipe cache validates structural completeness and a non-empty `sourceVersion`, preserves a previously validated snapshot, and refuses to synthesize missing costs. These are useful fail-closed safeguards. It does not, by itself, prove that the source is current for Season 3 or enforce a season/config compatibility matrix.
+- The separate verified item snapshot used by upgrade map/rarity/compare is dated 2026-10-21. Treat it as historical until rechecked against the latest source.
+- The current Pathfinder UI fetches `/api/pathfinder/recipes`; material ordering also fetches `/api/search/catalog`. These are backend dependencies, not static files.
+
+### PR #111 compact-tool prototype
+
+PR #111 adds a shared Pathfinder page shell/sub-navigation, presets, a numeric quantity input, a selectable minimum/average/maximum estimate, biome-grouped monster/material presentation, and a grand-total material list. It preserves the existing ML XP journey and links to Classic Pathfinder.
+
+Important limitations found in the actual branch:
+
+1. **One route multiplied by quantity:** the UI applies the same start/end route to N equipment slots. It does not yet model a different route for each slot.
+2. **Hard-coded recipe shape:** the page requires exactly six normal stages and 30 awakened stages. It fails closed if that shape is absent, which is safer than displaying partial costs, but a future game update can require an engine/schema change.
+3. **Backend dependency:** it still fetches recipe and catalog APIs. It is not GitHub Pages-ready.
+4. **Duplicate registry concepts:** the new `TOOL_REGISTRY` drives only the Pathfinder sub-navigation (Upgrade, ML XP, Classic); the wider app still uses `TOOLS` and `NATIVE_TOOLS`. It is a useful page-shell prototype, not yet one canonical registry for every tool.
+5. **Classic link defect:** the branch points Classic Pathfinder to `/#/calculators/pathfinder`. Current `next/index.html` explicitly maps that legacy hash to the new `#/tools/pathfinder` page. It therefore does not reliably open the original slider. The correct destination on the current app is the Classic surface, e.g. `/classic#/calculators/pathfinder`. This should be fixed before any merge.
+6. **Mobile test gap:** PR #111's source tests compare calculated values with the Classic view using a synthetic recipe fixture and test shell markup. The mobile job passes, but its existing Next mobile regression focuses on Guidebook/localization, while the Pathfinder mobile smoke exercises the Classic route. Add direct 360/390px mobile coverage for the new Upgrade Costs and ML XP pages before merge.
+
+The PR's GitHub Actions run 47397589414 passed both source and mobile jobs. That is a successful code/test run, not proof of current recipe accuracy, static-host compatibility, or complete mobile coverage.
+
+## S2/S3 data risks visible from Arcana Next
+
+Several Next tools still embed dated data/mechanics directly in modules:
+
+- ML XP: screenshot-calibrated model in main, with a separate newer preview research line.
+- Upgrade recipes: source version 2026-10-17-001 plus a few later step overrides.
+- Item baselines: 2026-10-21 snapshot.
+- Pet affix definitions: 2026-10-09 config snapshot; the module explicitly calls its linear level projection an interpretation, not server implementation, and excludes reroll probability.
+- ML farming comparator: comments identify the relative weakest/strongest monster XP multipliers as Season 2 patch-note mechanics.
+
+These are candidates for extraction/reuse only after their provenance and current-season compatibility are checked. The UI and pure calculation logic are more reusable than the embedded snapshots or API assumptions.
+
+## Arcana Lite implications
+
+The target remains a separate public `fytchx/Arcana-lite` repository for static GitHub Pages hosting, with no Railway/backend dependency. PR #111 is a reference implementation only; it is not the destination and must not be merged as a substitute.
+
+Reuse selectively:
+- mobile layout and visual patterns from Next;
+- pure calculation functions after isolating them from Node/server modules;
+- clear fail-closed behavior for incomplete inputs;
+- the distinction between Classic Pathfinder and the newer multi-step planner.
+
+Rebuild/replace as needed:
+- the data transport and snapshot format;
+- a single canonical tool registry;
+- version/season/schema compatibility checks;
+- the ML model selection and evidence display;
+- the recipe engine's hard-coded stage-count assumptions.
+
+Each Lite dataset should carry game version, season, config revision, schema version, source type, verification state, capture date, and supersedes reference. Keep historical snapshots. If a tool's required dataset is stale or incompatible, show the limitation or disable the result rather than silently calculate from S2 values.
+
+## Safety boundaries and next audit step
+
+- No Arcana PR was merged, no Railway deployment was triggered, no live or Test `/data` volume was read or changed, no account was accessed, and no Fandom edit was made.
+- Keep PR #111 draft/reference-only pending the link correction, direct mobile tests, data freshness review, and owner approval.
+- Do not merge PR #102; it is the older Test workflow and is superseded by current main.
+- Continue working backward from these Next dependencies into the underlying source files, Hub datasets, and raw intake. Reconcile the ML screenshot research and upgrade spreadsheet before deciding what data can ship in Arcana Lite.
