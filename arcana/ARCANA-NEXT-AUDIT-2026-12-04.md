@@ -118,6 +118,23 @@ The current directory also exposes several tools beyond the first Arcana Lite pr
 - **Build Studio / Skill Trees:** `src/verified-class-skills.js` identifies its static class-skill snapshot as config `2026-10-30-007` (90 skills, 15 branches, five classes). Treat it as a dated snapshot, not a live feed. The passive-tree data is also embedded as a snapshot and needs its own provenance check before extraction.
 - **Guild Skill Tree and Retaliation Planner:** present in the Next tool directory, but not part of the initial Lite scope. Their calculation/data dependencies should be audited separately before reuse.
 
+## Build Studio, Skill Trees and item snapshot freshness
+
+The current Next Skill Trees entry routes into Build Studio. Its `next/studio-data.js` is explicitly generated from the 2026-10-30 game config and contains 40 items, five classes with three branches and 18 skills each, and 200 passive rows. The later Hub diff from config `2026-10-30-007` to `2026-11-13-009` contains 82 changes, including 41 passive-tree value changes, four class-skill description changes, a class-skill-cap table change, 12 Greatsword secondary-implicit range changes, itemization changes, and new pet/convergence config fields.
+
+Confirmed examples still stale in Build Studio:
+- Archer **Archery** remains 5% attack damage per rank; the later config says 8%.
+- Mage **Unstable Energy** omits the additional 2% Magic Blast damage per rank.
+- Rogue **First Strike** still describes up to 50% across boss fights; the later config says up to 30% in boss fights and up to 75% elsewhere.
+- Druid **One Soul** remains 5% pet damage per rank; the later config says 6%.
+- Passive row 28's Life on Kill node is still 6 per point in the generated Studio data; the later config says 8. The Hub diff records 41 passive-tree per-point changes in total.
+
+The separate legacy `src/tree-engine.js` imports `src/verified-class-skills.js` (config 2026-10-30-007) and `src/verified-passive-tree.js` (October 9 snapshot). These are also dated snapshots. The current Next Build Studio uses its own October 30 generated `studio-data.js`; do not assume the legacy tree engine and Next Studio share the same source revision. The updated `class_skill_caps` table is present in the latest game config, but it is not part of the current Build Studio data contract identified in this audit.
+
+The Next Pathfinder Rarity Reference and Compare pages import `src/verified-item-snapshot.js`, whose header identifies it as an October 9 config snapshot. The code comment in `next/pathfinder.js` says it was checked equal to the current config for all 40 items × 6 tiers, but that claim is no longer true against the later Hub config: Greatsword (game item ID 28) now has a Strength secondary implicit with tier ranges T1 2–6 through T6 48–60, while the old snapshot sets `secondaryStat: null` and omits the secondary range. The Compare page therefore omits that stat. The Rarity Reference's tier-upgrade costs/failure values also come from the October 9 snapshot and need a separate current-config comparison before being presented as current.
+
+Build Studio also hard-codes `MAX_LEVEL = 550`, while the preview ML screenshot research includes observations at ML 559 and 571. It is not yet established whether 550 is an intentional build-planning cap or a stale UI ceiling; do not silently use it as proof of the game's maximum ML.
+
 ## S2/S3 data risks visible from Arcana Next
 
 Several Next tools still embed dated data/mechanics directly in modules:
