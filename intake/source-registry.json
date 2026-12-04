@@ -199,7 +199,7 @@
         "spreadsheet",
         "historical"
       ],
-      "notes": "Arcana's compressed upgrade materials module claims validation against 4,680 rows. Spreadsheet has not been rechecked or imported to Hub; do not label current 1.3.13."
+      "notes": "Arcana's compressed upgrade materials module claims validation against 4,680 rows. Spreadsheet has not been rechecked or imported to Hub; do not label current 1.3.13. 2026-12-04 audit: Google Drive connector is disabled by admin in this ChatGPT environment, so the original spreadsheet bytes could not be re-opened. The older 2026-08-28 Library workbook is a different file and is not a substitute."
     },
     {
       "id": "idlearc-memory-snapshot-legacy",
