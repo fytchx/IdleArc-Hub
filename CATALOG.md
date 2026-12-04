@@ -8,6 +8,7 @@
 
 - [Verified facts](data/verified/README.md) · [Estimates and models](data/estimated/README.md) · [Wiki content](wiki/README.md) · [Artwork](assets/README.md)
 - [Arcana integrations](arcana/README.md) · [Historical archives](archives/README.md) · [Raw intake](intake/README.md)
+- **[Arcana Next audit (2026-12-04)](arcana/ARCANA-NEXT-AUDIT-2026-12-04.md)** · current Arcana Next status, ML XP research lineage, recipe freshness and Lite extraction constraints
 - [How to find anything](docs/SEARCH-AND-INTAKE.md) · [Source registry](intake/source-registry.json) · [Dataset registry](data/manifests/datasets.json)
 
 ## Reviewed data by topic
