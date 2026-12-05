@@ -9,7 +9,7 @@
 - [Verified facts](data/verified/README.md) · [Estimates and models](data/estimated/README.md) · [Wiki content](wiki/README.md) · [Artwork](assets/README.md)
 - [Arcana integrations](arcana/README.md) · [Historical archives](archives/README.md) · [Raw intake](intake/README.md)
 - **[Arcana Next audit (2026-12-04)](arcana/ARCANA-NEXT-AUDIT-2026-12-04.md)** · current Arcana Next status, ML XP research lineage, recipe freshness and Lite extraction constraints
-- **[Arcana Lite ML XP staging bundle](https://github.com/fytchx/IdleArc-Hub/tree/staging/arcana-lite-ml-xp/arcana-lite-ml-xp)** · static standalone extraction, awaiting transfer to the separate public `fytchx/Arcana-lite` repository
+- **[Arcana Lite public repository](https://github.com/fytchx/Arcana-lite)** · static standalone ML XP planner transferred to `main`; GitHub Actions validation pending
 - [How to find anything](docs/SEARCH-AND-INTAKE.md) · [Source registry](intake/source-registry.json) · [Dataset registry](data/manifests/datasets.json)
 
 ## Reviewed data by topic
