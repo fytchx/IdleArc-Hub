@@ -10,6 +10,7 @@
 - [Arcana integrations](arcana/README.md) · [Historical archives](archives/README.md) · [Raw intake](intake/README.md)
 - **[Arcana Next audit (2026-12-04)](arcana/ARCANA-NEXT-AUDIT-2026-12-04.md)** · current Arcana Next status, ML XP research lineage, recipe freshness and Lite extraction constraints
 - **[Arcana Lite public repository](https://github.com/fytchx/Arcana-lite)** · static standalone ML XP planner deployed from `main`; Node tests and Pages deployment pass; `test` branch created; lightweight contributor notes replace mandatory rulesets (PR #1 awaits owner approval)
+- **[Arcana Lite Upgrade Costs planner direction](arcana/ARCANA-LITE-UPGRADE-COSTS-DIRECTION-2026-12-04.md)** · owner-confirmed identical slot costs, independent per-slot item level and quantity, 11-item cap; recipe workbook review still pending
 - [How to find anything](docs/SEARCH-AND-INTAKE.md) · [Source registry](intake/source-registry.json) · [Dataset registry](data/manifests/datasets.json)
 
 ## Reviewed data by topic
