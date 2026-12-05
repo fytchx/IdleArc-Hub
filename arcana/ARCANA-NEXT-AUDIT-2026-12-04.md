@@ -251,3 +251,10 @@ Material grouping must continue to fail closed: if a monster/material source can
 4. Add mobile tests for independent per-slot targets, quantity, grand totals, material source grouping, missing catalog entries, and stale/missing recipe snapshots.
 
 No Lite repository was created and no Arcana code, PR, Railway service, or Fandom page was changed by this planning pass.
+
+
+## Owner clarification — Upgrade Costs slot behavior (2026-12-04)
+
+The owner confirms that **all equipment slots use the same upgrade cost schedule**. The planner has 11 equipment slots, and each slot is configured independently with its own item level and quantity; quantity is capped at **11 items per slot**. For each slot, calculate the selected level's route from the shared recipe schedule, multiply by that slot's quantity, then aggregate all slot totals. No per-slot price multipliers are required. The lack of a slot argument or slot-cost metadata in the recipe source is expected and is not a data anomaly. This clarification supersedes earlier audit language that described identical slot pricing as unverified or suggested it should not be treated as a confirmed mechanic.
+
+This owner-confirmed UI/game mechanic does **not** independently verify the underlying October 17 recipe workbook, its 4,680 rows, or current-season freshness. The workbook remains a separate source-review gate.
