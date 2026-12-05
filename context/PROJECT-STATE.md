@@ -122,3 +122,5 @@ Arcana source: https://github.com/fytchx/Arcana
 
 
 - **Arcana Lite Upgrade Costs mechanic clarified — 2026-12-04:** The owner confirms all equipment slots use the same upgrade cost schedule. Each of the 11 equipment slots is configured independently with an item level and quantity, capped at 11 items per slot; calculate each slot separately and aggregate its materials/gold. This is not a slot-cost discrepancy and must not trigger speculative investigation. See [planner direction](../arcana/ARCANA-LITE-UPGRADE-COSTS-DIRECTION-2026-12-04.md). The October 17 workbook remains pending independent recipe-source review.
+
+- **Arcana Lite PR #1 CI rechecked — 2026-12-04:** Latest PR-head run `47456487418` for commit `79f736dcc32e34f8d8c2b05fe3f1fdc0e1b90037` completed successfully: Node tests passed and the Pages deploy job was skipped as intended for a pull request. PR #1 remains open from `test` to `main`; no merge or deployment was performed.
